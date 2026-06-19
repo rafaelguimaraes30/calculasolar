@@ -4,6 +4,7 @@
  */
 
 import tarifasJson from "./data/tarifas_cursor_json/tarifas_cursor.json";
+import { getSearchAliasesForDistribuidora } from "./tarifaSearchAliases";
 import { lookupTariff, type TariffLookupResult } from "./tariffData";
 
 /** Teto para tarifa residencial convencional B1 (R$/kWh) */
@@ -180,26 +181,50 @@ function splitSearchWords(normalized: string): string[] {
 }
 
 /**
- * Pontua correspondência textual na distribuidora.
- * Prioridade: prefixo do nome > palavra exata > palavra com prefixo > contains.
+ * Pontua correspondência no nome oficial ou em aliases comerciais.
+ * Prioridade: prefixo oficial > prefixo alias > palavra inteira > contains.
  */
-function scoreDistribuidoraSearch(
+function scoreTextMatch(
+  text: string,
+  query: string,
+  kind: "primary" | "alias",
+): number {
+  const q = normalizeSearchText(query);
+  if (!q) return 0;
+
+  const name = normalizeSearchText(text);
+  const words = splitSearchWords(name);
+
+  if (kind === "primary") {
+    if (name.startsWith(q)) return 500;
+    if (words.some((word) => word === q)) return 400;
+    if (words.some((word) => word.startsWith(q))) return 350;
+    if (name.includes(q)) return 200;
+    if (words.some((word) => word.includes(q))) return 150;
+  } else {
+    if (name.startsWith(q)) return 450;
+    if (words.some((word) => word === q)) return 380;
+    if (words.some((word) => word.startsWith(q))) return 320;
+    if (name.includes(q)) return 180;
+    if (words.some((word) => word.includes(q))) return 130;
+  }
+
+  return 0;
+}
+
+function scoreTarifaSearch(
   distribuidora: string,
+  aliases: readonly string[],
   query: string,
 ): number {
   const q = normalizeSearchText(query);
   if (!q) return 0;
 
-  const name = normalizeSearchText(distribuidora);
-  const words = splitSearchWords(name);
-
-  if (name.startsWith(q)) return 400;
-  if (words.some((word) => word === q)) return 300;
-  if (words.some((word) => word.startsWith(q))) return 250;
-  if (name.includes(q)) return 100;
-  if (words.some((word) => word.includes(q))) return 50;
-
-  return 0;
+  let best = scoreTextMatch(distribuidora, q, "primary");
+  for (const alias of aliases) {
+    best = Math.max(best, scoreTextMatch(alias, q, "alias"));
+  }
+  return best;
 }
 
 /**
@@ -219,7 +244,11 @@ export function searchTarifaConcessionariaOptions(
   return pool
     .map((option) => ({
       option,
-      score: scoreDistribuidoraSearch(option.record.distribuidora, q),
+      score: scoreTarifaSearch(
+        option.record.distribuidora,
+        getSearchAliasesForDistribuidora(option.record.distribuidora),
+        q,
+      ),
     }))
     .filter((x) => x.score > 0)
     .sort(
