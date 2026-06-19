@@ -3,7 +3,7 @@ import { DEFAULT_MODULE_ID, getModuleById } from "@/lib/solar/modulesData";
 import { calculateSolarSimulation } from "@/lib/solar/calculate";
 import { formatInteger } from "@/lib/solar/format";
 
-export type BlogCategory = "guia" | "cidade" | "equipamento" | "noticias" | "economia";
+export type BlogCategory = "guia" | "cidade" | "equipamento" | "noticias" | "economia" | "solar";
 
 export interface BlogFaqItem {
   question: string;
@@ -32,6 +32,7 @@ const CATEGORY_LABELS: Record<BlogCategory, string> = {
   equipamento: "equipamento",
   noticias: "Notícias do Setor",
   economia: "Economia de Energia",
+  solar: "Energia Solar",
 };
 
 export function getBlogCategoryLabel(category: BlogCategory): string {
@@ -64,6 +65,84 @@ const painel550 = painel550Simulation();
 const sistema5 = sistema5KwpSimulation();
 
 export const BLOG_ARTICLES: BlogArticle[] = [
+  {
+    slug: "geracao-distribuida-energia-solar-brasil-crescimento-2026",
+    title:
+      "Geração distribuída bate recordes no Brasil e acelera a transformação do setor elétrico",
+    description:
+      "O crescimento da geração distribuída no Brasil continua acelerado e reforça a importância da energia solar para residências e empresas. Entenda os impactos para consumidores e para o sistema elétrico.",
+    keywords: [
+      "geração distribuída",
+      "energia solar",
+      "microgeração",
+      "fotovoltaica",
+      "sistema elétrico",
+      "infraestrutura elétrica",
+      "créditos de energia",
+      "matriz elétrica",
+      "transição energética",
+      "economia de energia",
+    ],
+    category: "solar",
+    publishedAt: "2026-06-13",
+    sections: [
+      {
+        paragraphs: [
+          "Nos últimos anos, a geração distribuída de energia se consolidou como uma das principais transformações do setor elétrico brasileiro. Impulsionada pela energia solar fotovoltaica, essa modalidade permite que consumidores produzam parte da própria eletricidade por meio de sistemas instalados em telhados de residências, empresas, propriedades rurais e indústrias.",
+          "O crescimento acelerado dessa tecnologia vem mudando a forma como a energia é produzida e consumida no país, trazendo benefícios econômicos, ambientais e desafios para a infraestrutura elétrica. Para entender o funcionamento prático dos sistemas, leia [como a energia solar funciona e gera economia](/blog/como-funciona-energia-solar-economia-conta-luz) na conta de luz.",
+        ],
+      },
+      {
+        heading: "O que é geração distribuída?",
+        paragraphs: [
+          "A geração distribuída é o modelo em que a energia é produzida próxima ao local de consumo, reduzindo a dependência das grandes usinas centralizadas.",
+          "No Brasil, a maior parte dessa expansão ocorre através de sistemas fotovoltaicos conectados à rede elétrica, permitindo que o excedente produzido seja convertido em créditos de energia.",
+          "Essa modalidade tem atraído consumidores interessados em reduzir despesas com eletricidade e aumentar sua independência energética.",
+        ],
+      },
+      {
+        heading: "Crescimento da energia solar no Brasil",
+        paragraphs: [
+          "O Brasil possui um dos maiores potenciais solares do mundo e continua registrando expansão significativa na instalação de sistemas fotovoltaicos.",
+          "A redução dos custos dos equipamentos, linhas de financiamento específicas e o aumento das tarifas de energia contribuíram para acelerar a adoção da tecnologia por famílias e empresas.",
+          "Além da economia financeira, a energia solar também contribui para a redução das emissões de gases de efeito estufa e para a diversificação da matriz elétrica nacional.",
+          "Para avaliar se o investimento faz sentido no seu caso, confira se [energia solar vale a pena em 2026](/blog/energia-solar-vale-a-pena-2026) e [quanto custa instalar energia solar](/blog/quanto-custa-instalar-energia-solar-2026) na sua região.",
+        ],
+      },
+      {
+        heading: "Desafios para a infraestrutura elétrica",
+        paragraphs: [
+          "O avanço da geração distribuída exige modernização das redes elétricas.",
+          "Com milhares de novos sistemas sendo conectados anualmente, operadores e distribuidoras precisam adaptar a infraestrutura para lidar com fluxos bidirecionais de energia e maior variabilidade na geração.",
+          "Especialistas apontam que investimentos em redes inteligentes, armazenamento por baterias e ampliação da capacidade de transmissão serão fundamentais para sustentar o crescimento do setor nos próximos anos.",
+          "Acompanhe o debate sobre esses temas nas [últimas notícias](/ultimas-noticias) sobre energia solar e o setor elétrico brasileiro.",
+        ],
+      },
+      {
+        heading: "O que muda para quem deseja instalar energia solar?",
+        paragraphs: [
+          "Para consumidores residenciais e comerciais, o cenário continua favorável.",
+          "A geração distribuída segue sendo uma alternativa eficiente para reduzir gastos com energia elétrica e proteger o orçamento contra futuros reajustes tarifários, incluindo o impacto das [bandeiras tarifárias na conta de luz](/blog/bandeira-tarifaria-como-funciona-conta-de-luz-2026).",
+          "Além disso, sistemas fotovoltaicos possuem vida útil superior a 25 anos e podem proporcionar economia significativa ao longo do tempo.",
+        ],
+      },
+      {
+        heading: "Perspectivas para os próximos anos",
+        paragraphs: [
+          "A expectativa do mercado é que a energia solar continue liderando a expansão das fontes renováveis no Brasil.",
+          "O desenvolvimento de novas tecnologias, aliado à modernização da infraestrutura elétrica, deverá ampliar ainda mais a participação da geração distribuída na matriz energética nacional.",
+          "Esse movimento fortalece a transição para um sistema elétrico mais sustentável, resiliente e descentralizado.",
+        ],
+      },
+      {
+        heading: "Conclusão",
+        paragraphs: [
+          "A geração distribuída representa uma das maiores transformações do setor elétrico brasileiro nas últimas décadas. O crescimento contínuo da energia solar demonstra que consumidores e empresas estão cada vez mais interessados em produzir a própria energia e reduzir custos de longo prazo.",
+          "Se você deseja descobrir quanto poderia economizar com energia solar na sua cidade, utilize gratuitamente o [simulador do CalculaSolar](/simulador) e obtenha uma estimativa personalizada de geração, economia anual e tempo de retorno do investimento. Você também pode começar pela [página inicial](/).",
+        ],
+      },
+    ],
+  },
   {
     slug: "bandeira-tarifaria-como-funciona-conta-de-luz-2026",
     title:
