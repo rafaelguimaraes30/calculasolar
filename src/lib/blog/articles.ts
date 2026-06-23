@@ -66,6 +66,90 @@ const sistema5 = sistema5KwpSimulation();
 
 export const BLOG_ARTICLES: BlogArticle[] = [
   {
+    slug: "conta-de-luz-vai-subir-em-2026",
+    title:
+      "Conta de Luz Vai Subir em 2026? Entenda os Motivos e Veja Como Reduzir o Impacto na Sua Conta",
+    description:
+      "A conta de luz pode subir acima da inflação em 2026. Entenda os motivos dos reajustes, o impacto das bandeiras tarifárias e como reduzir seus gastos com energia.",
+    keywords: [
+      "conta de luz",
+      "conta de luz 2026",
+      "aumento tarifa energia",
+      "bandeira amarela",
+      "ANEEL",
+      "reajuste energia elétrica",
+      "economia de energia",
+      "energia solar",
+      "tarifa de energia",
+      "reduzir conta de luz",
+    ],
+    category: "economia",
+    publishedAt: "2026-06-14",
+    sections: [
+      {
+        paragraphs: [
+          "A conta de energia elétrica continua sendo uma das maiores preocupações dos brasileiros em 2026. Após anos de reajustes acima da inflação em diversas regiões do país, novas projeções indicam que a tarifa de energia pode continuar pressionando o orçamento de famílias e empresas ao longo deste ano.",
+          "Além dos reajustes anuais das distribuidoras, os consumidores também estão sentindo o impacto das bandeiras tarifárias, mecanismo criado para refletir os custos de geração de energia no país.",
+        ],
+      },
+      {
+        heading: "Bandeira Amarela Continua em Junho",
+        paragraphs: [
+          "A Agência Nacional de Energia Elétrica (ANEEL) confirmou a manutenção da bandeira tarifária amarela para junho de 2026.",
+          "Segundo a ANEEL, a decisão foi motivada pelo período seco em várias regiões do Brasil, que reduz a geração hidrelétrica e aumenta a necessidade de acionamento de usinas termelétricas, mais caras para o sistema elétrico.",
+        ],
+      },
+      {
+        heading: "Conta de Luz Pode Subir Acima da Inflação",
+        paragraphs: [
+          "Outra preocupação é a previsão de aumento médio das tarifas de energia elétrica em 2026. Estimativas divulgadas recentemente apontam reajustes superiores à inflação projetada para o período, o que pode representar um impacto significativo para consumidores residenciais, comerciais e industriais.",
+          "Embora os percentuais variem entre distribuidoras e regiões do país, especialistas alertam que os custos do setor elétrico continuam pressionados por fatores como:",
+          "• Crescimento da demanda por energia;",
+          "• Necessidade de investimentos em transmissão e distribuição;",
+          "• Acionamento de termelétricas durante períodos de seca;",
+          "• Encargos setoriais que compõem a tarifa final.",
+        ],
+      },
+      {
+        heading: "Quanto o Aumento Pode Impactar uma Residência?",
+        paragraphs: [
+          "Uma residência que consome cerca de 300 kWh por mês pode sentir o efeito tanto dos reajustes tarifários quanto das bandeiras. Mesmo pequenas variações percentuais podem representar centenas de reais ao longo de um ano.",
+          "Por isso, muitos consumidores estão buscando alternativas para reduzir a dependência da energia da concessionária e proteger o orçamento contra futuros aumentos.",
+        ],
+      },
+      {
+        heading: "Energia Solar Ganha Destaque Como Alternativa",
+        paragraphs: [
+          "Com a perspectiva de tarifas mais altas, cresce o interesse pela energia solar fotovoltaica.",
+          "Ao produzir sua própria energia, o consumidor reduz a quantidade de eletricidade comprada da distribuidora, diminuindo a exposição aos reajustes tarifários e às bandeiras de energia.",
+          "Além da economia mensal, a energia solar também oferece:",
+          "• Maior previsibilidade de gastos;",
+          "• Proteção contra aumentos futuros da tarifa;",
+          "• Valorização do imóvel;",
+          "• Redução da emissão de gases de efeito estufa.",
+        ],
+      },
+      {
+        heading: "Como Saber Quanto Você Pode Economizar?",
+        paragraphs: [
+          "Cada imóvel possui um perfil de consumo diferente. Por isso, a melhor forma de avaliar o potencial de economia é realizar uma simulação considerando:",
+          "• Consumo médio mensal;",
+          "• Cidade de instalação;",
+          "• Tarifa da concessionária local;",
+          "• Irradiação solar da região.",
+          "Com essas informações, é possível estimar o tamanho do sistema necessário, o investimento aproximado e a economia projetada ao longo dos anos.",
+        ],
+      },
+      {
+        heading: "Vale a Pena se Preocupar com os Próximos Reajustes?",
+        paragraphs: [
+          "Os sinais do mercado indicam que a energia elétrica continuará sendo um dos principais custos das famílias brasileiras em 2026. A manutenção da bandeira amarela e as projeções de reajustes acima da inflação reforçam a importância de acompanhar o consumo e buscar alternativas para reduzir despesas.",
+          "Para quem deseja entender o impacto desses aumentos no próprio imóvel, ferramentas de simulação podem ajudar a comparar o custo atual da conta de luz com o potencial de economia proporcionado pela energia solar.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "geracao-distribuida-energia-solar-brasil-crescimento-2026",
     title:
       "Geração distribuída bate recordes no Brasil e acelera a transformação do setor elétrico",
