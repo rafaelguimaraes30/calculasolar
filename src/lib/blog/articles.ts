@@ -66,6 +66,99 @@ const sistema5 = sistema5KwpSimulation();
 
 export const BLOG_ARTICLES: BlogArticle[] = [
   {
+    slug: "quanto-gasta-um-ar-condicionado-por-mes",
+    title:
+      "Quanto Gasta um Ar-Condicionado por Mês? Veja o Consumo Real e Como Economizar",
+    description:
+      "Descubra quanto um ar-condicionado consome por mês, quanto isso pesa na conta de luz e veja dicas para reduzir o consumo e economizar energia.",
+    keywords: [
+      "quanto gasta um ar-condicionado por mês",
+      "consumo do ar-condicionado",
+      "quanto consome ar-condicionado 12000 BTUs",
+      "economizar energia",
+      "conta de luz",
+      "energia solar",
+      "ar-condicionado inverter",
+      "consumo energia elétrica",
+    ],
+    category: "economia",
+    publishedAt: "2026-06-15",
+    sections: [
+      {
+        paragraphs: [
+          "O ar-condicionado deixou de ser um item de luxo e passou a fazer parte da rotina de milhões de brasileiros. No entanto, junto com o conforto térmico surge uma dúvida muito comum: quanto ele realmente aumenta a conta de luz?",
+          "A resposta depende da potência do equipamento, da quantidade de horas de uso por dia, da eficiência energética e da temperatura configurada. Mesmo assim, é possível fazer uma boa estimativa do consumo mensal.",
+        ],
+      },
+      {
+        heading: "Quanto consome um ar-condicionado?",
+        paragraphs: [
+          "Veja uma média aproximada para um aparelho de 12.000 BTUs.",
+          "• 4 horas por dia: entre 45 e 70 kWh por mês.",
+          "• 8 horas por dia: entre 90 e 140 kWh por mês.",
+          "• 12 horas por dia: entre 135 e 210 kWh por mês.",
+          "Esses valores podem variar conforme o modelo do equipamento, a tecnologia utilizada (Inverter ou convencional), a temperatura ambiente e a eficiência do aparelho.",
+        ],
+      },
+      {
+        heading: "Quanto isso representa na conta de luz?",
+        paragraphs: [
+          "Considerando uma tarifa média de R$ 1,00 por kWh, um ar-condicionado pode representar aproximadamente:",
+          "• Uso leve: R$ 45 a R$ 70 por mês.",
+          "• Uso moderado: R$ 90 a R$ 140 por mês.",
+          "• Uso intenso: acima de R$ 200 por mês.",
+          "Em regiões mais quentes, onde o equipamento permanece ligado por muitas horas diariamente, esse valor pode ser ainda maior.",
+        ],
+      },
+      {
+        heading: "Ar-condicionado Inverter realmente economiza?",
+        paragraphs: [
+          "Sim.",
+          "Os aparelhos Inverter ajustam continuamente a potência do compressor, evitando desligamentos constantes. Isso reduz o consumo de energia e melhora a eficiência do sistema.",
+          "Dependendo do perfil de utilização, a economia pode chegar a dezenas de por cento em comparação aos modelos convencionais.",
+        ],
+      },
+      {
+        heading: "Como reduzir o consumo?",
+        paragraphs: [
+          "Algumas medidas simples ajudam bastante:",
+          "• manter filtros limpos;",
+          "• evitar portas e janelas abertas;",
+          "• utilizar temperatura entre 23°C e 24°C;",
+          "• escolher aparelhos com Selo Procel A;",
+          "• fazer manutenção periódica.",
+        ],
+      },
+      {
+        heading: "Energia solar pode compensar esse consumo?",
+        paragraphs: [
+          "Sim.",
+          "Uma das maiores vantagens da energia solar é justamente reduzir o impacto de equipamentos de alto consumo, como o ar-condicionado.",
+          "Quanto maior o consumo mensal de energia, maior tende a ser a economia proporcionada por um sistema fotovoltaico corretamente dimensionado.",
+        ],
+      },
+      {
+        heading: "Como descobrir quanto você pode economizar?",
+        paragraphs: [
+          "Cada residência possui um perfil diferente de consumo.",
+          "Por isso, a forma mais precisa de saber quanto um sistema solar pode reduzir sua conta é utilizar um simulador que considere:",
+          "• cidade;",
+          "• consumo mensal;",
+          "• tarifa da concessionária;",
+          "• irradiação solar da região.",
+          "Assim é possível estimar a economia anual, o tamanho do sistema e o tempo aproximado de retorno do investimento.",
+        ],
+      },
+      {
+        heading: "Conclusão",
+        paragraphs: [
+          "O ar-condicionado pode representar uma parcela importante da conta de energia, principalmente durante o verão ou em regiões de clima quente.",
+          "Conhecer o consumo do equipamento é o primeiro passo para controlar os gastos e avaliar alternativas capazes de reduzir o valor pago mensalmente, como a adoção da energia solar.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "conta-de-luz-vai-subir-em-2026",
     title:
       "Conta de Luz Vai Subir em 2026? Entenda os Motivos e Veja Como Reduzir o Impacto na Sua Conta",
