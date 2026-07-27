@@ -4,8 +4,14 @@ import { MunicipioSeoContent } from "@/components/municipio/MunicipioSeoContent"
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
   buildBreadcrumbJsonLd,
-  buildMunicipioArticleJsonLd,
+  buildFaqPageJsonLd,
+  buildMunicipioFaqItems,
+  buildMunicipioWebPageJsonLd,
 } from "@/lib/seo/jsonLd";
+import {
+  buildMunicipioCtrDescription,
+  buildMunicipioCtrTitle,
+} from "@/lib/seo/ctrCopy";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { SITE_URL } from "@/lib/seo/site";
 import {
@@ -39,18 +45,30 @@ export async function generateMetadata({ params }: PageProps) {
 
   const preview = calculateMunicipioSolarPreview(municipio.nome, municipio.uf);
   const fmt = formatMunicipioPreview(preview);
+  const title = buildMunicipioCtrTitle(municipio.nome, municipio.uf);
+  const description = buildMunicipioCtrDescription(
+    municipio.nome,
+    municipio.uf,
+    fmt.geracaoAnual,
+    fmt.economiaAnual,
+  );
 
   return buildPageMetadata({
-    title: `Energia Solar em ${municipio.nome} — ${municipio.uf}`,
-    description: `Potencial solar em ${municipio.nome}-${municipio.uf}. Geração de ${fmt.geracaoAnual} com 5 kWp e economia de ${fmt.economiaAnual}. Simule grátis.`,
+    title,
+    description,
     path: `/energia-solar-em/${slug}`,
+    absoluteTitle: true,
     keywords: [
+      `energia solar em ${municipio.nome}`,
       "energia solar",
+      "energia solar preço",
+      "calculadora solar",
+      "simulador solar",
+      "placa solar 550w",
       municipio.nome,
       municipio.uf,
       "painéis solares",
       "fotovoltaico",
-      "simulador solar",
     ],
   });
 }
@@ -64,30 +82,40 @@ export default async function MunicipioSolarPage({ params }: PageProps) {
   const preview = calculateMunicipioSolarPreview(municipio.nome, municipio.uf);
   const fmt = formatMunicipioPreview(preview);
   const pageUrl = `${SITE_URL}/energia-solar-em/${slug}`;
+  const headline = buildMunicipioCtrTitle(municipio.nome, municipio.uf);
+  const description = buildMunicipioCtrDescription(
+    municipio.nome,
+    municipio.uf,
+    fmt.geracaoAnual,
+    fmt.economiaAnual,
+  );
+  const faqItems = buildMunicipioFaqItems(municipio.nome, municipio.uf);
 
-  const description = `Potencial solar em ${municipio.nome}-${municipio.uf}. Geração estimada de ${fmt.geracaoAnual} com 5 kWp.`;
-
-  const jsonLd = buildMunicipioArticleJsonLd({
+  const jsonLd = buildMunicipioWebPageJsonLd({
     nome: municipio.nome,
     uf: municipio.uf,
     pageUrl,
+    headline,
     description,
     latitude: municipio.latitude,
     longitude: municipio.longitude,
+    dateModified: "2026-06-16",
   });
 
   const breadcrumbLd = buildBreadcrumbJsonLd([
     { name: "Início", item: SITE_URL },
+    { name: "Blog", item: `${SITE_URL}/blog` },
     { name: `Energia Solar em ${municipio.nome}`, item: pageUrl },
   ]);
 
   return (
     <>
       <JsonLd data={jsonLd} />
+      <JsonLd data={buildFaqPageJsonLd(faqItems)} />
       <JsonLd data={breadcrumbLd} />
       <Navbar />
       <main>
-        <MunicipioSeoContent municipio={municipio} />
+        <MunicipioSeoContent municipio={municipio} faqItems={faqItems} />
       </main>
       <Footer />
     </>

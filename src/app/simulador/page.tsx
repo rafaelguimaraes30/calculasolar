@@ -22,11 +22,20 @@ interface PageProps {
 }
 
 export const metadata = buildPageMetadata({
-  title: "Simulador de Energia Solar",
+  title: "Simulador Solar Grátis | Calcule sua Economia 2026",
   description:
-    "Simule painéis solares para sua casa ou negócio com tarifa e módulos fotovoltaicos da sua região.",
+    "Simule energia solar grátis: descubra quantas placas precisa, quantos kWh gera e quanto economiza na conta de luz com dados reais da sua cidade em 1 minuto.",
   path: "/simulador",
-  keywords: ["simulador solar", "energia solar", "painéis fotovoltaicos"],
+  absoluteTitle: true,
+  keywords: [
+    "calculadora solar",
+    "simulador solar",
+    "simulador energia solar gratuito",
+    "energia solar preço",
+    "placa solar 550w",
+    "quantos kwh gera uma placa solar de 550w por mês",
+    "painéis fotovoltaicos",
+  ],
 });
 
 export default async function SimuladorPage({ searchParams }: PageProps) {

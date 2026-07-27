@@ -9,11 +9,19 @@ import { SITE_NAME, SITE_URL } from "@/lib/seo/site";
 import Link from "next/link";
 
 export const metadata = buildPageMetadata({
-  title: "Blog — Guias de Energia Solar",
+  title: "Blog Energia Solar | Guias, Economia e Simulador Já",
   description:
-    "Artigos sobre energia solar, geração de painéis fotovoltaicos e potencial solar por cidade no Brasil.",
+    "Leia guias atualizados sobre energia solar, placa 550W, kWh, tarifas e preços. Descubra como economizar e simule seu sistema fotovoltaico gratuitamente.",
   path: "/blog",
-  keywords: ["blog energia solar", "painéis solares", "fotovoltaico"],
+  absoluteTitle: true,
+  keywords: [
+    "blog energia solar",
+    "placa solar 550w",
+    "quantos kwh gera uma placa solar de 550w por mês",
+    "energia solar preço",
+    "calculadora solar",
+    "painéis solares",
+  ],
 });
 
 export default function BlogIndexPage() {

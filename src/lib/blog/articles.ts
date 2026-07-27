@@ -13,6 +13,8 @@ export interface BlogFaqItem {
 export interface BlogArticle {
   slug: string;
   title: string;
+  /** Title otimizado para SERP (50–60 chars). Se omitido, usa `title`. */
+  seoTitle?: string;
   description: string;
   keywords: string[];
   category: BlogCategory;
@@ -69,8 +71,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: "quantos-kwh-gera-uma-placa-solar-de-550w-por-mes",
     title:
       "Quantos kWh Gera uma Placa Solar de 550W por Mês? Veja o Cálculo Completo",
+    seoTitle: "Placa Solar 550W: Quantos kWh Gera por Mês? Calcule",
     description:
-      "Descubra quantos kWh uma placa solar de 550W produz por dia, por mês e por ano. Veja exemplos práticos, fatores que influenciam a geração e como calcular para sua cidade.",
+      "Descubra quantos kWh uma placa solar de 550W gera por mês, por dia e por ano. Veja o cálculo atualizado e simule grátis a geração na sua cidade.",
     keywords: [
       "quantos kwh gera uma placa solar de 550w por mês",
       "placa solar 550w",
@@ -181,8 +184,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: "quanto-gasta-um-ar-condicionado-por-mes",
     title:
       "Quanto Gasta um Ar-Condicionado por Mês? Veja o Consumo Real e Como Economizar",
+    seoTitle: "Quanto Gasta um Ar-Condicionado/Mês? Veja Economia",
     description:
-      "Descubra quanto um ar-condicionado consome por mês, quanto isso pesa na conta de luz e veja dicas para reduzir o consumo e economizar energia.",
+      "Saiba quanto um ar-condicionado consome em kWh e quanto pesa na conta de luz. Veja dicas de economia e descubra se a energia solar compensa agora.",
     keywords: [
       "quanto gasta um ar-condicionado por mês",
       "consumo do ar-condicionado",
@@ -274,8 +278,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: "conta-de-luz-vai-subir-em-2026",
     title:
       "Conta de Luz Vai Subir em 2026? Entenda os Motivos e Veja Como Reduzir o Impacto na Sua Conta",
+    seoTitle: "Conta de Luz Vai Subir em 2026? Veja Como Economizar",
     description:
-      "A conta de luz pode subir acima da inflação em 2026. Entenda os motivos dos reajustes, o impacto das bandeiras tarifárias e como reduzir seus gastos com energia.",
+      "A conta de luz pode subir acima da inflação em 2026. Entenda bandeiras tarifárias, reajustes e como reduzir seus gastos com energia solar hoje.",
     keywords: [
       "conta de luz",
       "conta de luz 2026",
@@ -358,8 +363,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: "geracao-distribuida-energia-solar-brasil-crescimento-2026",
     title:
       "Geração distribuída bate recordes no Brasil e acelera a transformação do setor elétrico",
+    seoTitle: "Geração Distribuída no Brasil | Economia Solar 2026",
     description:
-      "O crescimento da geração distribuída no Brasil continua acelerado e reforça a importância da energia solar para residências e empresas. Entenda os impactos para consumidores e para o sistema elétrico.",
+      "A geração distribuída acelera no Brasil. Entenda os impactos da energia solar para consumidores e simule grátis quanto você pode economizar.",
     keywords: [
       "geração distribuída",
       "energia solar",
@@ -436,8 +442,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: "bandeira-tarifaria-como-funciona-conta-de-luz-2026",
     title:
       "Bandeira tarifária: como funciona e quanto ela pode aumentar sua conta de luz em 2026",
+    seoTitle: "Bandeira Tarifária 2026 | Como Afeta sua Conta de Luz",
     description:
-      "Entenda como funcionam as bandeiras tarifárias da ANEEL, quando elas são acionadas e como a energia solar pode reduzir o impacto desses aumentos na conta de luz.",
+      "Entenda bandeira verde, amarela e vermelha da ANEEL em 2026 e descubra como a energia solar reduz o impacto na sua conta de luz. Simule grátis.",
     keywords: [
       "bandeira tarifária",
       "bandeira verde",
@@ -535,8 +542,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: "armazenamento-de-energia-baterias-solar-brasil-2026",
     title:
       "Armazenamento de energia ganha protagonismo e pode reduzir cortes na geração solar no Brasil",
+    seoTitle: "Baterias Solares no Brasil | Economia e Cortes 2026",
     description:
-      "Com o crescimento acelerado da energia solar, sistemas de armazenamento por baterias passam a ser vistos como solução estratégica para aumentar a estabilidade do sistema elétrico brasileiro e reduzir cortes emergenciais na geração.",
+      "Armazenamento por baterias pode reduzir cortes na geração solar. Veja benefícios, desafios e simule energia solar gratuitamente para sua casa.",
     keywords: [
       "armazenamento de energia",
       "baterias solares",
@@ -632,8 +640,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: "absolar-alerta-gargalos-sistema-eletrico-excesso-energia-solar",
     title:
       "Absolar alerta para gargalos no sistema elétrico após corte emergencial na geração solar",
+    seoTitle: "ABSOLAR: Gargalos Elétricos e Energia Solar em 2026",
     description:
-      "Após o corte emergencial realizado pelo ONS, a Absolar afirma que o episódio evidencia a necessidade de modernização do sistema elétrico brasileiro. Entenda os impactos para a energia solar.",
+      "A ABSOLAR alerta para gargalos no sistema elétrico após corte solar. Entenda o impacto e descubra como a energia solar ainda vale a pena hoje.",
     keywords: [
       "ABSOLAR",
       "ONS",
@@ -740,8 +749,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: "ons-plano-emergencial-excedente-energia",
     title:
       "ONS aciona plano emergencial inédito: entenda por que o Brasil precisou reduzir a geração de energia",
+    seoTitle: "ONS e Excesso Solar | Plano Emergencial Atualizado",
     description:
-      "O ONS acionou pela primeira vez um plano emergencial para gerenciar excedentes de energia no sistema elétrico brasileiro. Entenda o que aconteceu, a relação com a energia solar e os impactos para consumidores.",
+      "Entenda o plano emergencial do ONS para excedente de energia solar, impactos na rede e como o consumidor residencial continua economizando hoje.",
     keywords: [
       "ONS",
       "ANEEL",
@@ -814,8 +824,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: "energia-solar-vale-a-pena-2026",
     title: "Energia solar vale a pena em 2026?",
+    seoTitle: "Energia Solar Vale a Pena em 2026? Simule Economia",
     description:
-      "Descubra se energia solar vale a pena em 2026: payback, economia na conta de luz, evolução dos módulos e retorno do investimento no Brasil.",
+      "Descubra se energia solar vale a pena em 2026: payback, economia na conta e preço. Simule grátis o retorno do investimento na sua cidade hoje.",
     keywords: [
       "energia solar vale a pena",
       "energia solar 2026",
@@ -853,8 +864,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: "quanto-gera-placa-solar-550w",
     title: "Quanto gera uma placa solar de 550W?",
+    seoTitle: "Quanto Gera Placa Solar 550W? kWh por Mês Atualizado",
     description:
-      "Saiba quanto gera uma placa solar de 550W por dia e por mês no Brasil, com exemplos práticos para sistemas residenciais.",
+      "Saiba quanto gera uma placa solar de 550W por dia e por mês no Brasil. Veja exemplos práticos e calcule a produção na sua cidade gratuitamente.",
     keywords: [
       "placa solar 550W",
       "geração painel solar",
@@ -886,8 +898,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: "diferenca-kwh-kwp",
     title: "Diferença entre kWh e kWp",
+    seoTitle: "Diferença entre kWh e kWp | Calcule Energia Solar Já",
     description:
-      "Entenda a diferença entre kWh e kWp em energia solar: consumo, geração e potência do sistema fotovoltaico explicados de forma simples.",
+      "Entenda a diferença entre kWh e kWp em energia solar de forma simples e descubra como calcular geração, consumo e o tamanho do sistema agora.",
     keywords: [
       "kWh kWp diferença",
       "quilowatt hora",
@@ -932,8 +945,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: "como-funciona-energia-solar-economia-conta-luz",
     title: "Como funciona a energia solar e quanto você pode economizar na conta de luz",
+    seoTitle: "Como Funciona Energia Solar | Economia na Conta 2026",
     description:
-      "Entenda como a energia solar fotovoltaica funciona, quanto você pode economizar na fatura de luz e como os créditos energéticos ajudam no Brasil.",
+      "Veja como a energia solar funciona e quanto você pode economizar na conta de luz. Descubra créditos, geração e simule seu sistema gratuitamente.",
     keywords: [
       "energia solar",
       "economia conta de luz",
@@ -970,8 +984,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: "quanto-custa-instalar-energia-solar-2026",
     title: "Quanto custa instalar energia solar em casa em 2026?",
+    seoTitle: "Quanto Custa Energia Solar em 2026? Preço e Economia",
     description:
-      "Saiba quanto custa um sistema residencial de energia solar em 2026, quais fatores influenciam o preço e em quanto tempo o investimento se paga.",
+      "Descubra quanto custa instalar energia solar em 2026, faixas de preço por kWp e como simular gratuitamente o investimento na sua casa agora.",
     keywords: [
       "custo energia solar",
       "preço painéis solares 2026",
@@ -1008,8 +1023,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: "como-calcular-quantos-paineis-solares",
     title: "Como calcular quantos painéis solares você precisa para sua casa",
+    seoTitle: "Quantas Placas Solares Preciso? Calcule Grátis 2026",
     description:
-      "Aprenda a calcular a quantidade de painéis solares necessários com base no consumo, na potência dos módulos e nas condições da sua região.",
+      "Aprenda a calcular quantos painéis solares sua casa precisa. Veja a fórmula, exemplos práticos e simule o dimensionamento gratuito agora mesmo.",
     keywords: [
       "quantos painéis solares",
       "dimensionamento fotovoltaico",
@@ -1053,8 +1069,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: "quanto-gera-um-painel-de-550w",
     title: "Quanto gera um painel de 550W?",
+    seoTitle: "Painel Solar 550W: Quantos kWh por Mês? Descubra Já",
     description:
-      "Entenda a geração mensal de um módulo fotovoltaico de 550 W com dados reais de orientação do telhado.",
+      "Veja quantos kWh um painel solar de 550W gera por mês com dados reais. Compare a produção e simule energia solar na sua cidade gratuitamente.",
     keywords: ["painel 550W", "geração solar", "módulo fotovoltaico", "kWh"],
     category: "equipamento",
     sections: [
@@ -1077,8 +1094,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: "quanto-gera-um-sistema-de-5-kwp",
     title: "Quanto gera um sistema de 5 kWp?",
+    seoTitle: "Quanto Gera um Sistema de 5 kWp? Calcule Economia Já",
     description:
-      "Veja quanto um sistema fotovoltaico de 5 kWp gera por mês e por ano, com base em dados reais por cidade.",
+      "Descubra quanto gera um sistema solar de 5 kWp por mês e por ano. Veja a economia estimada e simule agora o tamanho ideal para sua residência.",
     keywords: ["5 kWp", "geração solar", "sistema fotovoltaico", "economia"],
     category: "guia",
     sections: [

@@ -34,12 +34,13 @@ export async function generateMetadata({ params }: PageProps) {
   if (!article) return {};
 
   return buildPageMetadata({
-    title: article.title,
+    title: article.seoTitle ?? article.title,
     description: article.description,
     path: `/blog/${slug}`,
     keywords: article.keywords,
     type: "article",
-    socialImages: false,
+    absoluteTitle: true,
+    socialImages: true,
   });
 }
 
@@ -165,7 +166,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
                   href="/simulador"
                   className="inline-flex rounded-full bg-gradient-to-r from-solar-500 to-solar-400 px-6 py-2.5 text-sm font-bold text-navy-900 transition-all hover:scale-105"
                 >
-                  Ir ao simulador
+                  Simular Agora
                 </Link>
                 <Link
                   href="/"

@@ -11,9 +11,13 @@ import Link from "next/link";
 
 interface MunicipioSeoContentProps {
   municipio: MunicipioSearchResult;
+  faqItems?: { question: string; answer: string }[];
 }
 
-export function MunicipioSeoContent({ municipio }: MunicipioSeoContentProps) {
+export function MunicipioSeoContent({
+  municipio,
+  faqItems = [],
+}: MunicipioSeoContentProps) {
   const preview = calculateMunicipioSolarPreview(municipio.nome, municipio.uf);
   const fmt = formatMunicipioPreview(preview);
   const sections = buildMunicipioSeoSections(municipio, preview, fmt);
@@ -42,6 +46,7 @@ export function MunicipioSeoContent({ municipio }: MunicipioSeoContentProps) {
                 className="mb-6"
                 items={[
                   { label: "Início", href: "/" },
+                  { label: "Blog", href: "/blog" },
                   { label: `Energia Solar em ${municipio.nome}` },
                 ]}
               />
@@ -91,6 +96,25 @@ export function MunicipioSeoContent({ municipio }: MunicipioSeoContentProps) {
                 ))}
               </div>
 
+              {faqItems.length > 0 && (
+                <section className="mt-10 space-y-6">
+                  <h2 className="text-xl font-bold text-navy-900">
+                    Perguntas frequentes sobre energia solar em {municipio.nome}
+                  </h2>
+                  {faqItems.map((item) => (
+                    <div
+                      key={item.question}
+                      className="rounded-xl border border-navy-800/10 bg-white p-4"
+                    >
+                      <h3 className="font-semibold text-navy-900">{item.question}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-navy-700/70">
+                        {item.answer}
+                      </p>
+                    </div>
+                  ))}
+                </section>
+              )}
+
               <nav
                 aria-label="Links relacionados"
                 className="mt-10 rounded-2xl border border-navy-800/10 bg-white p-6"
@@ -105,8 +129,11 @@ export function MunicipioSeoContent({ municipio }: MunicipioSeoContentProps) {
                     </Link>
                   </li>
                   <li>
-                    <Link href="/simulador" className="font-medium text-solar-600 hover:text-solar-600/80">
-                      Simulador
+                    <Link
+                      href={simuladorUrl}
+                      className="font-medium text-solar-600 hover:text-solar-600/80"
+                    >
+                      Calculadora Solar
                     </Link>
                   </li>
                   <li>
@@ -116,18 +143,26 @@ export function MunicipioSeoContent({ municipio }: MunicipioSeoContentProps) {
                   </li>
                   <li>
                     <Link
-                      href="/ultimas-noticias"
+                      href="/blog/quantos-kwh-gera-uma-placa-solar-de-550w-por-mes"
                       className="font-medium text-solar-600 hover:text-solar-600/80"
                     >
-                      Últimas notícias
+                      Geração placa 550W
                     </Link>
                   </li>
                   <li>
                     <Link
-                      href="/blog/como-funciona-energia-solar-economia-conta-luz"
+                      href="/blog/quanto-custa-instalar-energia-solar-2026"
                       className="font-medium text-solar-600 hover:text-solar-600/80"
                     >
-                      Economia na conta de luz
+                      Preço energia solar
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/ultimas-noticias"
+                      className="font-medium text-solar-600 hover:text-solar-600/80"
+                    >
+                      Últimas notícias
                     </Link>
                   </li>
                 </ul>

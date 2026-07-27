@@ -11,16 +11,18 @@ import { SITE_NAME, SITE_URL } from "@/lib/seo/site";
 import Link from "next/link";
 
 export const metadata = buildPageMetadata({
-  title: "Últimas Notícias sobre Energia Solar | CalculaSolar",
+  title: "Últimas Notícias Solar | Economia e Tarifas em 2026",
   description:
-    "Acompanhe as últimas notícias sobre energia solar, ANEEL, ONS, tarifas de energia, bandeiras tarifárias, geração distribuída e mercado fotovoltaico.",
+    "Acompanhe notícias de energia solar, ANEEL, ONS, bandeiras tarifárias e geração distribuída. Entenda o impacto na conta e simule sua economia grátis.",
   path: "/ultimas-noticias",
+  absoluteTitle: true,
   keywords: [
     "notícias energia solar",
     "ANEEL",
     "ONS",
     "tarifas de energia",
     "geração distribuída",
+    "bandeira tarifária",
     "mercado fotovoltaico",
   ],
 });

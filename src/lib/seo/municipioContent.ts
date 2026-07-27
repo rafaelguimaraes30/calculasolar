@@ -48,11 +48,27 @@ export function buildMunicipioSeoSections(
   return [
     {
       paragraphs: [
-        `${municipio.nome}, localizada na região ${regiao} (${municipio.uf}), ${SOLAR_INTRO[tier]}. ` +
-          `A cidade permite dimensionar sistemas fotovoltaicos com dados reais de localização e tarifa.`,
+        `Energia solar em ${municipio.nome}: a cidade, localizada na região ${regiao} (${municipio.uf}), ${SOLAR_INTRO[tier]}. ` +
+          `Aqui você pode dimensionar sistemas fotovoltaicos com dados reais de localização e tarifa.`,
         `Para referência, um sistema residencial de 5 kWp instalado em ${municipio.nome} — com telhado voltado ao Norte ` +
           `e inclinação ideal de ${tilt}° — pode gerar cerca de ${fmt.geracaoAnual} ` +
           `(${fmt.geracaoMensal} em média).`,
+      ],
+    },
+    {
+      heading: `Quanto uma placa de 550W gera por mês em ${municipio.nome}?`,
+      paragraphs: [
+        `A geração de uma placa solar de 550W em ${municipio.nome} depende da irradiação local, da orientação e da inclinação do telhado. ` +
+          `Em boa parte do Brasil, o painel de 550W produz cerca de 60 a 90 kWh por mês — use o simulador para calcular o valor exato nesta cidade.`,
+        `Se a dúvida é quantos kWh produz um painel solar de 550W na sua residência, informe o consumo e a cidade no CalculaSolar e veja a estimativa atualizada.`,
+      ],
+    },
+    {
+      heading: `Quantas placas solares preciso em ${municipio.nome}?`,
+      paragraphs: [
+        `O número de painéis depende do seu consumo mensal em kWh e do potencial solar de ${municipio.nome}-${municipio.uf}. ` +
+          `Residências com consumo médio costumam precisar de sistemas entre 3 kWp e 6 kWp, o que equivale a várias placas de 550W.`,
+        `Como calcular energia solar corretamente: use o histórico da conta de luz, a tarifa local e a irradiação da cidade no simulador gratuito.`,
       ],
     },
     {
@@ -74,7 +90,7 @@ export function buildMunicipioSeoSections(
           : `${municipio.nome} conta com potencial suficiente para atender residências e pequenos comércios ` +
             "com sistemas bem dimensionados.",
         `Use o simulador CalculaSolar para informar seu consumo mensal em kWh e obter o dimensionamento personalizado ` +
-          `para ${municipio.nome}-${municipio.uf}, com tarifa e módulos atualizados.`,
+          `para ${municipio.nome}-${municipio.uf}, com tarifa e módulos atualizados. Assim você descobre o preço da energia solar no seu caso e a economia projetada.`,
       ],
     },
   ];

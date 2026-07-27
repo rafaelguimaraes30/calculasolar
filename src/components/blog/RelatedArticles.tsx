@@ -25,11 +25,17 @@ export function RelatedArticles({ slug }: RelatedArticlesProps) {
         ))}
       </ul>
       <div className="mt-5 flex flex-wrap gap-4 text-sm">
+        <Link href="/simulador" className="font-medium text-solar-600 hover:text-solar-600/80">
+          Simular Agora
+        </Link>
         <Link href="/" className="font-medium text-solar-600 hover:text-solar-600/80">
           Página inicial
         </Link>
-        <Link href="/simulador" className="font-medium text-solar-600 hover:text-solar-600/80">
-          Simulador
+        <Link
+          href="/blog/quantos-kwh-gera-uma-placa-solar-de-550w-por-mes"
+          className="font-medium text-solar-600 hover:text-solar-600/80"
+        >
+          Geração placa 550W
         </Link>
         <Link href="/ultimas-noticias" className="font-medium text-solar-600 hover:text-solar-600/80">
           Últimas notícias

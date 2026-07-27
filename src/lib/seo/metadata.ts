@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import {
-  SITE_DESCRIPTION,
   SITE_LOCALE,
   SITE_NAME,
   SITE_OG_IMAGE,
@@ -14,16 +13,27 @@ export interface PageSeoInput {
   path: string;
   keywords?: string[];
   type?: "website" | "article";
-  /** Incluir imagens em Open Graph e Twitter (desativado nos artigos do blog) */
+  /** Incluir imagens em Open Graph e Twitter */
   socialImages?: boolean;
+  /**
+   * Quando true, usa o title exatamente como enviado (já otimizado para CTR).
+   * Útil para títulos de 50–60 caracteres com CTA embutido.
+   */
+  absoluteTitle?: boolean;
+}
+
+/** Finaliza title para SERP: evita brand duplicado e respeita CTR absoluto. */
+export function finalizePageTitle(raw: string, absolute = false): string {
+  const title = raw.trim().replace(/\s+/g, " ");
+  if (absolute || title.includes("|") || title.includes(SITE_NAME)) {
+    return title;
+  }
+  return `${title} | ${SITE_NAME}`;
 }
 
 export function buildPageMetadata(input: PageSeoInput): Metadata {
   const url = `${SITE_URL}${input.path}`;
-  const title = input.title.includes(SITE_NAME)
-    ? input.title
-    : `${input.title} | ${SITE_NAME}`;
-
+  const title = finalizePageTitle(input.title, input.absoluteTitle === true);
   const includeSocialImages = input.socialImages !== false;
 
   const ogImages = [
@@ -66,15 +76,20 @@ export function buildPageMetadata(input: PageSeoInput): Metadata {
 
 export function defaultSiteMetadata(): Metadata {
   return buildPageMetadata({
-    title: `${SITE_NAME} — Simule painéis solares para sua casa ou negócio`,
-    description: SITE_DESCRIPTION,
+    title: "CalculaSolar | Simule sua Economia Solar Grátis 2026",
+    description:
+      "Descubra quantas placas solares você precisa, quanto pode economizar e simule gratuitamente seu sistema fotovoltaico com dados reais da sua cidade.",
     path: "/",
+    absoluteTitle: true,
     keywords: [
-      "energia solar",
-      "painéis solares",
+      "calculadora solar",
       "simulador solar",
-      "fotovoltaico",
+      "energia solar",
+      "energia solar preço",
+      "painéis solares",
+      "placa solar 550w",
       "simulador gratuito",
+      "fotovoltaico",
     ],
   });
 }
