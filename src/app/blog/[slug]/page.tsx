@@ -1,4 +1,5 @@
 import { AdSlot } from "@/components/ads/AdSlot";
+import { BlogInteractiveSuite } from "@/components/blog/BlogInteractiveSuite";
 import { Footer } from "@/components/home/Footer";
 import { Navbar } from "@/components/home/Navbar";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
@@ -37,6 +38,9 @@ export async function generateMetadata({ params }: PageProps) {
     title: article.seoTitle ?? article.title,
     description: article.description,
     path: `/blog/${slug}`,
+    canonicalPath: article.canonicalSlug
+      ? `/blog/${article.canonicalSlug}`
+      : undefined,
     keywords: article.keywords,
     type: "article",
     absoluteTitle: true,
@@ -136,6 +140,12 @@ export default async function BlogArticlePage({ params }: PageProps) {
                 </div>
               ))}
             </div>
+
+            {article.interactiveSuite && (
+              <div className="mt-10">
+                <BlogInteractiveSuite suite={article.interactiveSuite} />
+              </div>
+            )}
 
             {article.faq && article.faq.length > 0 && (
               <section className="mt-10 space-y-6">

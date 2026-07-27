@@ -11,13 +11,40 @@ import {
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { SITE_URL } from "@/lib/seo/site";
 import { toMunicipioSlug } from "@/lib/seo/slug";
+import { getModuleById } from "@/lib/solar/modulesData";
 import { isMunicipioPageExcluded } from "@/lib/solar/municipiosData";
+import type { RoofOrientation, RoofTiltChoice } from "@/types/solar";
+
+const ORIENTACOES: readonly RoofOrientation[] = [
+  "norte",
+  "nordeste",
+  "noroeste",
+  "leste",
+  "oeste",
+  "sudeste",
+  "sudoeste",
+  "sul",
+];
+
+const INCLINACOES: readonly RoofTiltChoice[] = [
+  "nao_sei",
+  "5",
+  "10",
+  "15",
+  "20",
+  "25",
+  "30",
+  "35",
+];
 
 interface PageProps {
   searchParams: Promise<{
     cidade?: string;
     uf?: string;
     consumo?: string;
+    modulo?: string;
+    orientacao?: string;
+    inclinacao?: string;
   }>;
 }
 
@@ -43,6 +70,18 @@ export default async function SimuladorPage({ searchParams }: PageProps) {
   const cidade = params.cidade?.trim() ?? "";
   const estado = params.uf?.trim().toUpperCase() ?? "SP";
   const consumo = params.consumo?.trim();
+  const moduloId =
+    params.modulo && getModuleById(params.modulo.trim())
+      ? params.modulo.trim()
+      : undefined;
+  const orientacaoRaw = params.orientacao?.trim().toLowerCase();
+  const orientacao = ORIENTACOES.includes(orientacaoRaw as RoofOrientation)
+    ? (orientacaoRaw as RoofOrientation)
+    : undefined;
+  const inclinacaoRaw = params.inclinacao?.trim().toLowerCase();
+  const inclinacao = INCLINACOES.includes(inclinacaoRaw as RoofTiltChoice)
+    ? (inclinacaoRaw as RoofTiltChoice)
+    : undefined;
 
   const breadcrumbItems: BreadcrumbItem[] = [{ label: "Início", href: "/" }];
   if (cidade && estado) {
@@ -58,9 +97,7 @@ export default async function SimuladorPage({ searchParams }: PageProps) {
 
   const breadcrumbLd = buildBreadcrumbJsonLd([
     { name: "Início", item: SITE_URL },
-    ...(cidade && estado
-      ? [{ name: `Energia Solar em ${cidade}` }]
-      : []),
+    ...(cidade && estado ? [{ name: `Energia Solar em ${cidade}` }] : []),
     { name: "Simulador", item: `${SITE_URL}/simulador` },
   ]);
 
@@ -81,6 +118,9 @@ export default async function SimuladorPage({ searchParams }: PageProps) {
             cidade,
             estado,
             consumo,
+            moduloId,
+            orientacao,
+            inclinacao,
           }}
         />
       </main>

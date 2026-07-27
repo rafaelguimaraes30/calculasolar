@@ -20,6 +20,8 @@ export interface PageSeoInput {
    * Útil para títulos de 50–60 caracteres com CTA embutido.
    */
   absoluteTitle?: boolean;
+  /** Sobrescreve a URL canônica (ex.: consolidar páginas canibalizadas). */
+  canonicalPath?: string;
 }
 
 /** Finaliza title para SERP: evita brand duplicado e respeita CTR absoluto. */
@@ -32,7 +34,8 @@ export function finalizePageTitle(raw: string, absolute = false): string {
 }
 
 export function buildPageMetadata(input: PageSeoInput): Metadata {
-  const url = `${SITE_URL}${input.path}`;
+  const path = input.canonicalPath ?? input.path;
+  const url = `${SITE_URL}${path}`;
   const title = finalizePageTitle(input.title, input.absoluteTitle === true);
   const includeSocialImages = input.socialImages !== false;
 
@@ -58,7 +61,7 @@ export function buildPageMetadata(input: PageSeoInput): Metadata {
     openGraph: {
       title,
       description: input.description,
-      url,
+      url: `${SITE_URL}${input.path}`,
       siteName: SITE_NAME,
       locale: SITE_LOCALE,
       type: input.type ?? "website",

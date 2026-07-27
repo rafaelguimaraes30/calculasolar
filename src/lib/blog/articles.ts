@@ -24,6 +24,17 @@ export interface BlogArticle {
   summary?: string[];
   /** Perguntas frequentes — renderizadas no artigo e no schema FAQPage */
   faq?: BlogFaqItem[];
+  /**
+   * Quando definido, a página aponta canonical para outro slug
+   * (consolidação de canibalização SEO).
+   */
+  canonicalSlug?: string;
+  /** Ativa suite interativa de widgets no artigo */
+  interactiveSuite?:
+    | "placa-550w"
+    | "placa-550w-satelite"
+    | "comparador-modulos"
+    | "economia-solar";
   /** Conteúdo em parágrafos; suporta links markdown [texto](/url) */
   sections: { heading?: string; paragraphs: string[] }[];
 }
@@ -87,6 +98,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     ],
     category: "solar",
     publishedAt: "2026-06-16",
+    interactiveSuite: "placa-550w",
     faq: [
       {
         question: "Uma placa de 550W gera 550 watts o tempo todo?",
@@ -95,18 +107,25 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       },
       {
         question: "Quantos kWh uma placa de 550W gera por dia?",
-        answer:
-          "Em boa parte do Brasil, entre aproximadamente 2 e 3 kWh por dia, dependendo da irradiação da região.",
+        answer: `Em Goiânia-GO, com o motor do CalculaSolar, a média fica em torno de ${(painel550.geracaoPainel / 30).toFixed(1).replace(".", ",")} kWh/dia (cerca de ${formatInteger(painel550.geracaoPainel)} kWh/mês). Em outras cidades o valor muda com o GHI local — use o simulador rápido desta página.`,
       },
       {
         question: "Quantas placas de 550W são necessárias para gerar 500 kWh por mês?",
         answer:
-          "Em média entre 7 e 8 módulos, dependendo da cidade.",
+          "Depende da cidade. Use o simulador rápido ou a calculadora embutida abaixo informando 500 kWh de consumo para obter a quantidade exata de módulos.",
       },
       {
         question: "Vale a pena comprar placas de 550W?",
         answer:
-          "Sim. São módulos bastante eficientes e amplamente utilizados em projetos atuais.",
+          "Sim. São módulos amplamente utilizados. Compare 500W a 700W no comparador desta página para ver quantidade, área e economia no mesmo consumo.",
+      },
+      {
+        question: "Quantos kWh gera uma placa solar de 550W por mês?",
+        answer: `No motor oficial do CalculaSolar, em Goiânia-GO a estimativa é cerca de ${formatInteger(painel550.geracaoPainel)} kWh/mês por placa (orientação Norte). Veja a tabela dinâmica desta página para Salvador, Curitiba, Brasília e outras cidades.`,
+      },
+      {
+        question: "Uma placa de 550W gera quanto?",
+        answer: `Gera a potência de pico de 550W apenas em condições ideais. Em operação real, o CalculaSolar estima a energia em kWh — por exemplo cerca de ${formatInteger(painel550.geracaoPainel)} kWh/mês em Goiânia. Simule sua cidade nos widgets desta página.`,
       },
     ],
     sections: [
@@ -135,7 +154,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         paragraphs: [
           "As regiões Norte, Nordeste e Centro-Oeste costumam apresentar maior irradiação solar e, consequentemente, maior produção anual.",
           "Já estados da região Sul tendem a produzir um pouco menos durante o inverno, embora continuem sendo excelentes locais para geração de energia solar.",
-          "Por isso, o mesmo painel pode gerar resultados diferentes dependendo da cidade onde é instalado.",
+          "Por isso, o mesmo painel pode gerar resultados diferentes dependendo da cidade onde é instalado. A tabela e os exemplos reais mais abaixo nesta página mostram a produção calculada automaticamente para Salvador, Curitiba, Brasília, Porto Alegre e outras cidades — sem números inventados.",
         ],
       },
       {
@@ -874,23 +893,26 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       "módulo 550 watts",
     ],
     category: "equipamento",
+    canonicalSlug: "quantos-kwh-gera-uma-placa-solar-de-550w-por-mes",
+    interactiveSuite: "placa-550w-satelite",
     sections: [
       {
         paragraphs: [
-          "Uma placa solar de 550W pode gerar, em média, entre 2,2 kWh e 3,0 kWh por dia, dependendo da irradiação solar da região, inclinação e condições climáticas.",
+          `Uma placa solar de 550W, no motor do CalculaSolar, gera cerca de ${formatInteger(painel550.geracaoPainel)} kWh por mês em Goiânia-GO (orientação Norte). O valor muda por cidade conforme o GHI.`,
+          "Para a resposta completa — tabela dinâmica por cidade, comparador de módulos, simulador rápido e calculadora embutida — consulte o guia principal: [quantos kWh gera uma placa solar de 550W por mês](/blog/quantos-kwh-gera-uma-placa-solar-de-550w-por-mes).",
         ],
       },
       {
         heading: "Geração mensal no Brasil",
         paragraphs: [
-          "No Brasil, que possui alta incidência solar, um sistema com esse tipo de módulo pode gerar aproximadamente 80 kWh a 100 kWh por mês por painel.",
-          "Isso significa que, em um sistema residencial com 10 painéis de 550W, a geração mensal pode ultrapassar 800 kWh.",
+          "Não use faixas genéricas copiadas de outras cidades. A produção mensal deve ser calculada com irradiação local, inclinação e Performance Ratio — exatamente o que o simulador do CalculaSolar faz.",
+          "Abra o guia principal para ver exemplos em Salvador, Curitiba, Brasília e Porto Alegre gerados automaticamente.",
         ],
       },
       {
         heading: "Conclusão",
         paragraphs: [
-          "A placa de 550W é atualmente uma das mais eficientes para sistemas residenciais, oferecendo ótimo equilíbrio entre custo e geração.",
+          "A placa de 550W continua sendo uma das mais usadas em projetos residenciais. Para saber quanto ela gera na sua cidade, use o [cálculo completo e interativo](/blog/quantos-kwh-gera-uma-placa-solar-de-550w-por-mes) ou o [simulador](/simulador).",
         ],
       },
     ],
@@ -1074,11 +1096,13 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       "Veja quantos kWh um painel solar de 550W gera por mês com dados reais. Compare a produção e simule energia solar na sua cidade gratuitamente.",
     keywords: ["painel 550W", "geração solar", "módulo fotovoltaico", "kWh"],
     category: "equipamento",
+    canonicalSlug: "quantos-kwh-gera-uma-placa-solar-de-550w-por-mes",
+    interactiveSuite: "placa-550w-satelite",
     sections: [
       {
         paragraphs: [
           `Um módulo ${painel550.modulo.fabricante} ${painel550.modulo.modelo} (${painel550.modulo.potenciaW} W), em condições típicas de Goiânia-GO com telhado ao Norte, gera aproximadamente ${formatInteger(painel550.geracaoPainel)} kWh por mês.`,
-          `A geração real depende da cidade, orientação, inclinação do telhado e sombreamento. O CalculaSolar utiliza dados por município para estimar com mais precisão.`,
+          "Para tabelas por cidade, comparador de potências e calculadora embutida, veja o guia canônico: [quantos kWh gera uma placa solar de 550W por mês](/blog/quantos-kwh-gera-uma-placa-solar-de-550w-por-mes).",
         ],
       },
       {
@@ -1086,7 +1110,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         paragraphs: [
           "Orientação do telhado: Norte é a mais eficiente no Brasil.",
           "Inclinação: próxima à latitude local maximiza a captura.",
-          "Localização: o potencial solar varia significativamente entre regiões.",
+          "Localização: o potencial solar varia significativamente entre regiões — por isso o CalculaSolar calcula cidade a cidade.",
         ],
       },
     ],

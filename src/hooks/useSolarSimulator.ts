@@ -14,6 +14,8 @@ import {
 } from "@/lib/solar/validate";
 import type {
   PropertyType,
+  RoofOrientation,
+  RoofTiltChoice,
   SimulationFormData,
   SimulationFormErrors,
   SimulationInput,
@@ -26,6 +28,9 @@ export interface SolarSimulatorInitialValues {
   cidade?: string;
   estado?: string;
   consumo?: string;
+  moduloId?: string;
+  orientacao?: RoofOrientation;
+  inclinacao?: RoofTiltChoice;
 }
 
 const defaultForm: SimulationFormData = {
@@ -78,6 +83,9 @@ export function useSolarSimulator(initial?: SolarSimulatorInitialValues) {
     cidade: initial?.cidade ?? defaultForm.cidade,
     estado: initial?.estado ?? defaultForm.estado,
     consumo: initial?.consumo ?? defaultForm.consumo,
+    moduloId: initial?.moduloId ?? defaultForm.moduloId,
+    orientacao: initial?.orientacao ?? defaultForm.orientacao,
+    inclinacao: initial?.inclinacao ?? defaultForm.inclinacao,
   });
   const [errors, setErrors] = useState<SimulationFormErrors>({});
   const [result, setResult] = useState<SimulationResult | null>(null);
