@@ -7,14 +7,18 @@ import {
   subscribeConsent,
   type ConsentStatus,
 } from "@/lib/analytics/consent";
-import { GA_MEASUREMENT_ID, isGaConfigured } from "@/lib/analytics/ga";
-import Script from "next/script";
+import {
+  GA_MEASUREMENT_ID,
+  isGaConfigured,
+  updateAnalyticsConsent,
+} from "@/lib/analytics/ga";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import {
   createContext,
   Suspense,
   useCallback,
   useContext,
-  useState,
+  useEffect,
   useSyncExternalStore,
   type ReactNode,
 } from "react";
@@ -55,24 +59,32 @@ export function AnalyticsProvider({ children }: AnalyticsProviderProps) {
     () => null,
   );
   const isClient = useIsClient();
-  const [gaReady, setGaReady] = useState(false);
+  const gaConfigured = isGaConfigured();
 
   const handleAccept = useCallback(() => {
     setStoredConsent("accepted");
+    updateAnalyticsConsent(true);
   }, []);
 
   const handleReject = useCallback(() => {
     setStoredConsent("rejected");
-    setGaReady(false);
+    updateAnalyticsConsent(false);
   }, []);
 
   const reopenConsentBanner = useCallback(() => {
     clearStoredConsent();
-    setGaReady(false);
+    updateAnalyticsConsent(false);
   }, []);
 
+  // Mantém Consent Mode alinhado com a preferência persistida após o gtag carregar.
+  useEffect(() => {
+    if (!gaConfigured || !isClient) return;
+    if (consent === "accepted") updateAnalyticsConsent(true);
+    if (consent === "rejected") updateAnalyticsConsent(false);
+  }, [consent, gaConfigured, isClient]);
+
   const showBanner = isClient && consent === null;
-  const analyticsEnabled = consent === "accepted" && isGaConfigured();
+  const trackingEnabled = consent === "accepted" && gaConfigured;
 
   return (
     <ConsentContext.Provider value={{ consent, reopenConsentBanner }}>
@@ -80,36 +92,16 @@ export function AnalyticsProvider({ children }: AnalyticsProviderProps) {
         <CookieConsentBanner onAccept={handleAccept} onReject={handleReject} />
       )}
 
-      {analyticsEnabled && (
-        <>
-          <Script
-            id="google-analytics-consent-default"
-            strategy="afterInteractive"
-          >
-            {`
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('consent', 'default', {
-                analytics_storage: 'denied',
-                ad_storage: 'denied',
-                wait_for_update: 500
-              });
-            `}
-          </Script>
-          <Script
-            src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-            strategy="afterInteractive"
-            onReady={() => setGaReady(true)}
-          />
-        </>
-      )}
+      {/*
+        Carrega gtag sempre que o ID estiver configurado (Consent Mode).
+        Com analytics_storage=denied, o GA envia pings sem cookies — a tag
+        fica detectável pelo Google. Storage completo só após "Aceitar".
+      */}
+      {gaConfigured && <GoogleAnalytics gaId={GA_MEASUREMENT_ID} />}
 
-      {analyticsEnabled && (
+      {trackingEnabled && (
         <Suspense fallback={null}>
-          <GoogleAnalyticsPageView
-            enabled={analyticsEnabled}
-            gaReady={gaReady}
-          />
+          <GoogleAnalyticsPageView enabled={trackingEnabled} />
         </Suspense>
       )}
 

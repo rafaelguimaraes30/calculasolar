@@ -2,44 +2,50 @@
 
 import {
   buildPagePath,
-  initGoogleAnalytics,
   trackPageView,
 } from "@/lib/analytics/ga";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useRef } from "react";
 
 interface GoogleAnalyticsPageViewProps {
+  /** Só rastreia page_view completo quando o consentimento foi aceito. */
   enabled: boolean;
-  gaReady: boolean;
 }
 
+/**
+ * Complementa o <GoogleAnalytics /> do @next/third-parties nas
+ * navegações client-side do App Router (quando Enhanced Measurement
+ * não cobrir o history change).
+ */
 export function GoogleAnalyticsPageView({
   enabled,
-  gaReady,
 }: GoogleAnalyticsPageViewProps) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const lastTrackedPath = useRef<string | null>(null);
-  const hasInitialized = useRef(false);
+  const isFirstPath = useRef(true);
 
   useEffect(() => {
-    if (!enabled || !gaReady) return;
-
-    if (!hasInitialized.current) {
-      initGoogleAnalytics();
-      const pagePath = buildPagePath(pathname, searchParams.toString());
-      lastTrackedPath.current = pagePath;
-      trackPageView(pagePath);
-      hasInitialized.current = true;
+    if (!enabled) {
+      lastTrackedPath.current = null;
+      isFirstPath.current = true;
       return;
     }
 
     const pagePath = buildPagePath(pathname, searchParams.toString());
+
+    // A primeira page_view vem do gtag('config') do GoogleAnalytics.
+    if (isFirstPath.current) {
+      isFirstPath.current = false;
+      lastTrackedPath.current = pagePath;
+      return;
+    }
+
     if (lastTrackedPath.current === pagePath) return;
 
     lastTrackedPath.current = pagePath;
     trackPageView(pagePath);
-  }, [enabled, gaReady, pathname, searchParams]);
+  }, [enabled, pathname, searchParams]);
 
   return null;
 }

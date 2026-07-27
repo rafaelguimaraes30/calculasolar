@@ -1,30 +1,50 @@
 export const GA_MEASUREMENT_ID =
-  process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? "";
+  process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() ?? "";
 
+/** Valida ID de medição GA4 (formato G-XXXXXXXX). */
 export function isGaConfigured(): boolean {
-  return GA_MEASUREMENT_ID.length > 0;
+  return /^G-[A-Z0-9]+$/i.test(GA_MEASUREMENT_ID);
 }
 
-export function initGoogleAnalytics(): void {
-  if (!isGaConfigured()) return;
-  if (typeof window === "undefined" || typeof window.gtag !== "function") return;
+const DENIED_CONSENT = {
+  analytics_storage: "denied",
+  ad_storage: "denied",
+  ad_user_data: "denied",
+  ad_personalization: "denied",
+} as const;
 
-  window.gtag("js", new Date());
-  window.gtag("consent", "update", {
-    analytics_storage: "granted",
-    ad_storage: "denied",
-  });
-  window.gtag("config", GA_MEASUREMENT_ID, {
-    send_page_view: false,
-  });
+const GRANTED_ANALYTICS_CONSENT = {
+  analytics_storage: "granted",
+  ad_storage: "denied",
+  ad_user_data: "denied",
+  ad_personalization: "denied",
+} as const;
+
+function canUseGtag(): boolean {
+  return typeof window !== "undefined" && typeof window.gtag === "function";
 }
 
+/** Atualiza Consent Mode v2 após escolha do usuário. */
+export function updateAnalyticsConsent(granted: boolean): void {
+  if (!canUseGtag()) return;
+  window.gtag!(
+    "consent",
+    "update",
+    granted ? GRANTED_ANALYTICS_CONSENT : DENIED_CONSENT,
+  );
+}
+
+/**
+ * Page view em navegações do App Router (pushState).
+ * A visualização inicial é enviada pelo <GoogleAnalytics /> (gtag config).
+ */
 export function trackPageView(pagePath: string): void {
-  if (!isGaConfigured()) return;
-  if (typeof window === "undefined" || typeof window.gtag !== "function") return;
+  if (!isGaConfigured() || !canUseGtag()) return;
 
-  window.gtag("config", GA_MEASUREMENT_ID, {
+  window.gtag!("event", "page_view", {
     page_path: pagePath,
+    page_location: window.location.href,
+    page_title: document.title,
   });
 }
 

@@ -1,4 +1,5 @@
 import { AnalyticsProvider } from "@/components/analytics/AnalyticsProvider";
+import { GoogleConsentDefaultScript } from "@/components/analytics/GoogleConsentDefaultScript";
 import { defaultSiteMetadata } from "@/lib/seo/metadata";
 import { SITE_URL } from "@/lib/seo/site";
 import type { Metadata } from "next";
@@ -29,6 +30,7 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
     >
       <body className="min-h-screen antialiased">
+        <GoogleConsentDefaultScript />
         <AnalyticsProvider>{children}</AnalyticsProvider>
       </body>
     </html>
