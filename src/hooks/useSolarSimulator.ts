@@ -4,6 +4,7 @@ import { calculateSolarSimulation } from "@/lib/solar/calculate";
 import { LOADING_DURATION_MS } from "@/lib/solar/constants";
 import { DEFAULT_MODULE_ID } from "@/lib/solar/modulesData";
 import {
+  getPreferredTarifaKeyForUf,
   getTarifaByKey,
   resolveTarifaParaSimulacao,
 } from "@/lib/solar/tarifasCursorData";
@@ -78,14 +79,18 @@ function buildSimulationInput(form: SimulationFormData): SimulationInput | null 
 }
 
 export function useSolarSimulator(initial?: SolarSimulatorInitialValues) {
+  const initialEstado = initial?.estado ?? defaultForm.estado;
+  const initialTarifaKey = getPreferredTarifaKeyForUf(initialEstado) ?? "";
+
   const [form, setForm] = useState<SimulationFormData>({
     ...defaultForm,
     cidade: initial?.cidade ?? defaultForm.cidade,
-    estado: initial?.estado ?? defaultForm.estado,
+    estado: initialEstado,
     consumo: initial?.consumo ?? defaultForm.consumo,
     moduloId: initial?.moduloId ?? defaultForm.moduloId,
     orientacao: initial?.orientacao ?? defaultForm.orientacao,
     inclinacao: initial?.inclinacao ?? defaultForm.inclinacao,
+    tarifaConcessionariaKey: initialTarifaKey,
   });
   const [errors, setErrors] = useState<SimulationFormErrors>({});
   const [result, setResult] = useState<SimulationResult | null>(null);
@@ -148,14 +153,16 @@ export function useSolarSimulator(initial?: SolarSimulatorInitialValues) {
       setForm((prev) => {
         let next = { ...prev, [field]: value };
 
-        if (
-          field === "estado" &&
-          prev.tarifaModo === "concessionaria" &&
-          prev.tarifaConcessionariaKey
-        ) {
-          const record = getTarifaByKey(prev.tarifaConcessionariaKey);
+        if (field === "estado" && prev.tarifaModo === "concessionaria") {
+          const record = prev.tarifaConcessionariaKey
+            ? getTarifaByKey(prev.tarifaConcessionariaKey)
+            : undefined;
           if (!record || record.uf !== value) {
-            next = { ...next, tarifaConcessionariaKey: "" };
+            next = {
+              ...next,
+              tarifaConcessionariaKey:
+                getPreferredTarifaKeyForUf(String(value)) ?? "",
+            };
           }
         }
 
@@ -203,20 +210,23 @@ export function useSolarSimulator(initial?: SolarSimulatorInitialValues) {
   const selectCity = useCallback(
     (cidade: string, estado: string) => {
       setForm((prev) => {
+        const preferredKey =
+          prev.tarifaModo === "concessionaria"
+            ? getPreferredTarifaKeyForUf(estado) ?? ""
+            : prev.tarifaConcessionariaKey;
         const next = {
           ...prev,
           cidade,
           estado,
-          tarifaConcessionariaKey:
-            prev.tarifaModo === "concessionaria" ? "" : prev.tarifaConcessionariaKey,
+          tarifaConcessionariaKey: preferredKey,
         };
         recalculateIfSimulated(next);
         return next;
       });
       setErrors((prev) => {
-        if (!prev.cidade) return prev;
         const next = { ...prev };
         delete next.cidade;
+        delete next.tarifaConcessionariaKey;
         return next;
       });
     },

@@ -176,13 +176,13 @@ export default async function BlogArticlePage({ params }: PageProps) {
                   href="/simulador"
                   className="inline-flex rounded-full bg-gradient-to-r from-solar-500 to-solar-400 px-6 py-2.5 text-sm font-bold text-navy-900 transition-all hover:scale-105"
                 >
-                  Simular Agora
+                  Ir para o simulador
                 </Link>
                 <Link
-                  href="/"
+                  href="/#simulador"
                   className="inline-flex rounded-full border border-navy-800/15 px-6 py-2.5 text-sm font-semibold text-navy-800 transition-colors hover:border-solar-500/40"
                 >
-                  Página inicial
+                  Simular na página inicial
                 </Link>
               </div>
             </div>

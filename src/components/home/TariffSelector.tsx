@@ -187,7 +187,7 @@ export function TariffSelector({
             id="tarifa-concessionaria"
             label="Concessionária"
             error={errors?.tarifaConcessionariaKey}
-            hint={`${totalTarifas} tarifas em ${estado} — busque por distribuidora, subgrupo ou classe`}
+            hint={`${totalTarifas} tarifas em ${estado} — opcional: sem seleção usamos a média da UF. Busque para maior precisão.`}
           >
             <div
               ref={containerRef}

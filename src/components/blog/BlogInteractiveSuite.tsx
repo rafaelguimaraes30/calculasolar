@@ -1,6 +1,6 @@
 import {
   ConsumptionExamples,
-  EmbeddedCalculator,
+  DeferredEmbeddedCalculator,
   GenerationComparison,
   InteractiveInsights,
   build550Insights,
@@ -73,7 +73,7 @@ export function Placa550InteractiveSuite() {
         items={build550Insights("Goiânia", "GO")}
       />
 
-      <EmbeddedCalculator
+      <DeferredEmbeddedCalculator
         title="Calculadora embutida — mesma do CalculaSolar"
         initial={{
           cidade: "Vitória da Conquista",
@@ -142,7 +142,7 @@ export function BlogInteractiveSuite({
     return (
       <div className="space-y-2">
         <QuickSimulation defaultCidade="Curitiba" defaultUf="PR" />
-        <EmbeddedCalculator
+        <DeferredEmbeddedCalculator
           initial={{ cidade: "Curitiba", estado: "PR", consumo: "350" }}
         />
       </div>

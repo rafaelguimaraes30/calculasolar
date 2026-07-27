@@ -9,14 +9,11 @@ const footerLinks = {
     { label: "Benefícios", href: "/#beneficios" },
   ],
   Empresa: [
-    { label: "Sobre nós", href: "#" },
     { label: "Blog", href: "/blog" },
     { label: "Notícias", href: "/ultimas-noticias" },
-    { label: "Contato", href: "#" },
+    { label: "Contato", href: "mailto:contato@calculasolar.com.br" },
   ],
   Legal: [
-    { label: "Privacidade", href: "#" },
-    { label: "Termos de uso", href: "#" },
     { label: "cookies", href: "" },
   ],
 };

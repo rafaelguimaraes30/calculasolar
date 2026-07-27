@@ -3,18 +3,18 @@
 import { formatInteger } from "@/lib/solar/format";
 import type { MonthlyGenerationPoint } from "@/lib/solar/seasonality";
 import { CloudSun, TrendingDown, TrendingUp } from "lucide-react";
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Bar,
   BarChart,
   CartesianGrid,
   Cell,
   ReferenceLine,
-  ResponsiveContainer,
   Tooltip,
   XAxis,
   YAxis,
 } from "recharts";
+
 const EDUCATION_TEXT =
   "A geração solar varia ao longo do ano devido às condições climáticas e posição do sol.";
 
@@ -86,6 +86,48 @@ function CustomTooltip({
   );
 }
 
+/**
+ * Mede o container e só então monta o gráfico.
+ * Evita o warn do Recharts ResponsiveContainer, que inicia com width/height -1
+ * antes do ResizeObserver (ver initialDimension em recharts).
+ */
+function useChartContainerSize() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [size, setSize] = useState<{ width: number; height: number } | null>(
+    null,
+  );
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    const applySize = (width: number, height: number) => {
+      const nextWidth = Math.round(width);
+      const nextHeight = Math.round(height);
+      if (nextWidth <= 0 || nextHeight <= 0) return;
+      setSize((prev) =>
+        prev && prev.width === nextWidth && prev.height === nextHeight
+          ? prev
+          : { width: nextWidth, height: nextHeight },
+      );
+    };
+
+    const rect = el.getBoundingClientRect();
+    applySize(rect.width, rect.height);
+
+    const observer = new ResizeObserver((entries) => {
+      const entry = entries[0];
+      if (!entry) return;
+      applySize(entry.contentRect.width, entry.contentRect.height);
+    });
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return { ref, size };
+}
+
 interface GenerationSeasonChartProps {
   pontos: MonthlyGenerationPoint[];
   geracaoMediaMensalKwh: number;
@@ -98,6 +140,7 @@ export function GenerationSeasonChart({
   animationDelayMs = 0,
 }: GenerationSeasonChartProps) {
   const monthlyData = useMemo(() => toMonthlyChartData(pontos), [pontos]);
+  const { ref: chartContainerRef, size } = useChartContainerSize();
 
   const mediaKwh = useMemo(
     () => Number(Number(geracaoMediaMensalKwh).toFixed(2)),
@@ -146,9 +189,14 @@ export function GenerationSeasonChart({
         </div>
       </div>
 
-      <div className="h-[220px] w-full min-w-0 sm:h-[260px]">
-        <ResponsiveContainer width="100%" height="100%">
+      <div
+        ref={chartContainerRef}
+        className="h-[220px] w-full min-w-0 sm:h-[260px]"
+      >
+        {size ? (
           <BarChart
+            width={size.width}
+            height={size.height}
             data={monthlyData}
             margin={{ top: 16, right: 4, left: -8, bottom: 4 }}
             barCategoryGap="18%"
@@ -215,7 +263,7 @@ export function GenerationSeasonChart({
               ))}
             </Bar>
           </BarChart>
-        </ResponsiveContainer>
+        ) : null}
       </div>
     </div>
   );

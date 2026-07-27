@@ -51,10 +51,7 @@ export function validateSimulationForm(
     errors.estado = "Estado inválido.";
   }
 
-  if (data.tarifaModo === "concessionaria" && !data.tarifaConcessionariaKey.trim()) {
-    errors.tarifaConcessionariaKey =
-      "Selecione a concessionária de energia antes de continuar.";
-  }
+  // Concessionária opcional: resolveTarifaParaSimulacao usa média da UF se vazia.
 
   const consumoStr = data.consumo.trim();
   if (!consumoStr) {

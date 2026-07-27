@@ -5,6 +5,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
+function resolveNavHref(href: string, isHome: boolean): string {
+  if (href.startsWith("/")) return href;
+  if (isHome) return href;
+  return `/${href}`;
+}
+
 const links = [
   { href: "#beneficios", label: "Benefícios" },
   { href: "#como-funciona", label: "Como funciona" },
@@ -33,6 +39,8 @@ export function Navbar() {
       : "bg-navy-900/80 backdrop-blur-md"
     : "bg-navy-900/90 shadow-lg shadow-navy-950/20 backdrop-blur-md";
 
+  const simularHref = isHome ? "#simulador" : "/simulador";
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${headerBackground}`}
@@ -48,34 +56,47 @@ export function Navbar() {
         </Link>
 
         <ul className="hidden items-center gap-8 md:flex">
-          {links.map((link) => (
-            <li key={link.href}>
-              {link.href.startsWith("/") ? (
-                <Link
-                  href={link.href}
-                  className="text-sm font-medium text-white/70 transition-colors hover:text-solar-400"
-                >
-                  {link.label}
-                </Link>
-              ) : (
-                <a
-                  href={link.href}
-                  className="text-sm font-medium text-white/70 transition-colors hover:text-solar-400"
-                >
-                  {link.label}
-                </a>
-              )}
-            </li>
-          ))}
+          {links.map((link) => {
+            const href = resolveNavHref(link.href, isHome);
+            const isRoute = href.startsWith("/") && !href.startsWith("/#");
+            return (
+              <li key={link.href}>
+                {isRoute ? (
+                  <Link
+                    href={href}
+                    className="text-sm font-medium text-white/70 transition-colors hover:text-solar-400"
+                  >
+                    {link.label}
+                  </Link>
+                ) : (
+                  <a
+                    href={href}
+                    className="text-sm font-medium text-white/70 transition-colors hover:text-solar-400"
+                  >
+                    {link.label}
+                  </a>
+                )}
+              </li>
+            );
+          })}
         </ul>
 
         <div className="hidden md:block">
-          <a
-            href="#simulador"
-            className="inline-flex items-center rounded-full bg-gradient-to-r from-solar-500 to-solar-400 px-6 py-2.5 text-sm font-semibold text-navy-900 shadow-lg shadow-solar-500/25 transition-all hover:scale-105 hover:shadow-solar-500/40"
-          >
-            Simular Agora
-          </a>
+          {isHome ? (
+            <a
+              href={simularHref}
+              className="inline-flex items-center rounded-full bg-gradient-to-r from-solar-500 to-solar-400 px-6 py-2.5 text-sm font-semibold text-navy-900 shadow-lg shadow-solar-500/25 transition-all hover:scale-105 hover:shadow-solar-500/40"
+            >
+              Simular Agora
+            </a>
+          ) : (
+            <Link
+              href={simularHref}
+              className="inline-flex items-center rounded-full bg-gradient-to-r from-solar-500 to-solar-400 px-6 py-2.5 text-sm font-semibold text-navy-900 shadow-lg shadow-solar-500/25 transition-all hover:scale-105 hover:shadow-solar-500/40"
+            >
+              Simular Agora
+            </Link>
+          )}
         </div>
 
         <button
@@ -91,35 +112,49 @@ export function Navbar() {
       {open && (
         <div className="border-t border-white/10 bg-navy-900/95 px-4 py-4 backdrop-blur-xl md:hidden">
           <ul className="flex flex-col gap-3">
-            {links.map((link) => (
-              <li key={link.href}>
-                {link.href.startsWith("/") ? (
-                  <Link
-                    href={link.href}
-                    className="block py-2 text-base font-medium text-white/80"
-                    onClick={() => setOpen(false)}
-                  >
-                    {link.label}
-                  </Link>
-                ) : (
-                  <a
-                    href={link.href}
-                    className="block py-2 text-base font-medium text-white/80"
-                    onClick={() => setOpen(false)}
-                  >
-                    {link.label}
-                  </a>
-                )}
-              </li>
-            ))}
+            {links.map((link) => {
+              const href = resolveNavHref(link.href, isHome);
+              const isRoute = href.startsWith("/") && !href.startsWith("/#");
+              return (
+                <li key={link.href}>
+                  {isRoute ? (
+                    <Link
+                      href={href}
+                      className="block py-2 text-base font-medium text-white/80"
+                      onClick={() => setOpen(false)}
+                    >
+                      {link.label}
+                    </Link>
+                  ) : (
+                    <a
+                      href={href}
+                      className="block py-2 text-base font-medium text-white/80"
+                      onClick={() => setOpen(false)}
+                    >
+                      {link.label}
+                    </a>
+                  )}
+                </li>
+              );
+            })}
             <li>
-              <a
-                href="#simulador"
-                className="mt-2 block rounded-full bg-gradient-to-r from-solar-500 to-solar-400 py-3 text-center text-sm font-semibold text-navy-900"
-                onClick={() => setOpen(false)}
-              >
-                Simular Agora
-              </a>
+              {isHome ? (
+                <a
+                  href={simularHref}
+                  className="mt-2 block rounded-full bg-gradient-to-r from-solar-500 to-solar-400 py-3 text-center text-sm font-semibold text-navy-900"
+                  onClick={() => setOpen(false)}
+                >
+                  Simular Agora
+                </a>
+              ) : (
+                <Link
+                  href={simularHref}
+                  className="mt-2 block rounded-full bg-gradient-to-r from-solar-500 to-solar-400 py-3 text-center text-sm font-semibold text-navy-900"
+                  onClick={() => setOpen(false)}
+                >
+                  Simular Agora
+                </Link>
+              )}
             </li>
           </ul>
         </div>

@@ -1,4 +1,5 @@
 import { ConsumptionExamples } from "./ConsumptionExamples";
+import { DeferredEmbeddedCalculator } from "./DeferredEmbeddedCalculator";
 import { EmbeddedCalculator } from "./EmbeddedCalculator";
 import { GenerationComparison } from "./GenerationComparison";
 import { InteractiveInsights, build550Insights } from "./InteractiveInsights";
@@ -10,6 +11,7 @@ import { SolarProductionTable } from "./SolarProductionTable";
 
 export {
   ConsumptionExamples,
+  DeferredEmbeddedCalculator,
   EmbeddedCalculator,
   GenerationComparison,
   InteractiveInsights,

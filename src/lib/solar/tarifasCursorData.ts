@@ -163,6 +163,19 @@ export function getTarifaOptionsCountByUf(estado?: string): number {
   return tarifaOptions.filter((option) => option.record.uf === uf).length;
 }
 
+/**
+ * Melhor tarifa padrão para a UF: B1 Residencial quando existir.
+ * Usado para destravar deep links (cidade/UF) sem exigir busca manual.
+ */
+export function getPreferredTarifaKeyForUf(estado?: string): string | undefined {
+  const uf = normalizeUf(estado);
+  if (!uf) return undefined;
+
+  const inUf = tarifaOptions.filter((option) => option.record.uf === uf);
+  const residencialB1 = inUf.find((option) => isResidencialB1(option.record));
+  return residencialB1?.key ?? inUf[0]?.key;
+}
+
 function normalizeUf(estado?: string): string | undefined {
   const uf = estado?.trim().toUpperCase();
   return uf || undefined;
