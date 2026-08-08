@@ -16,15 +16,18 @@ export function clampSeoText(text: string, max: number): string {
   return `${(lastSpace > max * 0.6 ? cut.slice(0, lastSpace) : cut).trimEnd()}…`;
 }
 
-/** Monta title de município entre 50 e 60 caracteres com CTA de CTR. */
+/**
+ * Monta title de município entre 50 e 60 caracteres com CTA de CTR.
+ * Sempre inclui a UF para diferenciar homônimos entre estados (ex.: Bom Jesus).
+ */
 export function buildMunicipioCtrTitle(nome: string, uf: string): string {
   const candidates = [
-    `Energia Solar em ${nome} | Economia e Simulador`,
-    `Energia Solar em ${nome} | Simule Economia 2026`,
+    `${nome}, ${uf}: Energia Solar, Preço e Economia`,
     `Energia Solar em ${nome}-${uf} | Simule Grátis`,
-    `Solar em ${nome} | Preço, Economia e Simulador`,
+    `Solar em ${nome}-${uf} | Preço, Economia e Simulador`,
     `Solar em ${nome}-${uf} | Calcule Economia 2026`,
-    `Energia Solar ${nome} | Simule Grátis 2026`,
+    `Energia Solar ${nome}-${uf} | Simule Grátis 2026`,
+    `${nome}-${uf}: Energia Solar | Simule Economia`,
   ];
 
   const ideal = candidates.find(

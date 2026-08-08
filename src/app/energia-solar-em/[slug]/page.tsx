@@ -2,10 +2,10 @@ import { Footer } from "@/components/home/Footer";
 import { Navbar } from "@/components/home/Navbar";
 import { MunicipioSeoContent } from "@/components/municipio/MunicipioSeoContent";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { buildMunicipioLocalFaq } from "@/lib/seo/municipioContent";
 import {
   buildBreadcrumbJsonLd,
   buildFaqPageJsonLd,
-  buildMunicipioFaqItems,
   buildMunicipioWebPageJsonLd,
 } from "@/lib/seo/jsonLd";
 import {
@@ -89,7 +89,12 @@ export default async function MunicipioSolarPage({ params }: PageProps) {
     fmt.geracaoAnual,
     fmt.economiaAnual,
   );
-  const faqItems = buildMunicipioFaqItems(municipio.nome, municipio.uf);
+  const faqItems = buildMunicipioLocalFaq(
+    municipio.nome,
+    municipio.uf,
+    preview,
+    fmt,
+  );
 
   const jsonLd = buildMunicipioWebPageJsonLd({
     nome: municipio.nome,
@@ -104,7 +109,7 @@ export default async function MunicipioSolarPage({ params }: PageProps) {
 
   const breadcrumbLd = buildBreadcrumbJsonLd([
     { name: "Início", item: SITE_URL },
-    { name: "Blog", item: `${SITE_URL}/blog` },
+    { name: "Simulador", item: `${SITE_URL}/simulador` },
     { name: `Energia Solar em ${municipio.nome}`, item: pageUrl },
   ]);
 

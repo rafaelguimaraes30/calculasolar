@@ -7,6 +7,7 @@ import {
   buildBreadcrumbJsonLd,
   buildSimuladorFaqJsonLd,
   buildSoftwareApplicationJsonLd,
+  getSimuladorFaqItems,
 } from "@/lib/seo/jsonLd";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { SITE_URL } from "@/lib/seo/site";
@@ -100,6 +101,7 @@ export default async function SimuladorPage({ searchParams }: PageProps) {
     ...(cidade && estado ? [{ name: `Energia Solar em ${cidade}` }] : []),
     { name: "Simulador", item: `${SITE_URL}/simulador` },
   ]);
+  const faqItems = getSimuladorFaqItems();
 
   return (
     <>
@@ -123,6 +125,32 @@ export default async function SimuladorPage({ searchParams }: PageProps) {
             inclinacao,
           }}
         />
+        <section
+          aria-labelledby="simulador-faq-heading"
+          className="bg-background pb-16 sm:pb-24"
+        >
+          <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+            <h2
+              id="simulador-faq-heading"
+              className="text-xl font-bold text-navy-900"
+            >
+              Perguntas frequentes
+            </h2>
+            <div className="mt-6 space-y-4">
+              {faqItems.map((item) => (
+                <div
+                  key={item.question}
+                  className="rounded-xl border border-navy-800/10 bg-white p-4"
+                >
+                  <h3 className="font-semibold text-navy-900">{item.question}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-navy-700/70">
+                    {item.answer}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
       </main>
       <Footer />
     </>

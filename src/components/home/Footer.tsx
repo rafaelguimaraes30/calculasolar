@@ -6,9 +6,10 @@ const footerLinks = {
   Produto: [
     { label: "Simulador", href: "/simulador" },
     { label: "Como funciona", href: "/#como-funciona" },
-    { label: "Benefícios", href: "/#beneficios" },
+    { label: "Metodologia", href: "/metodologia" },
   ],
   Empresa: [
+    { label: "Sobre", href: "/sobre" },
     { label: "Blog", href: "/blog" },
     { label: "Notícias", href: "/ultimas-noticias" },
     { label: "Contato", href: "mailto:contato@calculasolar.com.br" },

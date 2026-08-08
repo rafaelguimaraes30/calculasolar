@@ -50,11 +50,16 @@ export function calculateMunicipioSolarPreview(
 }
 
 export function formatMunicipioPreview(preview: MunicipioSolarPreview) {
+  const placasEm5Kwp = 5000 / 550;
+  const geracaoPainel550Mensal = preview.geracaoMensalKwh / placasEm5Kwp;
+
   return {
     ghi: `${formatDecimal(preview.ghiMedio, 1)} kWh/m²/dia`,
     geracaoAnual: `${formatInteger(preview.geracaoAnualKwh)} kWh/ano`,
     geracaoMensal: `${formatInteger(preview.geracaoMensalKwh)} kWh/mês`,
     economiaAnual: formatCurrency(preview.economiaAnualReais),
     hsp: `${formatDecimal(preview.hspEfetivo, 1)} h/dia`,
+    geracaoPainel550Mensal: `${formatInteger(geracaoPainel550Mensal)} kWh/mês`,
+    geracaoPainel550MensalKwh: geracaoPainel550Mensal,
   };
 }

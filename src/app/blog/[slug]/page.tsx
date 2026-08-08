@@ -1,4 +1,3 @@
-import { AdSlot } from "@/components/ads/AdSlot";
 import { BlogInteractiveSuite } from "@/components/blog/BlogInteractiveSuite";
 import { Footer } from "@/components/home/Footer";
 import { Navbar } from "@/components/home/Navbar";
@@ -53,7 +52,11 @@ export default async function BlogArticlePage({ params }: PageProps) {
   const article = getBlogArticle(slug);
   if (!article) notFound();
 
-  const pageUrl = `${SITE_URL}/blog/${slug}`;
+  // Alinha Article/Breadcrumb JSON-LD com a URL canônica quando houver consolidação.
+  const canonicalPath = article.canonicalSlug
+    ? `/blog/${article.canonicalSlug}`
+    : `/blog/${slug}`;
+  const pageUrl = `${SITE_URL}${canonicalPath}`;
 
   const jsonLd = buildArticleJsonLd(article, pageUrl);
   const breadcrumbLd = buildBreadcrumbJsonLd([
@@ -78,8 +81,6 @@ export default async function BlogArticlePage({ params }: PageProps) {
       {faqLd && <JsonLd data={faqLd} />}
       <Navbar />
       <main className="bg-background">
-        <AdSlot position="top-banner" className="mx-auto mt-4 max-w-7xl px-4 h-20 sm:h-24" />
-
         <article className="py-16 sm:py-24">
           <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
             <Breadcrumbs
@@ -100,8 +101,6 @@ export default async function BlogArticlePage({ params }: PageProps) {
               </h1>
               <p className="mt-4 text-lg text-navy-700/70">{article.description}</p>
             </header>
-
-            <AdSlot position="inline-content" className="my-8 h-20 sm:h-24" />
 
             <div className="prose prose-navy max-w-none space-y-8">
               {article.sections.map((section, i) => (
@@ -179,10 +178,10 @@ export default async function BlogArticlePage({ params }: PageProps) {
                   Ir para o simulador
                 </Link>
                 <Link
-                  href="/#simulador"
+                  href="/metodologia"
                   className="inline-flex rounded-full border border-navy-800/15 px-6 py-2.5 text-sm font-semibold text-navy-800 transition-colors hover:border-solar-500/40"
                 >
-                  Simular na página inicial
+                  Como calculamos
                 </Link>
               </div>
             </div>

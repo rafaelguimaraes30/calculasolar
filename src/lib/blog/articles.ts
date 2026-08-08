@@ -2,6 +2,7 @@ import { calculateMunicipioSolarPreview, formatMunicipioPreview } from "@/lib/so
 import { DEFAULT_MODULE_ID, getModuleById } from "@/lib/solar/modulesData";
 import { calculateSolarSimulation } from "@/lib/solar/calculate";
 import { formatInteger } from "@/lib/solar/format";
+import { isMunicipioPageExcluded } from "@/lib/solar/municipiosData";
 
 export type BlogCategory = "guia" | "cidade" | "equipamento" | "noticias" | "economia" | "solar";
 
@@ -193,8 +194,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         heading: "Conclusão",
         paragraphs: [
-          "Uma placa solar de 550W pode produzir cerca de 70 kWh por mês em condições favoráveis, mas esse valor varia conforme a cidade e as características da instalação — por isso a pergunta quantos kWh gera uma placa solar de 550W por mês exige análise local.",
-          "Antes de investir em energia solar, o ideal é realizar uma simulação personalizada utilizando os dados reais da sua região para dimensionar corretamente o sistema e estimar a economia. Use gratuitamente o [simulador do CalculaSolar](/simulador) ou comece pela [página inicial](/).",
+          `No motor do CalculaSolar, em Goiânia-GO com orientação Norte, uma placa de 550W produz cerca de ${formatInteger(painel550.geracaoPainel)} kWh por mês — o valor muda cidade a cidade conforme o GHI.`,
+          "Antes de investir, faça uma simulação com os dados da sua região: use o [simulador](/simulador) ou veja exemplos como [energia solar em Vitória da Conquista](/energia-solar-em/vitoria-da-conquista-ba) e [energia solar em Salvador](/energia-solar-em/salvador-ba). Detalhes das premissas estão na [metodologia](/metodologia).",
         ],
       },
     ],
@@ -854,16 +855,35 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       "investimento solar",
     ],
     category: "guia",
+    faq: [
+      {
+        question: "Energia solar vale a pena em 2026?",
+        answer:
+          "Sim, principalmente para quem busca reduzir a conta de luz no longo prazo. O retorno do investimento costuma ocorrer entre 3 e 6 anos, conforme região e consumo — use o simulador para estimar o seu caso.",
+      },
+      {
+        question: "Em quanto tempo o sistema solar se paga?",
+        answer:
+          "Em média entre 3 e 6 anos, dependendo da tarifa local, do consumo e do tamanho do sistema. Após o payback, a economia pode ultrapassar grande parte da conta de energia.",
+      },
+      {
+        question: "Como saber se vale a pena na minha cidade?",
+        answer:
+          "Simule no CalculaSolar com sua cidade e consumo mensal, ou veja a página de energia solar do seu município. Os resultados usam irradiação e tarifa locais.",
+      },
+    ],
     sections: [
       {
         paragraphs: [
           "A energia solar continua sendo uma das formas mais eficientes de reduzir o custo da conta de luz no Brasil em 2026. Com o aumento constante das tarifas de energia elétrica, sistemas fotovoltaicos se tornaram ainda mais atrativos para residências e empresas.",
+          "Para estimar o retorno na sua cidade, use o [simulador gratuito](/simulador) ou veja exemplos locais como [energia solar em Salvador](/energia-solar-em/salvador-ba) e [energia solar em Vitória da Conquista](/energia-solar-em/vitoria-da-conquista-ba).",
         ],
       },
       {
         heading: "Retorno do investimento",
         paragraphs: [
           "Em média, o retorno do investimento ocorre entre 3 e 6 anos, dependendo da região e do consumo energético. Após esse período, a economia gerada pode ultrapassar 90% na conta de energia.",
+          "Compare também [quanto custa instalar energia solar em 2026](/blog/quanto-custa-instalar-energia-solar-2026) e [como calcular quantos painéis você precisa](/blog/como-calcular-quantos-paineis-solares).",
         ],
       },
       {
@@ -875,7 +895,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         heading: "Conclusão",
         paragraphs: [
-          "Sim, energia solar vale a pena em 2026, principalmente para quem busca redução de custos a longo prazo e independência energética.",
+          "Sim, energia solar vale a pena em 2026, principalmente para quem busca redução de custos a longo prazo e independência energética. Confira a [metodologia de cálculo](/metodologia) do CalculaSolar para entender as premissas usadas na simulação.",
         ],
       },
     ],
@@ -981,12 +1001,14 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         paragraphs: [
           "A energia solar fotovoltaica funciona a partir da conversão da luz do sol em eletricidade por meio de módulos solares instalados no telhado ou em áreas abertas. Esses módulos captam a radiação solar e a transformam em energia elétrica utilizável em residências, comércios e indústrias.",
+          "Para ver o impacto na sua conta, use o [simulador](/simulador) ou páginas locais como [energia solar em Porto Alegre](/energia-solar-em/porto-alegre-rs).",
         ],
       },
       {
         heading: "Economia na conta de luz",
         paragraphs: [
           "No Brasil, um dos principais atrativos da energia solar é a redução significativa na conta de luz. Em muitos casos, é possível reduzir até 90% do valor mensal da fatura, dependendo do consumo e do dimensionamento do sistema.",
+          "Veja também [energia solar vale a pena em 2026?](/blog/energia-solar-vale-a-pena-2026) e [quanto custa instalar](/blog/quanto-custa-instalar-energia-solar-2026).",
         ],
       },
       {
@@ -1016,16 +1038,35 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       "payback solar",
     ],
     category: "guia",
+    faq: [
+      {
+        question: "Quanto custa instalar energia solar em casa em 2026?",
+        answer:
+          "Sistemas residenciais no Brasil costumam variar entre cerca de R$ 8.000 e R$ 25.000 para residências de pequeno e médio porte, conforme consumo, região e equipamentos. O valor exato depende do dimensionamento — simule no CalculaSolar.",
+      },
+      {
+        question: "O que mais influencia o preço da energia solar?",
+        answer:
+          "A quantidade de módulos necessária para o consumo mensal, além de inversores, estrutura de fixação e mão de obra. Cidade e tarifa local também afetam o retorno financeiro.",
+      },
+      {
+        question: "Em quanto tempo o investimento se paga?",
+        answer:
+          "O sistema costuma se pagar em cerca de 3 a 6 anos, conforme tarifa e perfil de consumo. Depois disso, a geração tende a reduzir fortemente a conta por décadas.",
+      },
+    ],
     sections: [
       {
         paragraphs: [
           "O custo de um sistema de energia solar residencial varia de acordo com o consumo de energia, a região e o tipo de equipamento utilizado. Em média, sistemas residenciais no Brasil podem variar entre R$ 8.000 e R$ 25.000 para residências de pequeno e médio porte.",
+          "Para uma estimativa alinhada ao seu consumo, use o [simulador](/simulador) ou veja o potencial local em páginas como [energia solar em Campinas](/energia-solar-em/campinas-sp) e [energia solar em Fortaleza](/energia-solar-em/fortaleza-ce).",
         ],
       },
       {
         heading: "Fatores que influenciam o custo",
         paragraphs: [
           "O principal fator que determina o custo é a quantidade de módulos fotovoltaicos necessários para suprir o consumo mensal da residência. Outros fatores incluem inversores, estrutura de fixação e mão de obra especializada.",
+          "Se a dúvida é dimensionamento, leia [como calcular quantos painéis solares](/blog/como-calcular-quantos-paineis-solares) e [energia solar vale a pena em 2026?](/blog/energia-solar-vale-a-pena-2026).",
         ],
       },
       {
@@ -1055,10 +1096,28 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       "simulador solar",
     ],
     category: "guia",
+    faq: [
+      {
+        question: "Como calcular quantos painéis solares minha casa precisa?",
+        answer:
+          "Converta o consumo mensal em consumo diário e divida pela geração estimada de cada painel (potência × horas de sol pleno × eficiência do sistema). O simulador do CalculaSolar faz esse cálculo com irradiação da sua cidade.",
+      },
+      {
+        question: "Quais dados preciso para o dimensionamento?",
+        answer:
+          "Consumo médio mensal em kWh, potência dos módulos, irradiação (GHI/HSP) da cidade e perdas do sistema (performance ratio). Orientação e inclinação do telhado também importam.",
+      },
+      {
+        question: "Posso calcular online de forma gratuita?",
+        answer:
+          "Sim. No CalculaSolar você informa cidade e consumo e obtém quantidade de módulos, geração e economia estimada, sem cadastro.",
+      },
+    ],
     sections: [
       {
         paragraphs: [
           "O cálculo da quantidade de painéis solares depende do consumo médio mensal de energia, da potência dos módulos fotovoltaicos e da irradiação solar da região onde o sistema será instalado.",
+          "Comece pelo [simulador gratuito](/simulador) ou veja o potencial da sua cidade, por exemplo em [energia solar em Brasília](/energia-solar-em/brasilia-df) e [energia solar em Recife](/energia-solar-em/recife-pe).",
         ],
       },
       {
@@ -1078,12 +1137,13 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         heading: "Fatores fundamentais",
         paragraphs: [
           "Por isso, dois fatores são fundamentais no dimensionamento: o consumo energético da residência e as condições solares da região onde o sistema será instalado.",
+          "Se você usa módulos de 550W, veja também [quantos kWh gera uma placa solar de 550W por mês](/blog/quantos-kwh-gera-uma-placa-solar-de-550w-por-mes).",
         ],
       },
       {
         heading: "Simulação online",
         paragraphs: [
-          "Ferramentas online de simulação tornam esse processo mais preciso ao considerar automaticamente variáveis como localização geográfica, irradiação solar média e perdas do sistema, facilitando o dimensionamento correto do sistema fotovoltaico.",
+          "Ferramentas online de simulação tornam esse processo mais preciso ao considerar automaticamente variáveis como localização geográfica, irradiação solar média e perdas do sistema, facilitando o dimensionamento correto do sistema fotovoltaico. Detalhes das premissas estão na página de [metodologia](/metodologia).",
         ],
       },
     ],
@@ -1133,7 +1193,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         heading: "Como calcular para sua cidade",
         paragraphs: [
-          "Cada município possui potencial solar diferente. Use o simulador CalculaSolar informando sua cidade para obter números personalizados.",
+          "Cada município possui potencial solar diferente. Use o [simulador CalculaSolar](/simulador) informando sua cidade para obter números personalizados.",
+          "Compare também páginas locais como [energia solar em Salvador](/energia-solar-em/salvador-ba) e [energia solar em Campinas](/energia-solar-em/campinas-sp), ou veja [quantos kWh gera uma placa de 550W](/blog/quantos-kwh-gera-uma-placa-solar-de-550w-por-mes).",
         ],
       },
     ],
@@ -1164,7 +1225,9 @@ export function getBlogArticles(): BlogArticle[] {
 
 /** Artigos mais recentes para a central de notícias e destaques na home. */
 export function getRecentNewsArticles(limit = 12): BlogArticle[] {
-  return getBlogArticles().slice(0, limit);
+  return getBlogArticles()
+    .filter((article) => !article.canonicalSlug)
+    .slice(0, limit);
 }
 
 function relatedArticleScore(current: BlogArticle, candidate: BlogArticle): number {
@@ -1174,18 +1237,124 @@ function relatedArticleScore(current: BlogArticle, candidate: BlogArticle): numb
     candidate.keywords.some((c) => c.toLowerCase() === kw.toLowerCase()),
   );
   score += sharedKeywords.length * 2;
+  // Diversifica o cluster: evita puxar sempre o hub 550W para guias comerciais.
+  if (
+    candidate.slug === "quantos-kwh-gera-uma-placa-solar-de-550w-por-mes" &&
+    current.category !== "equipamento" &&
+    current.category !== "solar"
+  ) {
+    score -= 2;
+  }
   return score;
 }
 
-/** Artigos relacionados por categoria e palavras-chave. */
+/** Artigos relacionados por categoria e palavras-chave (exclui satélites canônicos). */
 export function getRelatedArticles(slug: string, limit = 3): BlogArticle[] {
   const current = getBlogArticle(slug);
   if (!current) return [];
 
   return getBlogArticles()
-    .filter((article) => article.slug !== slug)
+    .filter(
+      (article) =>
+        article.slug !== slug &&
+        !article.canonicalSlug &&
+        article.slug !== current.canonicalSlug,
+    )
     .map((article) => ({ article, score: relatedArticleScore(current, article) }))
     .sort((a, b) => b.score - a.score || a.article.title.localeCompare(b.article.title, "pt-BR"))
     .slice(0, limit)
     .map(({ article }) => article);
+}
+
+type ExploreLink = { href: string; label: string };
+
+/** Links de exploração por cluster (simulador, hubs, notícias) — sem forçar 550W em tudo. */
+export function getClusterExploreLinks(slug: string): ExploreLink[] {
+  const article = getBlogArticle(slug);
+  const links: ExploreLink[] = [
+    { href: "/simulador", label: "Ir para o simulador" },
+  ];
+
+  if (!article) {
+    links.push({ href: "/ultimas-noticias", label: "Últimas notícias" });
+    return links;
+  }
+
+  const is550Cluster =
+    article.interactiveSuite === "placa-550w" ||
+    article.interactiveSuite === "placa-550w-satelite" ||
+    article.slug.includes("550") ||
+    article.canonicalSlug === "quantos-kwh-gera-uma-placa-solar-de-550w-por-mes";
+
+  if (is550Cluster) {
+    links.push({
+      href: "/blog/quantos-kwh-gera-uma-placa-solar-de-550w-por-mes",
+      label: "Guia placa 550W",
+    });
+    links.push({
+      href: "/blog/como-calcular-quantos-paineis-solares",
+      label: "Quantas placas preciso",
+    });
+  } else if (article.category === "economia" || article.slug.includes("custa") || article.slug.includes("vale-a-pena")) {
+    links.push({
+      href: "/blog/quanto-custa-instalar-energia-solar-2026",
+      label: "Custo energia solar",
+    });
+    links.push({
+      href: "/blog/energia-solar-vale-a-pena-2026",
+      label: "Vale a pena?",
+    });
+  } else if (article.category === "noticias") {
+    links.push({ href: "/ultimas-noticias", label: "Últimas notícias" });
+    links.push({
+      href: "/blog/como-funciona-energia-solar-economia-conta-luz",
+      label: "Como funciona",
+    });
+  } else {
+    links.push({
+      href: "/blog/como-calcular-quantos-paineis-solares",
+      label: "Quantas placas preciso",
+    });
+    links.push({
+      href: "/blog/quanto-custa-instalar-energia-solar-2026",
+      label: "Preço energia solar",
+    });
+  }
+
+  links.push({ href: "/metodologia", label: "Metodologia" });
+  return links.filter(
+    (link, index, arr) =>
+      !link.href.endsWith(`/${slug}`) &&
+      arr.findIndex((x) => x.href === link.href) === index,
+  );
+}
+
+const MUNICIPIO_LINK_POOL: { slug: string; label: string }[] = [
+  { slug: "salvador-ba", label: "Energia solar em Salvador" },
+  { slug: "vitoria-da-conquista-ba", label: "Energia solar em Vitória da Conquista" },
+  { slug: "campinas-sp", label: "Energia solar em Campinas" },
+  { slug: "sao-paulo-sp", label: "Energia solar em São Paulo" },
+  { slug: "brasilia-df", label: "Energia solar em Brasília" },
+  { slug: "fortaleza-ce", label: "Energia solar em Fortaleza" },
+  { slug: "porto-alegre-rs", label: "Energia solar em Porto Alegre" },
+  { slug: "recife-pe", label: "Energia solar em Recife" },
+];
+
+/** Municípios em destaque para cluster blog → local (rotaciona por slug do artigo). */
+export function getRelatedMunicipioLinks(
+  articleSlug: string,
+  limit = 3,
+): ExploreLink[] {
+  const hash = [...articleSlug].reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+  const start = hash % MUNICIPIO_LINK_POOL.length;
+  const picked: ExploreLink[] = [];
+  for (let i = 0; i < MUNICIPIO_LINK_POOL.length && picked.length < limit; i++) {
+    const item = MUNICIPIO_LINK_POOL[(start + i) % MUNICIPIO_LINK_POOL.length];
+    if (isMunicipioPageExcluded(item.slug)) continue;
+    picked.push({
+      href: `/energia-solar-em/${item.slug}`,
+      label: item.label,
+    });
+  }
+  return picked;
 }

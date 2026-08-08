@@ -11,7 +11,8 @@ function escapeXml(value: string): string {
 }
 
 export function buildBlogRssXml(): string {
-  const articles = getBlogArticles();
+  // Satélites com canonicalSlug consolidam no hub — fora do feed (mesma regra do sitemap).
+  const articles = getBlogArticles().filter((article) => !article.canonicalSlug);
   const items = articles
     .map((article) => {
       const link = `${SITE_URL}/blog/${article.slug}`;

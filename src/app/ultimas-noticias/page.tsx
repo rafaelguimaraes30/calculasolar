@@ -1,4 +1,3 @@
-import { AdSlot } from "@/components/ads/AdSlot";
 import { ArticleCard } from "@/components/blog/ArticleCard";
 import { Footer } from "@/components/home/Footer";
 import { Navbar } from "@/components/home/Navbar";
@@ -28,7 +27,7 @@ export const metadata = buildPageMetadata({
 });
 
 export default function UltimasNoticiasPage() {
-  const articles = getBlogArticles();
+  const articles = getBlogArticles().filter((article) => !article.canonicalSlug);
   const pageUrl = `${SITE_URL}/ultimas-noticias`;
 
   const collectionLd = buildCollectionPageJsonLd({
@@ -64,8 +63,6 @@ export default function UltimasNoticiasPage() {
       <JsonLd data={blogLd} />
       <Navbar />
       <main className="bg-background">
-        <AdSlot position="top-banner" className="mx-auto mt-4 max-w-7xl px-4 h-20 sm:h-24" />
-
         <section className="py-16 sm:py-24">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <Breadcrumbs
@@ -96,9 +93,7 @@ export default function UltimasNoticiasPage() {
               </Link>
             </div>
 
-            <AdSlot position="inline-content" className="my-8 h-20 sm:h-24" />
-
-            <div className="grid gap-6 md:grid-cols-2">
+            <div className="mt-8 grid gap-6 md:grid-cols-2">
               {articles.map((article) => (
                 <ArticleCard key={article.slug} article={article} />
               ))}

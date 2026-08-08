@@ -25,14 +25,7 @@ export function buildWebSiteJsonLd() {
     url: SITE_URL,
     description: SITE_DESCRIPTION,
     publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: `${SITE_URL}/simulador`,
-      },
-      "query-input": "required name=search_term_string",
-    },
+    // SearchAction removido: não há endpoint de busca com {search_term_string}.
   };
 }
 
@@ -68,53 +61,39 @@ export function buildSoftwareApplicationJsonLd() {
   };
 }
 
+/** Fonte única do FAQ do simulador — HTML visível e JSON-LD usam estes itens. */
+export function getSimuladorFaqItems(): { question: string; answer: string }[] {
+  return [
+    {
+      question: "O simulador do CalculaSolar é gratuito?",
+      answer:
+        "Sim. O CalculaSolar é um simulador gratuito de energia solar para residências e comércios no Brasil.",
+    },
+    {
+      question: "Quais dados preciso para simular energia solar?",
+      answer:
+        "Informe cidade, consumo mensal em kWh, tipo de imóvel, orientação do telhado e módulo fotovoltaico. O simulador calcula geração, economia e payback.",
+    },
+    {
+      question: "O simulador considera a tarifa da minha região?",
+      answer:
+        "Sim. É possível selecionar a concessionária e utilizar tarifas regionais para estimar a economia financeira com maior precisão.",
+    },
+    {
+      question: "Quantos kWh gera uma placa solar de 550W por mês?",
+      answer:
+        "A geração depende da irradiação da cidade, da inclinação e da orientação do telhado. No CalculaSolar você escolhe o módulo de 550W e a cidade para obter a estimativa em kWh — sem usar faixas genéricas de outras regiões.",
+    },
+    {
+      question: "Como descobrir o preço da energia solar para minha casa?",
+      answer:
+        "O preço varia conforme potência, cidade e equipamentos. No CalculaSolar você simula o tamanho do sistema e estima investimento, economia anual e payback gratuitamente.",
+    },
+  ];
+}
+
 export function buildSimuladorFaqJsonLd() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "O simulador do CalculaSolar é gratuito?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Sim. O CalculaSolar é um simulador gratuito de energia solar para residências e comércios no Brasil.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Quais dados preciso para simular energia solar?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Informe cidade, consumo mensal em kWh, tipo de imóvel, orientação do telhado e módulo fotovoltaico. O simulador calcula geração, economia e payback.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "O simulador considera a tarifa da minha região?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Sim. É possível selecionar a concessionária e utilizar tarifas regionais para estimar a economia financeira com maior precisão.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Quantos kWh gera uma placa solar de 550W por mês?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Em boa parte do Brasil, uma placa de 550W gera cerca de 60 a 90 kWh por mês, dependendo da irradiação da cidade, inclinação e orientação do telhado. Use o simulador para calcular com dados da sua região.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Como descobrir o preço da energia solar para minha casa?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "O preço varia conforme potência, cidade e equipamentos. No CalculaSolar você simula o tamanho do sistema e estima investimento, economia anual e payback gratuitamente.",
-        },
-      },
-    ],
-  };
+  return buildFaqPageJsonLd(getSimuladorFaqItems());
 }
 
 export function buildArticleJsonLd(article: BlogArticle, pageUrl: string) {
@@ -271,6 +250,7 @@ export function buildMunicipioArticleJsonLd(input: {
   });
 }
 
+/** @deprecated Prefer buildMunicipioLocalFaq com preview real da cidade. */
 export function buildMunicipioFaqItems(nome: string, uf: string) {
   return [
     {
@@ -284,7 +264,7 @@ export function buildMunicipioFaqItems(nome: string, uf: string) {
     {
       question: "Quantos kWh gera uma placa solar de 550W por mês?",
       answer:
-        "Em média no Brasil, entre cerca de 60 e 90 kWh por mês, variando conforme cidade, orientação e inclinação. Simule com o módulo de 550W para a sua região.",
+        "A geração varia conforme a cidade. Use o simulador do CalculaSolar com o módulo de 550W para obter a estimativa local — não use faixas genéricas de outras regiões.",
     },
     {
       question: `Como calcular o preço da energia solar em ${nome}?`,

@@ -1,4 +1,3 @@
-import { AdSlot } from "@/components/ads/AdSlot";
 import { Footer } from "@/components/home/Footer";
 import { Navbar } from "@/components/home/Navbar";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
@@ -25,7 +24,8 @@ export const metadata = buildPageMetadata({
 });
 
 export default function BlogIndexPage() {
-  const articles = getBlogArticles();
+  // Lista canônica: satélites com canonicalSlug não competem no índice.
+  const articles = getBlogArticles().filter((article) => !article.canonicalSlug);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -45,8 +45,6 @@ export default function BlogIndexPage() {
       <JsonLd data={jsonLd} />
       <Navbar />
       <main className="bg-background">
-        <AdSlot position="top-banner" className="mx-auto mt-4 max-w-7xl px-4 h-20 sm:h-24" />
-
         <section className="py-16 sm:py-24">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <Breadcrumbs
@@ -63,8 +61,6 @@ export default function BlogIndexPage() {
               </Link>
               .
             </p>
-
-            <AdSlot position="inline-content" className="my-8 h-20 sm:h-24" />
 
             <ul className="mt-8 space-y-4">
               {articles.map((article) => (

@@ -61,7 +61,8 @@ export function buildPageMetadata(input: PageSeoInput): Metadata {
     openGraph: {
       title,
       description: input.description,
-      url: `${SITE_URL}${input.path}`,
+      // Alinha OG URL com a canônica (importante em páginas com canonicalPath).
+      url,
       siteName: SITE_NAME,
       locale: SITE_LOCALE,
       type: input.type ?? "website",

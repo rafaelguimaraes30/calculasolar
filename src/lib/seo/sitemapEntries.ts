@@ -35,17 +35,32 @@ export function getStaticPageSitemapEntries(): SitemapUrlEntry[] {
       changefreq: "daily",
       priority: 0.9,
     },
+    {
+      loc: `${SITE_URL}/sobre`,
+      lastmod: today,
+      changefreq: "monthly",
+      priority: 0.6,
+    },
+    {
+      loc: `${SITE_URL}/metodologia`,
+      lastmod: today,
+      changefreq: "monthly",
+      priority: 0.65,
+    },
   ];
 }
 
 export function getBlogSitemapEntries(): SitemapUrlEntry[] {
   const fallbackDate = todayIsoDate();
-  return getBlogArticles().map((article) => ({
-    loc: `${SITE_URL}/blog/${article.slug}`,
-    lastmod: article.publishedAt ?? fallbackDate,
-    changefreq: "monthly" as const,
-    priority: 0.85,
-  }));
+  // Páginas satélite com canonicalSlug consolidam no hub — fora do sitemap.
+  return getBlogArticles()
+    .filter((article) => !article.canonicalSlug)
+    .map((article) => ({
+      loc: `${SITE_URL}/blog/${article.slug}`,
+      lastmod: article.publishedAt ?? fallbackDate,
+      changefreq: "monthly" as const,
+      priority: 0.85,
+    }));
 }
 
 export function getMunicipioSitemapEntries(): SitemapUrlEntry[] {

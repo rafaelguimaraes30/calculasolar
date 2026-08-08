@@ -1,4 +1,8 @@
-import { getRelatedArticles } from "@/lib/blog/articles";
+import {
+  getClusterExploreLinks,
+  getRelatedArticles,
+  getRelatedMunicipioLinks,
+} from "@/lib/blog/articles";
 import Link from "next/link";
 
 interface RelatedArticlesProps {
@@ -7,39 +11,63 @@ interface RelatedArticlesProps {
 
 export function RelatedArticles({ slug }: RelatedArticlesProps) {
   const related = getRelatedArticles(slug, 3);
-  if (related.length === 0) return null;
+  const explore = getClusterExploreLinks(slug);
+  const municipios = getRelatedMunicipioLinks(slug, 3);
+
+  if (related.length === 0 && explore.length === 0 && municipios.length === 0) {
+    return null;
+  }
 
   return (
     <section className="mt-12 rounded-2xl border border-navy-800/10 bg-white p-6">
-      <h2 className="text-lg font-bold text-navy-900">Artigos relacionados</h2>
-      <ul className="mt-4 space-y-3">
-        {related.map((article) => (
-          <li key={article.slug}>
-            <Link
-              href={`/blog/${article.slug}`}
-              className="text-sm font-medium text-navy-800 transition-colors hover:text-solar-600"
-            >
-              {article.title}
-            </Link>
-          </li>
-        ))}
-      </ul>
+      {related.length > 0 && (
+        <>
+          <h2 className="text-lg font-bold text-navy-900">Artigos relacionados</h2>
+          <ul className="mt-4 space-y-3">
+            {related.map((article) => (
+              <li key={article.slug}>
+                <Link
+                  href={`/blog/${article.slug}`}
+                  className="text-sm font-medium text-navy-800 transition-colors hover:text-solar-600"
+                >
+                  {article.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+
+      {municipios.length > 0 && (
+        <div className={related.length > 0 ? "mt-6" : undefined}>
+          <h3 className="text-sm font-bold uppercase tracking-wider text-navy-900">
+            Energia solar por cidade
+          </h3>
+          <ul className="mt-3 flex flex-wrap gap-3 text-sm">
+            {municipios.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="font-medium text-solar-600 hover:text-solar-600/80"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
       <div className="mt-5 flex flex-wrap gap-4 text-sm">
-        <Link href="/simulador" className="font-medium text-solar-600 hover:text-solar-600/80">
-          Ir para o simulador
-        </Link>
-        <Link href="/#simulador" className="font-medium text-solar-600 hover:text-solar-600/80">
-          Simular na página inicial
-        </Link>
-        <Link
-          href="/blog/quantos-kwh-gera-uma-placa-solar-de-550w-por-mes"
-          className="font-medium text-solar-600 hover:text-solar-600/80"
-        >
-          Geração placa 550W
-        </Link>
-        <Link href="/ultimas-noticias" className="font-medium text-solar-600 hover:text-solar-600/80">
-          Últimas notícias
-        </Link>
+        {explore.map((link) => (
+          <Link
+            key={link.href}
+            href={link.href}
+            className="font-medium text-solar-600 hover:text-solar-600/80"
+          >
+            {link.label}
+          </Link>
+        ))}
       </div>
     </section>
   );

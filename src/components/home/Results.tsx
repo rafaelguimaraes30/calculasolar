@@ -8,10 +8,12 @@ import {
   formatPaybackYears,
   capitalizeWords,
 } from "@/lib/solar/format";
-import { AdSlot } from "@/components/ads/AdSlot";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { CalculationParamsCard } from "./CalculationParamsCard";
 import { FinancialResultsCard } from "./FinancialResultsCard";
+import { isMunicipioPageExcluded } from "@/lib/solar/municipiosData";
+import { toMunicipioSlug } from "@/lib/seo/slug";
 import type { SimulationResult } from "@/types/solar";
 import {
   Calendar,
@@ -252,8 +254,6 @@ export function Results({
 
             <CalculationParamsCard result={result} />
 
-            <AdSlot position="after-results" className="mt-8 h-24 sm:h-28" />
-
             <FinancialResultsCard result={result} delayBaseMs={520} />
 
             <div
@@ -286,9 +286,64 @@ export function Results({
                 animationDelayMs={620}
               />
             </div>
+
+            <ResultsNextSteps result={result} />
           </div>
         )}
       </div>
     </section>
+  );
+}
+
+function ResultsNextSteps({ result }: { result: SimulationResult }) {
+  const municipioSlug = toMunicipioSlug(result.input.cidade, result.input.estado);
+  const showMunicipio = !isMunicipioPageExcluded(municipioSlug);
+  const cityLabel = `${capitalizeWords(result.input.cidade)}-${result.input.estado.toUpperCase()}`;
+
+  return (
+    <div
+      className="mt-8 rounded-3xl border border-white/10 bg-white/5 p-6 opacity-0 animate-fade-up backdrop-blur-sm sm:p-8"
+      style={{ animationDelay: "680ms", animationFillMode: "forwards" }}
+    >
+      <h2 className="text-lg font-bold text-white">Próximos passos</h2>
+      <p className="mt-2 max-w-2xl text-sm text-white/65">
+        Continue sem cadastro: entenda o resultado, compare custos e veja o potencial solar
+        da sua cidade.
+      </p>
+      <div className="mt-5 flex flex-wrap gap-3">
+        {showMunicipio && (
+          <Link
+            href={`/energia-solar-em/${municipioSlug}`}
+            className="rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-solar-500/50 hover:bg-white/10"
+          >
+            Energia solar em {cityLabel}
+          </Link>
+        )}
+        <Link
+          href="/blog/quanto-custa-instalar-energia-solar-2026"
+          className="rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-solar-500/50 hover:bg-white/10"
+        >
+          Quanto custa instalar
+        </Link>
+        <Link
+          href="/blog/energia-solar-vale-a-pena-2026"
+          className="rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-solar-500/50 hover:bg-white/10"
+        >
+          Vale a pena?
+        </Link>
+        <Link
+          href="/metodologia"
+          className="rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-solar-500/50 hover:bg-white/10"
+        >
+          Como calculamos
+        </Link>
+        <a
+          href="#simulador"
+          className="rounded-full bg-gradient-to-r from-solar-500 to-solar-400 px-5 py-2.5 text-sm font-bold text-navy-900 transition-all hover:scale-105"
+        >
+          Nova simulação
+        </a>
+      </div>
+    </div>
   );
 }
