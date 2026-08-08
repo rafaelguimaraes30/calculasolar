@@ -326,7 +326,7 @@ function ResultsNextSteps({ result }: { result: SimulationResult }) {
           Quanto custa instalar
         </Link>
         <Link
-          href="/blog/energia-solar-vale-a-pena-2026"
+          href="/blog/vale-a-pena-energia-solar-2026"
           className="rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-solar-500/50 hover:bg-white/10"
         >
           Vale a pena?

@@ -80,6 +80,183 @@ const sistema5 = sistema5KwpSimulation();
 
 export const BLOG_ARTICLES: BlogArticle[] = [
   {
+    slug: "vale-a-pena-energia-solar-2026",
+    title: "Vale a pena instalar energia solar em 2026?",
+    seoTitle: "Vale a Pena Energia Solar em 2026? Custos e Payback",
+    description:
+      "Descubra se vale a pena instalar energia solar em 2026: custos estimados, economia, payback e quando o investimento faz sentido. Simule grátis.",
+    keywords: [
+      "vale a pena energia solar 2026",
+      "energia solar vale a pena",
+      "custo energia solar",
+      "payback energia solar",
+      "economia conta de luz",
+      "lei 14300",
+      "compensação de energia",
+      "instalação energia solar residencial",
+    ],
+    category: "guia",
+    publishedAt: "2026-08-08",
+    interactiveSuite: "economia-solar",
+    summary: [
+      "Em muitos casos residenciais, ainda vale a pena em 2026 — sobretudo com consumo relevante e tarifa elevada.",
+      "O retorno depende de consumo, tarifa, irradiação da cidade, custo do sistema e qualidade da instalação.",
+      "Estimativas de preço e payback no mercado residencial costumam variar bastante; use o simulador com seus dados.",
+      "A compensação na rede e as regras da geração distribuída influenciam a economia ao longo do tempo.",
+    ],
+    faq: [
+      {
+        question: "Ainda vale a pena instalar energia solar em 2026?",
+        answer:
+          "Na maioria dos casos residenciais com consumo relevante e boa área de telhado, sim. O retorno depende da tarifa, da irradiação da cidade e do custo do sistema — simule no CalculaSolar com seu consumo e localização.",
+      },
+      {
+        question: "Quanto custa um sistema de energia solar residencial?",
+        answer:
+          "No conteúdo editorial do CalculaSolar, a faixa citada para residências de pequeno e médio porte fica em torno de R$ 8.000 a R$ 25.000, conforme potência, equipamentos, mão de obra e região. São estimativas de conteúdo — orçamentos reais e o investimento calculado no simulador podem divergir.",
+      },
+      {
+        question: "Em quanto tempo o investimento pode se pagar?",
+        answer:
+          "Estimativas comuns no projeto apontam payback na faixa de cerca de 3 a 6 anos, conforme tarifa e perfil de consumo. Depois do retorno, a economia tende a continuar por muitos anos de vida útil do sistema.",
+      },
+      {
+        question: "Como a Lei 14.300 afeta quem instala agora?",
+        answer:
+          "A Lei 14.300 reorganizou regras da geração distribuída no Brasil, incluindo a forma como créditos e encargos são tratados ao longo do tempo. O impacto no seu caso depende do enquadramento do projeto — use a simulação e uma análise técnica local como referência, não como parecer jurídico.",
+      },
+      {
+        question: "Como saber se vale a pena no meu caso?",
+        answer:
+          "Informe cidade, consumo mensal em kWh e características do telhado no simulador gratuito do CalculaSolar. Você vê dimensão do sistema, geração estimada e economia projetada sem cadastro.",
+      },
+    ],
+    sections: [
+      {
+        paragraphs: [
+          "Sim: para muita gente, ainda vale a pena instalar energia solar em 2026 — principalmente quem tem conta de luz elevada, pretende ficar no imóvel por vários anos e tem telhado com boa exposição ao sol.",
+          "A resposta definitiva, porém, não é universal. O retorno muda com o consumo mensal, a tarifa que você paga, a irradiação da cidade, o preço do kit e da instalação, e com as condições do telhado (orientação, inclinação e sombreamento).",
+          "Neste guia você vê custos e economia em faixas estimativas já usadas no CalculaSolar, o que é payback, o papel da compensação de energia, o que mudou em linhas gerais com a Lei 14.300, para quem faz mais sentido — e quando talvez não valha a pena. No fim, dá para [simular o seu caso](/simulador) com dados da sua cidade.",
+        ],
+      },
+      {
+        heading: "Ainda vale a pena instalar energia solar em 2026?",
+        paragraphs: [
+          "De forma objetiva: sim, continua sendo uma das opções mais usadas no Brasil para reduzir a conta de luz no médio e longo prazo. Módulos ficaram mais eficientes, o mercado de instalação amadureceu e a tarifa elétrica segue sendo um custo sensível no orçamento familiar.",
+          "O que mudou em relação a anos anteriores é menos o “se vale” e mais o “quanto vale no meu perfil”. Quem instala hoje precisa olhar com calma:",
+          "• consumo médio em kWh (histórico da fatura);",
+          "• tarifa efetiva em R$/kWh;",
+          "• potencial solar da cidade (irradiação);",
+          "• custo total instalado (equipamentos + mão de obra);",
+          "• regras de compensação na rede para o seu projeto;",
+          "• qualidade da instalação e manutenção básica.",
+          "Se esses fatores se alinham, o investimento costuma se pagar em poucos anos e continuar gerando economia por décadas. Se o consumo é muito baixo ou o telhado é inadequado, o payback pode alongar — e aí a conta muda. Para uma leitura complementar de preço, veja [quanto custa instalar energia solar em 2026](/blog/quanto-custa-instalar-energia-solar-2026).",
+        ],
+      },
+      {
+        heading: "Quanto custa instalar energia solar em 2026?",
+        paragraphs: [
+          "O preço de um sistema residencial depende da potência (kWp), da marca e eficiência dos módulos e do inversor, da estrutura de fixação, da complexidade do telhado e da região (frete e mão de obra).",
+          "No CalculaSolar, a referência editorial já publicada no artigo de custos para residências de pequeno e médio porte fica em torno de R$ 8.000 a R$ 25.000. Trate esses números como estimativas usadas no conteúdo do site — não como tabela oficial, resultado do motor de cálculo nem proposta comercial. Sistemas maiores, telhados complexos ou equipamentos premium podem sair desse intervalo.",
+          "O que mais empurra o custo para cima ou para baixo:",
+          "• quantidade de placas necessárias para o seu consumo;",
+          "• escolha do módulo (por exemplo, potências como 550W são comuns em projetos residenciais — veja [quantos kWh gera uma placa de 550W por mês](/blog/quantos-kwh-gera-uma-placa-solar-de-550w-por-mes));",
+          "• inversor, string ou microinversores;",
+          "• reforço estrutural, cabeamento e proteção;",
+          "• homologação e acompanhamento junto à distribuidora.",
+          "Antes de fechar orçamento, dimensionar bem o sistema evita pagar por potência ociosa ou ficar curto de geração. O passo a passo está em [como calcular quantos painéis solares](/blog/como-calcular-quantos-paineis-solares).",
+        ],
+      },
+      {
+        heading: "Quanto é possível economizar?",
+        paragraphs: [
+          "A economia mensal estimada segue, em linhas gerais, a energia que o sistema gera (e que você deixa de comprar da rede ou compensa com créditos) multiplicada pela sua tarifa em R$/kWh — descontando o que ainda precisa pagar à distribuidora (disponibilidade, impostos e encargos conforme o caso).",
+          "Exemplo didático (ilustrativo, sem valor fixo de mercado): se o consumo mensal for relevante e o sistema cobrir boa parte desse consumo, a redução na fatura tende a ser maior em reais. Com consumo baixo, a economia absoluta também fica menor — e o payback tende a alongar.",
+          `O CalculaSolar estima geração e economia com irradiação e tarifa de referência da localização informada. Em Goiânia-GO, por exemplo, a referência interna de um sistema de 5 kWp aponta geração da ordem de ${sistema5.fmt.geracaoMensal} (${sistema5.fmt.geracaoAnual}) e economia anual estimada em torno de ${sistema5.fmt.economiaAnual} — valores de simulação do motor do site, não garantia de resultado no seu telhado.`,
+          "Para o mecanismo de créditos e abatimento na conta, leia também [como funciona a energia solar e a economia na conta de luz](/blog/como-funciona-energia-solar-economia-conta-luz).",
+        ],
+      },
+      {
+        heading: "Em quanto tempo o sistema se paga?",
+        paragraphs: [
+          "Payback simples é o tempo até a economia acumulada na conta se aproximar do valor investido no sistema. Nos textos do CalculaSolar, a faixa citada com frequência é cerca de 3 a 6 anos — sempre como estimativa, pois tarifa, consumo e preço instalado mudam o resultado.",
+          "Fatores que costumam acelerar o retorno:",
+          "• tarifa alta e consumo estável ou crescente;",
+          "• boa irradiação local e telhado favorável (no Brasil, Norte costuma ser a melhor orientação);",
+          "• sistema bem dimensionado, sem sobredimensionar à toa;",
+          "• orçamento competitivo com equipamentos adequados.",
+          "Fatores que costumam atrasar o retorno:",
+          "• sombreamento, orientação ruim ou inclinação muito inadequada;",
+          "• consumo muito baixo;",
+          "• custo de instalação elevado para a potência contratada;",
+          "• mudanças no perfil de uso (pessoas saindo de casa, troca de hábitos).",
+          "Depois do payback, o CalculaSolar projeta economia em um horizonte de 25 anos no resultado financeiro do simulador — isso não é garantia de vida útil nem de desempenho do equipamento no seu telhado. Orçamento real e visita técnica continuam indispensáveis.",
+        ],
+      },
+      {
+        heading: "Como funciona a compensação de energia?",
+        paragraphs: [
+          "Na geração distribuída conectada à rede, o sistema injeta o excedente quando produz mais do que a casa consome naquele momento. Esse excedente vira crédito energético que pode abater consumo em outros horários ou períodos, conforme as regras da distribuidora e o enquadramento do consumidor.",
+          "Na prática: de dia o telhado gera; à noite você usa a rede; na fatura, créditos e consumo se encontram. Ainda assim, normalmente permanece um custo mínimo de disponibilidade e outros itens da conta — por isso a economia raramente é “zerar 100% para sempre”, e sim reduzir de forma relevante o que se paga de energia.",
+          "O detalhamento conceitual está no guia [como funciona a energia solar](/blog/como-funciona-energia-solar-economia-conta-luz). Para números no seu CEP e consumo, use o [simulador](/simulador).",
+        ],
+      },
+      {
+        heading: "O que mudou com a Lei 14.300?",
+        paragraphs: [
+          "A Lei 14.300 é o marco legal da geração distribuída no Brasil. Em linguagem simples, ela organizou regras para quem gera a própria energia e injeta na rede, inclusive aspectos de compensação e encargos ao longo do tempo.",
+          "Para o consumidor residencial que avalia instalar em 2026, o ponto prático é: o retorno financeiro precisa ser calculado com as regras vigentes do seu enquadramento, e não com expectativa de “crédito ilimitado sem custo nenhum”. Transições e detalhes regulatórios existem — este artigo não substitui parecer jurídico nem a análise da distribuidora.",
+          "O que você pode fazer com segurança: simular geração e economia com seus dados, comparar orçamentos e pedir ao instalador que explique claramente o enquadramento do projeto e o impacto esperado na fatura.",
+        ],
+      },
+      {
+        heading: "Quando energia solar vale mais a pena?",
+        paragraphs: [
+          "O investimento tende a fazer mais sentido quando:",
+          "• o consumo mensal é médio ou alto (ar-condicionado, chuveiro elétrico, home office, família maior);",
+          "• a tarifa local é elevada;",
+          "• há área de telhado (ou solo) com pouco sombreamento;",
+          "• a orientação e a inclinação são razoáveis ou podem ser otimizadas;",
+          "• você pretende permanecer no imóvel por vários anos;",
+          "• há disciplina para comparar propostas e exigir projeto técnico sério.",
+          "Também ajuda olhar a página da sua cidade, quando disponível — por exemplo [energia solar em Salvador](/energia-solar-em/salvador-ba) ou [energia solar em Campinas](/energia-solar-em/campinas-sp) — para ter uma noção do potencial local antes da simulação completa.",
+        ],
+      },
+      {
+        heading: "Quando pode não valer a pena?",
+        paragraphs: [
+          "Energia solar não é obrigatória para todo mundo. Pode fazer menos sentido quando:",
+          "• o consumo é muito baixo e a economia em reais não cobre o investimento em prazo aceitável;",
+          "• há sombreamento intenso (prédios, árvores, caixas d’água) sem solução viável;",
+          "• o telhado é inadequado estruturalmente ou a área útil é insuficiente;",
+          "• o orçamento de instalação fica muito acima da média para a potência necessária;",
+          "• a ideia é vender o imóvel em prazo curto e o comprador pode não valorizar o sistema;",
+          "• não há interesse em acompanhar homologação e manutenção mínima.",
+          "Nesses casos, às vezes vale esperar, melhorar eficiência energética da casa primeiro, ou reavaliar com novos orçamentos. O [simulador](/simulador) ajuda a enxergar se o cenário atual já fecha a conta.",
+        ],
+      },
+      {
+        heading: "Como saber se vale a pena no meu caso?",
+        paragraphs: [
+          "A forma mais direta no CalculaSolar é:",
+          "1. Abrir o [simulador gratuito](/simulador) (sem cadastro).",
+          "2. Informar cidade, consumo mensal em kWh e dados do telhado/módulo.",
+          "3. Comparar potência sugerida, geração estimada, economia e payback ilustrativo.",
+          "4. Conferir a [metodologia](/metodologia) para entender premissas (GHI, performance ratio, tarifas de referência).",
+          "5. Usar o resultado como base para conversar com instaladores — não como contrato.",
+          "Se ainda estiver na fase de pesquisa de equipamentos, combine com [quantas placas preciso](/blog/como-calcular-quantos-paineis-solares) e com o guia da [placa 550W](/blog/quantos-kwh-gera-uma-placa-solar-de-550w-por-mes).",
+        ],
+      },
+      {
+        heading: "Conclusão",
+        paragraphs: [
+          "Instalar energia solar em 2026 ainda vale a pena para grande parte das residências com consumo relevante, boa exposição solar e horizonte de permanência no imóvel. Custo, economia e payback variam — por isso estimativas genéricas nunca substituem a simulação com seus dados e um projeto técnico local.",
+          "Se a dúvida é “vale no meu caso?”, o próximo passo é prático: [simule agora no CalculaSolar](/simulador) e, se quiser aprofundar preço, leia [quanto custa instalar energia solar em 2026](/blog/quanto-custa-instalar-energia-solar-2026).",
+        ],
+      },
+    ],
+  },
+  {
     slug: "quantos-kwh-gera-uma-placa-solar-de-550w-por-mes",
     title:
       "Quantos kWh Gera uma Placa Solar de 550W por Mês? Veja o Cálculo Completo",
@@ -132,7 +309,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     sections: [
       {
         paragraphs: [
-          "As placas solares de 550W estão entre as mais utilizadas atualmente em projetos residenciais, comerciais e rurais. Mas uma das dúvidas mais pesquisadas por quem está planejando instalar [energia solar](/blog/energia-solar-vale-a-pena-2026) é: afinal, quantos kWh gera uma placa solar de 550W por mês?",
+          "As placas solares de 550W estão entre as mais utilizadas atualmente em projetos residenciais, comerciais e rurais. Mas uma das dúvidas mais pesquisadas por quem está planejando instalar [energia solar](/blog/vale-a-pena-energia-solar-2026) é: afinal, quantos kWh gera uma placa solar de 550W por mês?",
           "A resposta depende principalmente da quantidade de sol disponível na cidade, conhecida como Irradiação Solar Global Horizontal (GHI), além da inclinação do telhado, orientação dos módulos, temperatura ambiente e perdas naturais do sistema.",
           "Neste artigo você vai entender como fazer esse cálculo e descobrir qual pode ser a produção média de uma placa solar de 550W em diferentes regiões do Brasil.",
         ],
@@ -421,7 +598,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
           "O Brasil possui um dos maiores potenciais solares do mundo e continua registrando expansão significativa na instalação de sistemas fotovoltaicos.",
           "A redução dos custos dos equipamentos, linhas de financiamento específicas e o aumento das tarifas de energia contribuíram para acelerar a adoção da tecnologia por famílias e empresas.",
           "Além da economia financeira, a energia solar também contribui para a redução das emissões de gases de efeito estufa e para a diversificação da matriz elétrica nacional.",
-          "Para avaliar se o investimento faz sentido no seu caso, confira se [energia solar vale a pena em 2026](/blog/energia-solar-vale-a-pena-2026) e [quanto custa instalar energia solar](/blog/quanto-custa-instalar-energia-solar-2026) na sua região.",
+          "Para avaliar se o investimento faz sentido no seu caso, confira se [energia solar vale a pena em 2026](/blog/vale-a-pena-energia-solar-2026) e [quanto custa instalar energia solar](/blog/quanto-custa-instalar-energia-solar-2026) na sua região.",
         ],
       },
       {
@@ -536,7 +713,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
           "Quem produz parte da própria energia por meio de painéis solares reduz significativamente a quantidade de energia comprada da distribuidora.",
           "Com isso, o impacto financeiro das bandeiras tarifárias tende a ser muito menor.",
           "Quanto maior a geração própria, menor costuma ser o valor final pago na conta de luz.",
-          "Essa é uma das razões pelas quais a [energia solar continua crescendo no Brasil](/blog/energia-solar-vale-a-pena-2026). Entenda em detalhes [como a energia solar funciona e gera economia](/blog/como-funciona-energia-solar-economia-conta-luz) na prática.",
+          "Essa é uma das razões pelas quais a [energia solar continua crescendo no Brasil](/blog/vale-a-pena-energia-solar-2026). Entenda em detalhes [como a energia solar funciona e gera economia](/blog/como-funciona-energia-solar-economia-conta-luz) na prática.",
         ],
       },
       {
@@ -545,7 +722,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
           "Embora as bandeiras tarifárias sejam temporárias, o histórico brasileiro mostra que períodos de custos elevados podem durar vários meses.",
           "Por isso, muitos consumidores enxergam a energia solar como uma forma de reduzir a exposição aos aumentos tarifários e obter maior previsibilidade nos gastos com eletricidade.",
           "Além da economia mensal, um sistema fotovoltaico pode gerar retorno financeiro ao longo dos anos e reduzir significativamente o impacto de reajustes futuros.",
-          "Para avaliar o investimento no seu caso, veja se [energia solar vale a pena em 2026](/blog/energia-solar-vale-a-pena-2026) e [quanto custa instalar energia solar](/blog/quanto-custa-instalar-energia-solar-2026) na sua região.",
+          "Para avaliar o investimento no seu caso, veja se [energia solar vale a pena em 2026](/blog/vale-a-pena-energia-solar-2026) e [quanto custa instalar energia solar](/blog/quanto-custa-instalar-energia-solar-2026) na sua região.",
         ],
       },
       {
@@ -633,7 +810,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         heading: "Impacto para quem possui energia solar",
         paragraphs: [
           "Para consumidores residenciais e comerciais, o cenário continua favorável.",
-          "O crescimento do armazenamento tende a fortalecer a expansão da [energia solar no Brasil](/blog/energia-solar-vale-a-pena-2026) e aumentar a capacidade do sistema elétrico de absorver novos geradores distribuídos.",
+          "O crescimento do armazenamento tende a fortalecer a expansão da [energia solar no Brasil](/blog/vale-a-pena-energia-solar-2026) e aumentar a capacidade do sistema elétrico de absorver novos geradores distribuídos.",
           "Embora as baterias ainda representem um investimento elevado para muitos consumidores, especialistas acreditam que a popularização da tecnologia deverá reduzir custos e ampliar sua adoção ao longo da próxima década.",
           "Quem já possui ou planeja instalar painéis pode entender melhor a [economia de energia residencial](/blog/como-funciona-energia-solar-economia-conta-luz) e como os créditos de compensação funcionam na prática.",
         ],
@@ -724,7 +901,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
           "Para a grande maioria dos consumidores residenciais e comerciais com sistemas fotovoltaicos, a resposta prática é: não.",
           "Os cortes emergenciais coordenados pelo ONS atingiram geradores conectados em escala que exigem coordenação centralizada. Consumidores com placas no telhado não tiveram seus equipamentos desligados remotamente nem perderam o direito de usar a energia que produzem.",
           "O mecanismo de compensação de energia — que permite abater o consumo da rede com os créditos gerados pelo excedente solar — continua funcionando normalmente. Quem já instalou ou pretende instalar pode seguir contando com esse benefício regulatório.",
-          "O episódio reforça, sim, que o país precisa evoluir sua infraestrutura. Mas isso não diminui o potencial econômico da energia solar para residências e empresas. Para avaliar o retorno do investimento no seu caso, veja se [energia solar vale a pena em 2026](/blog/energia-solar-vale-a-pena-2026) e [quanto custa instalar um sistema residencial](/blog/quanto-custa-instalar-energia-solar-2026).",
+          "O episódio reforça, sim, que o país precisa evoluir sua infraestrutura. Mas isso não diminui o potencial econômico da energia solar para residências e empresas. Para avaliar o retorno do investimento no seu caso, veja se [energia solar vale a pena em 2026](/blog/vale-a-pena-energia-solar-2026) e [quanto custa instalar um sistema residencial](/blog/quanto-custa-instalar-energia-solar-2026).",
         ],
       },
       {
@@ -788,7 +965,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         paragraphs: [
           "O Operador Nacional do Sistema Elétrico (ONS) acionou pela primeira vez um plano emergencial para gerenciamento de excedentes de energia elétrica, após identificar um cenário de elevada geração combinada com baixo consumo em determinadas regiões do país.",
-          "A medida chamou atenção porque demonstra um novo desafio enfrentado pelo sistema elétrico brasileiro: integrar um volume cada vez maior de fontes renováveis, especialmente a [energia solar](/blog/energia-solar-vale-a-pena-2026), mantendo a estabilidade da rede.",
+          "A medida chamou atenção porque demonstra um novo desafio enfrentado pelo sistema elétrico brasileiro: integrar um volume cada vez maior de fontes renováveis, especialmente a [energia solar](/blog/vale-a-pena-energia-solar-2026), mantendo a estabilidade da rede.",
         ],
       },
       {
@@ -855,47 +1032,20 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       "investimento solar",
     ],
     category: "guia",
-    faq: [
-      {
-        question: "Energia solar vale a pena em 2026?",
-        answer:
-          "Sim, principalmente para quem busca reduzir a conta de luz no longo prazo. O retorno do investimento costuma ocorrer entre 3 e 6 anos, conforme região e consumo — use o simulador para estimar o seu caso.",
-      },
-      {
-        question: "Em quanto tempo o sistema solar se paga?",
-        answer:
-          "Em média entre 3 e 6 anos, dependendo da tarifa local, do consumo e do tamanho do sistema. Após o payback, a economia pode ultrapassar grande parte da conta de energia.",
-      },
-      {
-        question: "Como saber se vale a pena na minha cidade?",
-        answer:
-          "Simule no CalculaSolar com sua cidade e consumo mensal, ou veja a página de energia solar do seu município. Os resultados usam irradiação e tarifa locais.",
-      },
-    ],
+    canonicalSlug: "vale-a-pena-energia-solar-2026",
+    interactiveSuite: "economia-solar",
     sections: [
       {
         paragraphs: [
-          "A energia solar continua sendo uma das formas mais eficientes de reduzir o custo da conta de luz no Brasil em 2026. Com o aumento constante das tarifas de energia elétrica, sistemas fotovoltaicos se tornaram ainda mais atrativos para residências e empresas.",
-          "Para estimar o retorno na sua cidade, use o [simulador gratuito](/simulador) ou veja exemplos locais como [energia solar em Salvador](/energia-solar-em/salvador-ba) e [energia solar em Vitória da Conquista](/energia-solar-em/vitoria-da-conquista-ba).",
+          "Sim — em muitos casos residenciais a energia solar ainda vale a pena em 2026, sobretudo com consumo relevante e tarifa elevada. O retorno depende da cidade, do consumo e do custo do sistema.",
+          "Para o guia completo (custos estimados, payback, Lei 14.300, quando faz ou não sentido e simulador), leia: [vale a pena instalar energia solar em 2026?](/blog/vale-a-pena-energia-solar-2026).",
         ],
       },
       {
-        heading: "Retorno do investimento",
+        heading: "Estimativa rápida",
         paragraphs: [
-          "Em média, o retorno do investimento ocorre entre 3 e 6 anos, dependendo da região e do consumo energético. Após esse período, a economia gerada pode ultrapassar 90% na conta de energia.",
-          "Compare também [quanto custa instalar energia solar em 2026](/blog/quanto-custa-instalar-energia-solar-2026) e [como calcular quantos painéis você precisa](/blog/como-calcular-quantos-paineis-solares).",
-        ],
-      },
-      {
-        heading: "Evolução da tecnologia",
-        paragraphs: [
-          "Além disso, a tecnologia dos módulos solares evoluiu significativamente, aumentando a eficiência e reduzindo o custo por watt instalado.",
-        ],
-      },
-      {
-        heading: "Conclusão",
-        paragraphs: [
-          "Sim, energia solar vale a pena em 2026, principalmente para quem busca redução de custos a longo prazo e independência energética. Confira a [metodologia de cálculo](/metodologia) do CalculaSolar para entender as premissas usadas na simulação.",
+          "No CalculaSolar, faixas publicadas apontam sistemas residenciais de pequeno e médio porte em torno de R$ 8.000 a R$ 25.000 e payback ilustrativo de cerca de 3 a 6 anos — sempre como estimativa.",
+          "Use o [simulador](/simulador) ou o [guia completo sobre se vale a pena em 2026](/blog/vale-a-pena-energia-solar-2026) para aprofundar.",
         ],
       },
     ],
@@ -1008,7 +1158,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         heading: "Economia na conta de luz",
         paragraphs: [
           "No Brasil, um dos principais atrativos da energia solar é a redução significativa na conta de luz. Em muitos casos, é possível reduzir até 90% do valor mensal da fatura, dependendo do consumo e do dimensionamento do sistema.",
-          "Veja também [energia solar vale a pena em 2026?](/blog/energia-solar-vale-a-pena-2026) e [quanto custa instalar](/blog/quanto-custa-instalar-energia-solar-2026).",
+          "Veja também [se vale a pena energia solar em 2026](/blog/vale-a-pena-energia-solar-2026) e [quanto custa instalar](/blog/quanto-custa-instalar-energia-solar-2026).",
         ],
       },
       {
@@ -1066,7 +1216,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         heading: "Fatores que influenciam o custo",
         paragraphs: [
           "O principal fator que determina o custo é a quantidade de módulos fotovoltaicos necessários para suprir o consumo mensal da residência. Outros fatores incluem inversores, estrutura de fixação e mão de obra especializada.",
-          "Se a dúvida é dimensionamento, leia [como calcular quantos painéis solares](/blog/como-calcular-quantos-paineis-solares) e [energia solar vale a pena em 2026?](/blog/energia-solar-vale-a-pena-2026).",
+          "Se a dúvida é dimensionamento, leia [como calcular quantos painéis solares](/blog/como-calcular-quantos-paineis-solares) e [se vale a pena energia solar em 2026](/blog/vale-a-pena-energia-solar-2026).",
         ],
       },
       {
@@ -1301,7 +1451,7 @@ export function getClusterExploreLinks(slug: string): ExploreLink[] {
       label: "Custo energia solar",
     });
     links.push({
-      href: "/blog/energia-solar-vale-a-pena-2026",
+      href: "/blog/vale-a-pena-energia-solar-2026",
       label: "Vale a pena?",
     });
   } else if (article.category === "noticias") {

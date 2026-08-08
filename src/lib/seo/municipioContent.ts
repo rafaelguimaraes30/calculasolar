@@ -84,7 +84,7 @@ export function buildMunicipioSeoSections(
           `Valores reais variam conforme consumo, sombreamento e equipamentos escolhidos.`,
         `A orientação recomendada para máxima eficiência no Brasil é o telhado voltado ao Norte. ` +
           `Inclinações próximas à latitude local (${tilt}° em ${municipio.nome}) maximizam a captura solar ao longo do ano. ` +
-          `Leia também [energia solar vale a pena em 2026?](/blog/energia-solar-vale-a-pena-2026) e [quanto custa instalar](/blog/quanto-custa-instalar-energia-solar-2026).`,
+          `Leia também [energia solar vale a pena em 2026?](/blog/vale-a-pena-energia-solar-2026) e [quanto custa instalar](/blog/quanto-custa-instalar-energia-solar-2026).`,
       ],
     },
     {
@@ -148,7 +148,7 @@ export function buildMunicipioRelatedBlogLinks() {
       label: "Quantas placas preciso",
     },
     {
-      href: "/blog/energia-solar-vale-a-pena-2026",
+      href: "/blog/vale-a-pena-energia-solar-2026",
       label: "Energia solar vale a pena?",
     },
   ] as const;
