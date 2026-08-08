@@ -1,5 +1,11 @@
+/**
+ * Measurement ID público do GA4 (aparece no bundle do navegador).
+ * Fallback quando NEXT_PUBLIC_GA_MEASUREMENT_ID não estiver definida (ex.: Hobby sem env).
+ */
+const DEFAULT_GA_MEASUREMENT_ID = "G-8GNZ4NKKCC";
+
 export const GA_MEASUREMENT_ID =
-  process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() ?? "";
+  process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() || DEFAULT_GA_MEASUREMENT_ID;
 
 /** Valida ID de medição GA4 (formato G-XXXXXXXX). */
 export function isGaConfigured(): boolean {
