@@ -14,6 +14,7 @@ import { CalculationParamsCard } from "./CalculationParamsCard";
 import { FinancialResultsCard } from "./FinancialResultsCard";
 import { isMunicipioPageExcluded } from "@/lib/solar/municipiosData";
 import { toMunicipioSlug } from "@/lib/seo/slug";
+import { trackEvent } from "@/lib/analytics/ga";
 import type { SimulationResult } from "@/types/solar";
 import {
   Calendar,
@@ -114,6 +115,9 @@ function EmptyState() {
       </p>
       <a
         href="#simulador"
+        onClick={() =>
+          trackEvent("cta_simulator_click", { location: "results_empty" })
+        }
         className="mt-6 inline-flex rounded-full bg-gradient-to-r from-solar-500 to-solar-400 px-6 py-2.5 text-sm font-bold text-navy-900 transition-all hover:scale-105"
       >
         Ir ao simulador
@@ -274,6 +278,11 @@ export function Results({
                 </div>
                 <a
                   href="#simulador"
+                  onClick={() =>
+                    trackEvent("nova_simulacao_click", {
+                      location: "results_chart",
+                    })
+                  }
                   className="shrink-0 rounded-full bg-gradient-to-r from-solar-500 to-solar-400 px-6 py-3 text-center text-sm font-bold text-navy-900 transition-all hover:scale-105"
                 >
                   Nova simulação
@@ -314,6 +323,12 @@ function ResultsNextSteps({ result }: { result: SimulationResult }) {
         {showMunicipio && (
           <Link
             href={`/energia-solar-em/${municipioSlug}`}
+            onClick={() =>
+              trackEvent("cta_next_step_click", {
+                cta_id: "municipio",
+                destination_path: "/energia-solar-em/[municipio]",
+              })
+            }
             className="rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-solar-500/50 hover:bg-white/10"
           >
             Energia solar em {cityLabel}
@@ -321,24 +336,47 @@ function ResultsNextSteps({ result }: { result: SimulationResult }) {
         )}
         <Link
           href="/blog/quanto-custa-instalar-energia-solar-2026"
+          onClick={() =>
+            trackEvent("cta_next_step_click", {
+              cta_id: "blog_custo",
+              destination_path: "/blog/quanto-custa-instalar-energia-solar-2026",
+            })
+          }
           className="rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-solar-500/50 hover:bg-white/10"
         >
           Quanto custa instalar
         </Link>
         <Link
           href="/blog/vale-a-pena-energia-solar-2026"
+          onClick={() =>
+            trackEvent("cta_next_step_click", {
+              cta_id: "blog_vale_pena",
+              destination_path: "/blog/vale-a-pena-energia-solar-2026",
+            })
+          }
           className="rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-solar-500/50 hover:bg-white/10"
         >
           Vale a pena?
         </Link>
         <Link
           href="/metodologia"
+          onClick={() =>
+            trackEvent("cta_next_step_click", {
+              cta_id: "metodologia",
+              destination_path: "/metodologia",
+            })
+          }
           className="rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-solar-500/50 hover:bg-white/10"
         >
           Como calculamos
         </Link>
         <a
           href="#simulador"
+          onClick={() =>
+            trackEvent("nova_simulacao_click", {
+              location: "results_next_steps",
+            })
+          }
           className="rounded-full bg-gradient-to-r from-solar-500 to-solar-400 px-5 py-2.5 text-sm font-bold text-navy-900 transition-all hover:scale-105"
         >
           Nova simulação

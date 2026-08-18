@@ -17,9 +17,10 @@ import { RoofTiltSelector } from "./RoofTiltSelector";
 
 interface SimulatorProps {
   simulator: UseSolarSimulatorReturn;
+  onFormInteract?: () => void;
 }
 
-export function Simulator({ simulator }: SimulatorProps) {
+export function Simulator({ simulator, onFormInteract }: SimulatorProps) {
   const {
     form,
     errors,
@@ -66,6 +67,9 @@ export function Simulator({ simulator }: SimulatorProps) {
           <div className="lg:col-span-3">
             <form
               onSubmit={handleSubmit}
+              onFocusCapture={onFormInteract}
+              onPointerDownCapture={onFormInteract}
+              onChangeCapture={onFormInteract}
               noValidate
               className="glass-light rounded-3xl border border-navy-800/10 p-6 shadow-xl shadow-navy-900/5 sm:p-8"
             >

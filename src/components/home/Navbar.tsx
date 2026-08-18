@@ -4,6 +4,7 @@ import { Menu, Sun, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { trackEvent } from "@/lib/analytics/ga";
 
 function resolveNavHref(href: string, isHome: boolean): string {
   if (href.startsWith("/")) return href;
@@ -85,6 +86,9 @@ export function Navbar() {
           {isHome ? (
             <a
               href={simularHref}
+              onClick={() =>
+                trackEvent("cta_simulator_click", { location: "navbar_desktop" })
+              }
               className="inline-flex items-center rounded-full bg-gradient-to-r from-solar-500 to-solar-400 px-6 py-2.5 text-sm font-semibold text-navy-900 shadow-lg shadow-solar-500/25 transition-all hover:scale-105 hover:shadow-solar-500/40"
             >
               Simular Agora
@@ -92,6 +96,9 @@ export function Navbar() {
           ) : (
             <Link
               href={simularHref}
+              onClick={() =>
+                trackEvent("cta_simulator_click", { location: "navbar_desktop" })
+              }
               className="inline-flex items-center rounded-full bg-gradient-to-r from-solar-500 to-solar-400 px-6 py-2.5 text-sm font-semibold text-navy-900 shadow-lg shadow-solar-500/25 transition-all hover:scale-105 hover:shadow-solar-500/40"
             >
               Simular Agora
@@ -142,7 +149,12 @@ export function Navbar() {
                 <a
                   href={simularHref}
                   className="mt-2 block rounded-full bg-gradient-to-r from-solar-500 to-solar-400 py-3 text-center text-sm font-semibold text-navy-900"
-                  onClick={() => setOpen(false)}
+                  onClick={() => {
+                    trackEvent("cta_simulator_click", {
+                      location: "navbar_mobile",
+                    });
+                    setOpen(false);
+                  }}
                 >
                   Simular Agora
                 </a>
@@ -150,7 +162,12 @@ export function Navbar() {
                 <Link
                   href={simularHref}
                   className="mt-2 block rounded-full bg-gradient-to-r from-solar-500 to-solar-400 py-3 text-center text-sm font-semibold text-navy-900"
-                  onClick={() => setOpen(false)}
+                  onClick={() => {
+                    trackEvent("cta_simulator_click", {
+                      location: "navbar_mobile",
+                    });
+                    setOpen(false);
+                  }}
                 >
                   Simular Agora
                 </Link>

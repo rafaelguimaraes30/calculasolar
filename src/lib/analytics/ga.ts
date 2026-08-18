@@ -57,3 +57,48 @@ export function trackPageView(pagePath: string): void {
 export function buildPagePath(pathname: string, search: string): string {
   return search ? `${pathname}?${search}` : pathname;
 }
+
+export type GaEventParams = Record<string, string | number | boolean | undefined>;
+
+/**
+ * Eventos customizados do funil (após consentimento aceito).
+ * Sem PII: não envia cidade, e-mail ou consumo exato.
+ */
+export function trackEvent(eventName: string, params?: GaEventParams): void {
+  if (!isGaConfigured() || !canUseGtag()) return;
+  if (typeof window === "undefined") return;
+
+  try {
+    const consent = window.localStorage.getItem("calculasolar_cookie_consent");
+    if (consent !== "accepted") return;
+  } catch {
+    return;
+  }
+
+  const cleaned: Record<string, string | number | boolean> = {};
+  if (params) {
+    for (const [key, value] of Object.entries(params)) {
+      if (value !== undefined) cleaned[key] = value;
+    }
+  }
+
+  cleaned.page_location = `${window.location.origin}${window.location.pathname}`;
+
+  window.gtag!("event", eventName, cleaned);
+}
+
+/** Faixas grossas de consumo (kWh/mês) — sem valor exato. */
+export function consumoBucket(consumoMensalKwh: number): string {
+  if (consumoMensalKwh < 150) return "lt_150";
+  if (consumoMensalKwh < 300) return "150_299";
+  if (consumoMensalKwh < 500) return "300_499";
+  if (consumoMensalKwh < 800) return "500_799";
+  return "800_plus";
+}
+
+/** Faixas grossas de potência (kWp). */
+export function kwpBucket(potenciaKwp: number): string {
+  if (potenciaKwp <= 3) return "ate_3";
+  if (potenciaKwp <= 8) return "de_4_a_8";
+  return "acima_8";
+}

@@ -1,4 +1,7 @@
+"use client";
+
 import { ArrowRight, Sparkles, Zap } from "lucide-react";
+import { trackEvent } from "@/lib/analytics/ga";
 import { SolarIllustration } from "./SolarIllustration";
 
 export function Hero() {
@@ -37,6 +40,9 @@ export function Hero() {
             <div className="animate-fade-up animation-delay-300 mt-10 flex flex-col items-center gap-4 sm:flex-row lg:justify-start">
               <a
                 href="#simulador"
+                onClick={() =>
+                  trackEvent("cta_simulator_click", { location: "hero" })
+                }
                 className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-solar-500 to-solar-400 px-8 py-4 text-base font-bold text-navy-900 shadow-xl shadow-solar-500/30 transition-all hover:scale-105 hover:shadow-solar-500/50 sm:w-auto"
               >
                 Simular Agora

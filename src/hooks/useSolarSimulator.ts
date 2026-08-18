@@ -13,6 +13,11 @@ import {
   scrollToFirstFormError,
   validateSimulationForm,
 } from "@/lib/solar/validate";
+import {
+  consumoBucket,
+  kwpBucket,
+  trackEvent,
+} from "@/lib/analytics/ga";
 import type {
   PropertyType,
   RoofOrientation,
@@ -114,6 +119,7 @@ export function useSolarSimulator(initial?: SolarSimulatorInitialValues) {
   );
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastSimulatedParamsRef = useRef<string | null>(null);
+  const submitLockRef = useRef(false);
 
   const getRecalcSignature = useCallback((formData: SimulationFormData) => {
     return JSON.stringify({
@@ -244,32 +250,56 @@ export function useSolarSimulator(initial?: SolarSimulatorInitialValues) {
       return false;
     }
 
+    if (submitLockRef.current) return false;
+    submitLockRef.current = true;
+
     if (timeoutRef.current) {
       clearTimeout(timeoutRef.current);
     }
 
+    trackEvent("simulation_start", {
+      property_type: form.tipo,
+      uf: form.estado,
+      tariff_mode: form.tarifaModo,
+      connection_type: form.tipoLigacao,
+      consumo_bucket: consumoBucket(Number(form.consumo)),
+    });
+
     setLoading(true);
 
     timeoutRef.current = setTimeout(() => {
-      const input = buildSimulationInput(form);
-      if (!input) {
+      try {
+        const input = buildSimulationInput(form);
+        if (!input) {
+          setLoading(false);
+          return;
+        }
+
+        const simulation = calculateSolarSimulation(input);
+
+        setResult(simulation);
+        lastSimulatedParamsRef.current = getRecalcSignature(form);
+        setHasSimulated(true);
+        setAnimationKey((k) => k + 1);
         setLoading(false);
-        return;
+
+        trackEvent("simulation_complete", {
+          property_type: form.tipo,
+          uf: form.estado,
+          tariff_mode: form.tarifaModo,
+          connection_type: form.tipoLigacao,
+          consumo_bucket: consumoBucket(input.consumoMensalKwh),
+          kwp_bucket: kwpBucket(simulation.potenciaInstaladaKwp),
+        });
+
+        requestAnimationFrame(() => {
+          document
+            .getElementById("resultados")
+            ?.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      } finally {
+        submitLockRef.current = false;
       }
-
-      const simulation = calculateSolarSimulation(input);
-
-      setResult(simulation);
-      lastSimulatedParamsRef.current = getRecalcSignature(form);
-      setHasSimulated(true);
-      setAnimationKey((k) => k + 1);
-      setLoading(false);
-
-      requestAnimationFrame(() => {
-        document
-          .getElementById("resultados")
-          ?.scrollIntoView({ behavior: "smooth", block: "start" });
-      });
     }, LOADING_DURATION_MS);
 
     return true;
