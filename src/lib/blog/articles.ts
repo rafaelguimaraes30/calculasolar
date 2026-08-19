@@ -1,7 +1,8 @@
 import { calculateMunicipioSolarPreview, formatMunicipioPreview } from "@/lib/solar/municipioPreview";
 import { DEFAULT_MODULE_ID, getModuleById } from "@/lib/solar/modulesData";
 import { calculateSolarSimulation } from "@/lib/solar/calculate";
-import { formatInteger } from "@/lib/solar/format";
+import { PERFORMANCE_RATIO } from "@/lib/solar/constants";
+import { formatCurrency, formatDecimal, formatInteger } from "@/lib/solar/format";
 import { isMunicipioPageExcluded } from "@/lib/solar/municipiosData";
 
 export type BlogCategory = "guia" | "cidade" | "equipamento" | "noticias" | "economia" | "solar";
@@ -69,14 +70,22 @@ function painel550Simulation() {
   return { modulo, geracaoPainel, result };
 }
 
-function sistema5KwpSimulation() {
-  const preview = calculateMunicipioSolarPreview("Goiânia", "GO");
+function sistema5KwpFor(cidade: string, uf: string) {
+  const preview = calculateMunicipioSolarPreview(cidade, uf);
   const fmt = formatMunicipioPreview(preview);
-  return { preview, fmt };
+  return {
+    preview,
+    fmt,
+    economiaMensal: formatCurrency(preview.economiaAnualReais / 12),
+    tarifaKwh: `R$ ${formatDecimal(preview.tarifaKwh, 2)}/kWh`,
+  };
 }
 
 const painel550 = painel550Simulation();
-const sistema5 = sistema5KwpSimulation();
+const sistema5 = sistema5KwpFor("Goiânia", "GO");
+const sistema5Campinas = sistema5KwpFor("Campinas", "SP");
+const sistema5Salvador = sistema5KwpFor("Salvador", "BA");
+const prPercent = Math.round(PERFORMANCE_RATIO * 100);
 
 export const BLOG_ARTICLES: BlogArticle[] = [
   {
@@ -381,7 +390,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: "quanto-gasta-um-ar-condicionado-por-mes",
     title:
       "Quanto Gasta um Ar-Condicionado por Mês? Veja o Consumo Real e Como Economizar",
-    seoTitle: "Quanto Gasta um Ar-Condicionado/Mês? Veja Economia",
+    seoTitle: "Quanto Gasta um Ar-Condicionado por Mês? Economia",
     description:
       "Saiba quanto um ar-condicionado consome em kWh e quanto pesa na conta de luz. Veja dicas de economia e descubra se a energia solar compensa agora.",
     keywords: [
@@ -448,18 +457,19 @@ export const BLOG_ARTICLES: BlogArticle[] = [
           "Sim.",
           "Uma das maiores vantagens da energia solar é justamente reduzir o impacto de equipamentos de alto consumo, como o ar-condicionado.",
           "Quanto maior o consumo mensal de energia, maior tende a ser a economia proporcionada por um sistema fotovoltaico corretamente dimensionado.",
+          "Se o ar-condicionado eleva a fatura no verão, vale cruzar esse consumo com o [simulador gratuito](/simulador) e com o guia [energia solar vale a pena em 2026](/blog/vale-a-pena-energia-solar-2026).",
         ],
       },
       {
         heading: "Como descobrir quanto você pode economizar?",
         paragraphs: [
           "Cada residência possui um perfil diferente de consumo.",
-          "Por isso, a forma mais precisa de saber quanto um sistema solar pode reduzir sua conta é utilizar um simulador que considere:",
+          "Por isso, a forma mais precisa de saber quanto um sistema solar pode reduzir sua conta é utilizar o [simulador do CalculaSolar](/simulador), que considera:",
           "• cidade;",
           "• consumo mensal;",
           "• tarifa da concessionária;",
           "• irradiação solar da região.",
-          "Assim é possível estimar a economia anual, o tamanho do sistema e o tempo aproximado de retorno do investimento.",
+          "Assim é possível estimar a economia anual, o tamanho do sistema e o tempo aproximado de retorno do investimento. Para preço de instalação, veja também [quanto custa instalar energia solar em 2026](/blog/quanto-custa-instalar-energia-solar-2026).",
         ],
       },
       {
@@ -467,6 +477,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         paragraphs: [
           "O ar-condicionado pode representar uma parcela importante da conta de energia, principalmente durante o verão ou em regiões de clima quente.",
           "Conhecer o consumo do equipamento é o primeiro passo para controlar os gastos e avaliar alternativas capazes de reduzir o valor pago mensalmente, como a adoção da energia solar.",
+          "Quando estiver pronto para números do seu imóvel, [simule agora](/simulador) com o consumo médio da conta de luz.",
         ],
       },
     ],
@@ -539,19 +550,19 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         heading: "Como Saber Quanto Você Pode Economizar?",
         paragraphs: [
-          "Cada imóvel possui um perfil de consumo diferente. Por isso, a melhor forma de avaliar o potencial de economia é realizar uma simulação considerando:",
+          "Cada imóvel possui um perfil de consumo diferente. Por isso, a melhor forma de avaliar o potencial de economia é realizar uma simulação no [CalculaSolar](/simulador) considerando:",
           "• Consumo médio mensal;",
           "• Cidade de instalação;",
           "• Tarifa da concessionária local;",
           "• Irradiação solar da região.",
-          "Com essas informações, é possível estimar o tamanho do sistema necessário, o investimento aproximado e a economia projetada ao longo dos anos.",
+          "Com essas informações, é possível estimar o tamanho do sistema necessário, o investimento aproximado e a economia projetada ao longo dos anos. Confira também se [energia solar vale a pena em 2026](/blog/vale-a-pena-energia-solar-2026).",
         ],
       },
       {
         heading: "Vale a Pena se Preocupar com os Próximos Reajustes?",
         paragraphs: [
           "Os sinais do mercado indicam que a energia elétrica continuará sendo um dos principais custos das famílias brasileiras em 2026. A manutenção da bandeira amarela e as projeções de reajustes acima da inflação reforçam a importância de acompanhar o consumo e buscar alternativas para reduzir despesas.",
-          "Para quem deseja entender o impacto desses aumentos no próprio imóvel, ferramentas de simulação podem ajudar a comparar o custo atual da conta de luz com o potencial de economia proporcionado pela energia solar.",
+          "Para quem deseja entender o impacto desses aumentos no próprio imóvel, use o [simulador gratuito](/simulador) para comparar o custo atual da conta de luz com o potencial de economia proporcionado pela energia solar.",
         ],
       },
     ],
@@ -1089,7 +1100,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   },
   {
     slug: "diferenca-kwh-kwp",
-    title: "Diferença entre kWh e kWp",
+    title: "Diferença entre kWh e kWp: o que cada um significa na energia solar",
     seoTitle: "Diferença entre kWh e kWp | Calcule Energia Solar Já",
     description:
       "Entenda a diferença entre kWh e kWp em energia solar de forma simples e descubra como calcular geração, consumo e o tamanho do sistema agora.",
@@ -1101,35 +1112,64 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       "dimensionamento fotovoltaico",
     ],
     category: "guia",
+    faq: [
+      {
+        question: "Qual a diferença entre kWh e kWp?",
+        answer:
+          "kWp é a potência máxima do sistema (capacidade). kWh é a energia gerada ou consumida ao longo do tempo — o que aparece na conta de luz.",
+      },
+      {
+        question: "Um sistema de 5 kWp gera quantos kWh?",
+        answer: `Depende da cidade. Em Goiânia-GO, a referência do CalculaSolar para 5 kWp aponta cerca de ${sistema5.fmt.geracaoMensal}. Use o simulador com sua localização para um número personalizado.`,
+      },
+      {
+        question: "Preciso saber kWh ou kWp para simular?",
+        answer:
+          "Para dimensionar, informe o consumo mensal em kWh (da conta). O simulador estima a potência em kWp e a geração correspondente.",
+      },
+    ],
     sections: [
       {
         paragraphs: [
-          "Uma das dúvidas mais comuns em energia solar é a diferença entre kWh e kWp.",
+          "Uma das dúvidas mais comuns em energia solar é a diferença entre kWh e kWp. Confundir os dois termos atrapalha o dimensionamento e a leitura de propostas comerciais.",
+          "Em resumo: kWp descreve o tamanho (potência) do sistema; kWh descreve a energia que ele produz ou que você consome.",
         ],
       },
       {
         heading: "O que é kWh?",
         paragraphs: [
-          "kWh (quilowatt-hora): representa o consumo ou geração de energia ao longo do tempo. É o que aparece na sua conta de luz.",
+          "kWh (quilowatt-hora) representa o consumo ou a geração de energia ao longo do tempo. É a unidade que aparece na sua conta de luz e nos medidores.",
+          "Exemplo prático: se um ar-condicionado consome 100 kWh em um mês, esse é o volume de energia faturado — independentemente da potência instantânea do aparelho.",
         ],
       },
       {
         heading: "O que é kWp?",
         paragraphs: [
-          "kWp (quilowatt-pico): representa a potência máxima que um sistema fotovoltaico pode gerar em condições ideais.",
+          "kWp (quilowatt-pico) representa a potência máxima que um sistema fotovoltaico pode gerar em condições de teste padronizadas (STC).",
+          "Um sistema de 5 kWp, por exemplo, é composto por vários módulos cuja potência nominal soma cerca de 5.000 W — tipicamente cerca de 9 placas de 550W.",
         ],
       },
       {
         heading: "Capacidade vs. energia produzida",
         paragraphs: [
           "Em outras palavras, kWp é a capacidade do sistema, enquanto kWh é a energia realmente consumida ou produzida.",
-          "Por exemplo, um sistema de 5 kWp pode gerar cerca de 500 a 700 kWh por mês, dependendo da localização.",
+          `Exemplo com o motor do CalculaSolar: em Goiânia-GO, um sistema de referência de 5 kWp gera em média ${sistema5.fmt.geracaoMensal} (${sistema5.fmt.geracaoAnual}), com economia anual estimada de ${sistema5.fmt.economiaAnual}. Em cidades com GHI diferente, esses kWh mudam — a potência em kWp permanece a mesma.`,
+          "Por isso propostas que só citam kWp sem estimar kWh na sua cidade são incompletas.",
+        ],
+      },
+      {
+        heading: "Como usar isso no seu projeto",
+        paragraphs: [
+          "1. Pegue o consumo médio mensal em kWh na conta de luz.",
+          "2. Use o [simulador](/simulador) para estimar a potência em kWp necessária e a geração esperada.",
+          "3. Compare com guias como [quanto gera um sistema de 5 kWp](/blog/quanto-gera-um-sistema-de-5-kwp) e [como calcular quantos painéis solares](/blog/como-calcular-quantos-paineis-solares).",
         ],
       },
       {
         heading: "Conclusão",
         paragraphs: [
-          "Entender essa diferença é essencial para dimensionar corretamente um sistema solar.",
+          "Entender a diferença entre kWh e kWp é essencial para dimensionar corretamente um sistema solar e avaliar se o investimento faz sentido.",
+          "Quando tiver o consumo em mãos, [simule grátis](/simulador) ou leia se [energia solar vale a pena em 2026](/blog/vale-a-pena-energia-solar-2026).",
         ],
       },
     ],
@@ -1213,6 +1253,16 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         ],
       },
       {
+        heading: "Faixas de custo por kWp usadas no CalculaSolar",
+        paragraphs: [
+          "O simulador estima o investimento com faixas de custo por kWp alinhadas a médias de mercado brasileiras (valores ilustrativos, não orçamento comercial):",
+          "• Até 3 kWp: cerca de R$ 4.800 por kWp.",
+          "• De 4 a 8 kWp: cerca de R$ 4.200 por kWp.",
+          "• Acima de 8 kWp: cerca de R$ 3.700 por kWp.",
+          `Exemplo: um sistema de 5 kWp na faixa intermediária fica na ordem de R$ 21.000 de investimento estimado. Em Goiânia-GO, a referência interna de geração para 5 kWp é ${sistema5.fmt.geracaoMensal}, com economia anual estimada de ${sistema5.fmt.economiaAnual} — números do motor do site, sujeitos a telhado, sombreamento e tarifa real.`,
+        ],
+      },
+      {
         heading: "Fatores que influenciam o custo",
         paragraphs: [
           "O principal fator que determina o custo é a quantidade de módulos fotovoltaicos necessários para suprir o consumo mensal da residência. Outros fatores incluem inversores, estrutura de fixação e mão de obra especializada.",
@@ -1223,12 +1273,19 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         heading: "Retorno do investimento",
         paragraphs: [
           "Apesar do investimento inicial, o sistema costuma se pagar em um período de 3 a 6 anos, dependendo da tarifa de energia local e do perfil de consumo.",
+          "O payback exibido no [simulador](/simulador) é ilustrativo: compare sempre com orçamentos locais e confira as premissas na [metodologia](/metodologia).",
         ],
       },
       {
         heading: "Vida útil do sistema",
         paragraphs: [
-          "Após o retorno do investimento, a energia gerada passa a representar praticamente custo zero por muitos anos, já que a vida útil dos sistemas ultrapassa 25 anos.",
+          "Após o retorno do investimento, a energia gerada passa a representar praticamente custo zero por muitos anos. Fabricantes tipicamente oferecem garantias longas de desempenho; a vida útil prática costuma se estender por décadas com manutenção mínima.",
+        ],
+      },
+      {
+        heading: "Próximo passo",
+        paragraphs: [
+          "Para sair da faixa genérica e ver potência, geração e economia com a sua cidade, [simule gratuitamente](/simulador). Se ainda está decidindo se faz sentido, leia o hub [energia solar vale a pena em 2026](/blog/vale-a-pena-energia-solar-2026).",
         ],
       },
     ],
@@ -1281,19 +1338,21 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         heading: "Fórmula simplificada",
         paragraphs: [
           "Consumo diário ÷ (Potência do painel × Horas de sol pleno × eficiência do sistema) = quantidade de módulos necessários",
+          "Exemplo ilustrativo: consumo de 300 kWh/mês ≈ 10 kWh/dia. Com painéis de 0,55 kWp, HSP efetivo de 4,5 h/dia e eficiência (PR) de 0,80, a conta aponta para cerca de 5 módulos — na prática o [simulador](/simulador) aplica irradiação e perdas da sua cidade e arredonda para um sistema coerente.",
         ],
       },
       {
         heading: "Fatores fundamentais",
         paragraphs: [
           "Por isso, dois fatores são fundamentais no dimensionamento: o consumo energético da residência e as condições solares da região onde o sistema será instalado.",
-          "Se você usa módulos de 550W, veja também [quantos kWh gera uma placa solar de 550W por mês](/blog/quantos-kwh-gera-uma-placa-solar-de-550w-por-mes).",
+          "Se você usa módulos de 550W, veja também [quantos kWh gera uma placa solar de 550W por mês](/blog/quantos-kwh-gera-uma-placa-solar-de-550w-por-mes). Para entender unidades, leia a [diferença entre kWh e kWp](/blog/diferenca-kwh-kwp).",
         ],
       },
       {
         heading: "Simulação online",
         paragraphs: [
           "Ferramentas online de simulação tornam esse processo mais preciso ao considerar automaticamente variáveis como localização geográfica, irradiação solar média e perdas do sistema, facilitando o dimensionamento correto do sistema fotovoltaico. Detalhes das premissas estão na página de [metodologia](/metodologia).",
+          "Quando tiver o consumo médio da conta, [abra o simulador](/simulador) e compare o resultado com o guia [quanto custa instalar energia solar em 2026](/blog/quanto-custa-instalar-energia-solar-2026).",
         ],
       },
     ],
@@ -1327,24 +1386,185 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   },
   {
     slug: "quanto-gera-um-sistema-de-5-kwp",
-    title: "Quanto gera um sistema de 5 kWp?",
-    seoTitle: "Quanto Gera um Sistema de 5 kWp? Calcule Economia Já",
+    title: "Quanto gera um sistema de 5 kWp? Geração, economia e quantas placas",
+    seoTitle: "Quanto Gera um Sistema de 5 kWp? Geração Mensal kWh",
     description:
       "Descubra quanto gera um sistema solar de 5 kWp por mês e por ano. Veja a economia estimada e simule agora o tamanho ideal para sua residência.",
     keywords: ["5 kWp", "geração solar", "sistema fotovoltaico", "economia"],
     category: "guia",
+    faq: [
+      {
+        question: "Quanto gera um sistema de 5 kWp por mês?",
+        answer: `Em Goiânia-GO, a referência do CalculaSolar para 5 kWp é cerca de ${sistema5.fmt.geracaoMensal}. O valor muda com a irradiação da cidade, orientação e sombreamento.`,
+      },
+      {
+        question: "Quantas placas tem um sistema de 5 kWp?",
+        answer:
+          "Com módulos de 550W, cerca de 9 placas (5.000 W ÷ 550 W). Potências diferentes alteram a quantidade.",
+      },
+      {
+        question: "5 kWp é o tamanho certo para minha casa?",
+        answer:
+          "Depende do consumo mensal em kWh. Use o simulador com a sua cidade e a média da conta de luz para ver a potência sugerida.",
+      },
+    ],
     sections: [
       {
         paragraphs: [
-          `Um sistema de 5 kWp em Goiânia-GO gera em média ${sistema5.fmt.geracaoMensal} (${sistema5.fmt.geracaoAnual}).`,
-          `A economia anual estimada é de ${sistema5.fmt.economiaAnual}, considerando a tarifa média da região.`,
+          "Um sistema de 5 kWp é uma referência comum para residências de consumo médio no Brasil. Serve como ponto de partida para comparar geração e economia — mas o tamanho ideal sempre depende do seu kWh mensal e da cidade.",
+          `No motor do CalculaSolar, em Goiânia-GO com telhado ao Norte, 5 kWp gera em média ${sistema5.fmt.geracaoMensal} (${sistema5.fmt.geracaoAnual}), com economia anual estimada de ${sistema5.fmt.economiaAnual} na tarifa de referência da região.`,
+        ],
+      },
+      {
+        heading: "O que significa 5 kWp na prática",
+        paragraphs: [
+          "5 kWp é a potência pico do conjunto de módulos — não a energia mensal em kWh. Para a diferença entre as unidades, veja [kWh vs kWp](/blog/diferenca-kwh-kwp).",
+          "Com placas de 550W, um sistema de 5 kWp costuma ter cerca de 9 módulos. Cada placa, na mesma referência de Goiânia-GO, gera aproximadamente " +
+            `${sistema5.fmt.geracaoPainel550Mensal} — detalhe no guia da [placa solar 550W](/blog/quantos-kwh-gera-uma-placa-solar-de-550w-por-mes).`,
+        ],
+      },
+      {
+        heading: "Geração e economia de referência",
+        paragraphs: [
+          `• Geração mensal estimada (Goiânia-GO): ${sistema5.fmt.geracaoMensal}.`,
+          `• Geração anual estimada: ${sistema5.fmt.geracaoAnual}.`,
+          `• Economia anual estimada: ${sistema5.fmt.economiaAnual}.`,
+          "Esses números são estimativas do simulador/preview municipal do site, não garantia de resultado no seu telhado. Inclinação, orientação, sombreamento e tarifa real alteram o retorno.",
+          "Se a dúvida principal é o valor em reais na fatura, leia [quanto economiza 5 kWp de energia solar por mês](/blog/quanto-economiza-5-kwp-energia-solar).",
+        ],
+      },
+      {
+        heading: "5 kWp atende qual consumo?",
+        paragraphs: [
+          "Como regra prática, a geração mensal estimada precisa ficar próxima do consumo médio da conta (em kWh). Se a casa consome bem acima da geração de 5 kWp na sua cidade, o sistema precisará ser maior; se consome bem menos, pode sobrar potência.",
+          "O caminho correto é informar o consumo no [simulador](/simulador) e deixar o dimensionamento sugerir a potência — 5 kWp é só um exemplo de referência.",
         ],
       },
       {
         heading: "Como calcular para sua cidade",
         paragraphs: [
           "Cada município possui potencial solar diferente. Use o [simulador CalculaSolar](/simulador) informando sua cidade para obter números personalizados.",
-          "Compare também páginas locais como [energia solar em Salvador](/energia-solar-em/salvador-ba) e [energia solar em Campinas](/energia-solar-em/campinas-sp), ou veja [quantos kWh gera uma placa de 550W](/blog/quantos-kwh-gera-uma-placa-solar-de-550w-por-mes).",
+          "Compare também páginas locais como [energia solar em Salvador](/energia-solar-em/salvador-ba) e [energia solar em Campinas](/energia-solar-em/campinas-sp). Para preço e payback, veja [quanto custa instalar energia solar em 2026](/blog/quanto-custa-instalar-energia-solar-2026) e [se vale a pena](/blog/vale-a-pena-energia-solar-2026).",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "quanto-economiza-5-kwp-energia-solar",
+    title: "Quanto economiza 5 kWp de energia solar por mês?",
+    seoTitle: "Quanto Economiza 5 kWp de Energia Solar por Mês?",
+    description:
+      "Veja quanto 5 kWp de energia solar pode economizar por mês na conta de luz, com exemplos do CalculaSolar e fatores que mudam o valor. Simule grátis.",
+    keywords: [
+      "quanto economiza 5 kWp",
+      "economia 5 kWp por mês",
+      "5 kWp",
+      "economia conta de luz",
+      "sistema fotovoltaico 5 kWp",
+    ],
+    category: "guia",
+    publishedAt: "2026-08-18",
+    interactiveSuite: "economia-solar",
+    summary: [
+      "Não existe uma economia mensal única de 5 kWp para o Brasil inteiro: geração e tarifa mudam com a cidade.",
+      "No CalculaSolar, a economia de referência de 5 kWp vem da geração média vezes a tarifa da UF — são estimativas, não garantia de fatura.",
+      "O simulador completo ainda considera o custo de disponibilidade da ligação, então o valor na conta pode ser menor do que a conta simples geração × tarifa.",
+      "Para um número alinhado ao seu kWh mensal, informe cidade e consumo no simulador gratuito.",
+    ],
+    faq: [
+      {
+        question: "Quanto gera um sistema de 5 kWp por mês?",
+        answer: `Depende da cidade. Em Goiânia-GO, a referência do CalculaSolar para 5 kWp é cerca de ${sistema5.fmt.geracaoMensal}. Em Campinas-SP, cerca de ${sistema5Campinas.fmt.geracaoMensal}; em Salvador-BA, cerca de ${sistema5Salvador.fmt.geracaoMensal}. Use o simulador com a sua localização.`,
+      },
+      {
+        question: "Quanto economiza 5 kWp de energia solar?",
+        answer: `Também depende da geração e da tarifa. Na referência municipal do CalculaSolar, 5 kWp em Goiânia-GO aponta cerca de ${sistema5.economiaMensal} por mês (${sistema5.fmt.economiaAnual} ao ano). Campinas-SP fica em torno de ${sistema5Campinas.economiaMensal}/mês e Salvador-BA, ${sistema5Salvador.economiaMensal}/mês. São estimativas, não valor de fatura.`,
+      },
+      {
+        question: "5 kWp é suficiente para uma casa?",
+        answer: `Só se a geração estimada na sua cidade ficar próxima do consumo da conta. Em Goiânia-GO, 5 kWp gera em média ${sistema5.fmt.geracaoMensal} — casas bem acima disso tendem a precisar de mais potência; casas bem abaixo podem ficar superdimensionadas.`,
+      },
+      {
+        question: "Quantas placas são necessárias para 5 kWp?",
+        answer:
+          "Com módulos de 550W, cerca de 9 placas (5.000 W ÷ 550 W). Módulos de outra potência alteram a quantidade; a potência pico do sistema é que permanece em 5 kWp.",
+      },
+      {
+        question: "A geração de 5 kWp é igual em todas as cidades?",
+        answer: `Não. A potência em kWp é a mesma, mas os kWh mudam com irradiação, HSP efetivo, orientação, inclinação e perdas. Por isso a economia em reais também muda — compare Goiânia-GO (${sistema5.fmt.geracaoMensal}) com Campinas-SP (${sistema5Campinas.fmt.geracaoMensal}) e Salvador-BA (${sistema5Salvador.fmt.geracaoMensal}).`,
+      },
+    ],
+    sections: [
+      {
+        paragraphs: [
+          `Não existe um valor único de quanto economiza 5 kWp de energia solar por mês no Brasil. A economia acompanha a energia gerada e a tarifa local — e a geração de um mesmo 5 kWp muda de cidade para cidade.`,
+          `Na referência interna do CalculaSolar (sistema de 5 kWp, telhado ao Norte, preview municipal), Goiânia-GO aponta cerca de ${sistema5.fmt.geracaoMensal} e economia da ordem de ${sistema5.economiaMensal} por mês (${sistema5.fmt.economiaAnual} ao ano) na tarifa de referência de Goiás. Campinas-SP e Salvador-BA, com irradiação e tarifa diferentes, não repetem esse número.`,
+          `Esses valores são estimativas educativas do motor do site, não uma promessa de fatura. O simulador completo ainda desconta o custo de disponibilidade da ligação. Para o seu caso, o caminho mais confiável é [calcular a economia solar gratuitamente](/simulador) com cidade e consumo. A geração em kWh está detalhada em [quanto gera um sistema de 5 kWp](/blog/quanto-gera-um-sistema-de-5-kwp); as premissas, na [metodologia](/metodologia).`,
+        ],
+      },
+      {
+        heading: "Quanto gera um sistema de 5 kWp?",
+        paragraphs: [
+          "5 kWp é a potência pico do conjunto de módulos — a capacidade em condições padronizadas de teste — e não a energia que aparece na conta. Energia é kWh; potência é kWp. A diferença está no guia [kWh × kWp](/blog/diferenca-kwh-kwp).",
+          `Com placas de 550W, 5 kWp costuma equivaler a cerca de 9 módulos. Cada placa, na referência de Goiânia-GO, gera aproximadamente ${sistema5.fmt.geracaoPainel550Mensal}; o detalhamento está em [quantos kWh gera uma placa solar de 550W por mês](/blog/quantos-kwh-gera-uma-placa-solar-de-550w-por-mes).`,
+          `No preview municipal do CalculaSolar, a geração média mensal de 5 kWp é estimada como potência × 30 dias × HSP efetivo × performance ratio (${prPercent}%). O HSP efetivo parte do GHI da cidade e da transposição para o plano do telhado (orientação Norte e inclinação de referência). Perdas de inversor, cabeamento, sujeira e temperatura entram nesse PR. Meses de chuva ou de céu mais aberto fazem a geração real oscilar em torno dessa média.`,
+          `Exemplos do mesmo motor: Goiânia-GO, ${sistema5.fmt.geracaoMensal} (GHI ${sistema5.fmt.ghi}, HSP efetivo ${sistema5.fmt.hsp}); Campinas-SP, ${sistema5Campinas.fmt.geracaoMensal}; Salvador-BA, ${sistema5Salvador.fmt.geracaoMensal}. Orientação ruim, sombreamento ou inclinação distante da ideal reduzem esses kWh.`,
+        ],
+      },
+      {
+        heading: "Quanto 5 kWp pode economizar por mês?",
+        paragraphs: [
+          "A cadeia é direta: geração estimada → energia que deixa de ser comprada da rede ou que vira crédito de compensação → tarifa em R$/kWh → economia em reais. Sem geração, não há economia; tarifa mais alta aumenta o valor em reais da mesma quantidade de kWh.",
+          `No preview usado nas páginas municipais, a economia anual de 5 kWp é geração anual × tarifa de referência da UF. A conta mensal equivalente é essa economia anual dividida por 12. Em Goiânia-GO, isso resulta em cerca de ${sistema5.economiaMensal}/mês, com tarifa de referência ${sistema5.tarifaKwh}. Em Campinas-SP, ${sistema5Campinas.economiaMensal}/mês (${sistema5Campinas.tarifaKwh}). Em Salvador-BA, ${sistema5Salvador.economiaMensal}/mês (${sistema5Salvador.tarifaKwh}).`,
+          "O simulador completo do site não para nessa conta. Ele estima a fatura com e sem o sistema e considera o custo de disponibilidade da ligação elétrica — por isso a economia na tela do simulador pode ser menor do que geração × tarifa. Sombreamento, telhado fora do Norte e tarifa real da fatura também afastam o resultado da referência.",
+          "Nenhum desses exemplos é garantia de desconto na sua conta. São recortes do mesmo banco e das mesmas premissas do CalculaSolar, úteis para comparar cidades — não para fechar orçamento.",
+        ],
+      },
+      {
+        heading: "Por que a economia muda de uma cidade para outra?",
+        paragraphs: [
+          "Irradiação: o GHI e o HSP efetivo definem quantos kWh o mesmo 5 kWp produz. Mais sol no plano do módulo, mais energia a compensar.",
+          `Tarifa: a referência do projeto varia por UF. Goiás usa ${sistema5.tarifaKwh}, São Paulo ${sistema5Campinas.tarifaKwh} e Bahia ${sistema5Salvador.tarifaKwh} no banco interno — por isso a mesma geração não vale o mesmo em reais.`,
+          "Orientação e inclinação: o preview assume telhado ao Norte e inclinação de referência. Leste, oeste ou sul, e telhados muito planos ou muito inclinados, mudam o HSP efetivo.",
+          `Perdas: o performance ratio de ${prPercent}% já está na geração de referência. Sujeira extra, sombreamento ou inversor mal dimensionado puxam o resultado para baixo.`,
+          "Consumo: se a casa consome menos do que o sistema gera, parte da energia vira crédito; se consome mais, continua comprando kWh da rede. A economia em reais acompanha o que de fato é compensado, não um 5 kWp “genérico”.",
+          "Compensação: no Brasil a geração injetada na rede vira crédito na fatura, com regras da geração distribuída. O mecanismo está em [como a energia solar reduz a conta de luz](/blog/como-funciona-energia-solar-economia-conta-luz); o enquadramento do seu projeto deve ser confirmado com o instalador, não com este texto.",
+        ],
+      },
+      {
+        heading: "5 kWp é suficiente para qual consumo?",
+        paragraphs: [
+          `A regra prática do próprio site é aproximar a geração mensal estimada do consumo médio da conta. Em Goiânia-GO, 5 kWp gera cerca de ${sistema5.fmt.geracaoMensal}: imóveis com consumo bem acima disso tendem a precisar de mais kWp; imóveis bem abaixo podem não justificar 5 kWp. Em Campinas-SP a geração de referência é ${sistema5Campinas.fmt.geracaoMensal}; em Salvador-BA, ${sistema5Salvador.fmt.geracaoMensal} — o “tamanho certo” muda com a cidade.`,
+          "Por isso 5 kWp não é um pacote residencial universal. O dimensionamento correto parte do kWh da fatura, não do inverso. O passo a passo está em [como calcular quantos painéis solares](/blog/como-calcular-quantos-paineis-solares); o atalho é informar o consumo no [simulador](/simulador).",
+        ],
+      },
+      {
+        heading: "5 kWp vale a pena?",
+        paragraphs: [
+          "Não automaticamente. Vale a pena quando a economia estimada na sua tarifa e na sua irradiação se paga em um prazo aceitável, o telhado comporta os módulos e você pretende permanecer no imóvel tempo suficiente para colher o retorno.",
+          "No CalculaSolar, 5 kWp cai na faixa de investimento de 4 a 8 kWp (cerca de R$ 4.200 por kWp), o que coloca o sistema na ordem de R$ 21.000 — valor ilustrativo das faixas internas, não orçamento comercial. Os textos do projeto citam payback frequentemente na faixa de cerca de 3 a 6 anos, sempre como estimativa.",
+          "Faz menos sentido quando o consumo é baixo demais para a potência, o telhado é muito sombreado, a permanência no imóvel é curta ou a economia em reais não cobre o investimento no prazo que você aceita. A leitura equilibrada está em [vale a pena instalar energia solar em 2026](/blog/vale-a-pena-energia-solar-2026) e em [quanto custa instalar energia solar em 2026](/blog/quanto-custa-instalar-energia-solar-2026).",
+        ],
+      },
+      {
+        heading: "Como calcular quanto você pode economizar",
+        paragraphs: [
+          "Pegue a média de kWh da conta de luz, informe a cidade e as condições do telhado. O CalculaSolar usa GHI, HSP efetivo, performance ratio e tarifa de referência para estimar geração, potência e economia — as mesmas premissas descritas na [metodologia](/metodologia).",
+          "Se você está comparando um kit de 5 kWp, use o simulador mesmo assim: ele pode sugerir uma potência diferente da referência de 5 kWp, o que é o resultado mais útil. Para o potencial local, veja também [energia solar em Campinas](/energia-solar-em/campinas-sp) e [energia solar em Salvador](/energia-solar-em/salvador-ba).",
+          "[Calcule sua economia solar gratuitamente](/simulador) — sem cadastro, com dados da sua cidade.",
+        ],
+      },
+      {
+        heading: "Conclusão",
+        paragraphs: [
+          "5 kWp não gera a mesma quantidade de energia em todos os lugares, e por isso não economiza o mesmo valor em todas as contas de luz. Irradiação, tarifa, telhado, perdas e consumo mudam o resultado.",
+          `Use os exemplos de Goiânia-GO, Campinas-SP e Salvador-BA só como referência do motor do CalculaSolar. O cálculo personalizado — cidade + consumo — continua sendo a estimativa mais confiável: [simule grátis](/simulador).`,
+        ],
+      },
+      {
+        heading: "Próximo passo",
+        paragraphs: [
+          "Se a dúvida era geração em kWh, volte a [quanto gera um sistema de 5 kWp](/blog/quanto-gera-um-sistema-de-5-kwp). Se era preço, abra [quanto custa instalar](/blog/quanto-custa-instalar-energia-solar-2026). Para ver o seu número, [calcule sua economia solar gratuitamente](/simulador).",
         ],
       },
     ],
@@ -1436,6 +1656,8 @@ export function getClusterExploreLinks(slug: string): ExploreLink[] {
     article.slug.includes("550") ||
     article.canonicalSlug === "quantos-kwh-gera-uma-placa-solar-de-550w-por-mes";
 
+  const is5KwpCluster = article.slug.includes("5-kwp");
+
   if (is550Cluster) {
     links.push({
       href: "/blog/quantos-kwh-gera-uma-placa-solar-de-550w-por-mes",
@@ -1444,6 +1666,23 @@ export function getClusterExploreLinks(slug: string): ExploreLink[] {
     links.push({
       href: "/blog/como-calcular-quantos-paineis-solares",
       label: "Quantas placas preciso",
+    });
+  } else if (is5KwpCluster) {
+    links.push({
+      href: "/blog/quanto-gera-um-sistema-de-5-kwp",
+      label: "Quanto gera 5 kWp",
+    });
+    links.push({
+      href: "/blog/quanto-economiza-5-kwp-energia-solar",
+      label: "Quanto economiza 5 kWp",
+    });
+    links.push({
+      href: "/blog/como-calcular-quantos-paineis-solares",
+      label: "Quantas placas preciso",
+    });
+    links.push({
+      href: "/blog/quanto-custa-instalar-energia-solar-2026",
+      label: "Preço energia solar",
     });
   } else if (article.category === "economia" || article.slug.includes("custa") || article.slug.includes("vale-a-pena")) {
     links.push({
