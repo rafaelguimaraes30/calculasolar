@@ -8,7 +8,6 @@ import {
   QuickSimulation,
   SavingsPreview,
   SolarExample,
-  SolarProductionTable,
 } from "@/components/interactive";
 import {
   DEFAULT_550_MODULE_ID,
@@ -27,12 +26,6 @@ export function Placa550InteractiveSuite() {
         uf="BA"
         consumoKwh={400}
         moduloId={DEFAULT_550_MODULE_ID}
-      />
-
-      <SolarProductionTable
-        moduloId={DEFAULT_550_MODULE_ID}
-        cities={FEATURED_EXAMPLE_CITIES}
-        title="Produção estimada de uma placa de 550W"
       />
 
       <GenerationComparison

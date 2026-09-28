@@ -4,6 +4,10 @@ import { calculateSolarSimulation } from "@/lib/solar/calculate";
 import { PERFORMANCE_RATIO } from "@/lib/solar/constants";
 import { formatCurrency, formatDecimal, formatInteger } from "@/lib/solar/format";
 import { isMunicipioPageExcluded } from "@/lib/solar/municipiosData";
+import {
+  DEFAULT_550_MODULE_ID,
+  estimatePanelGeneration,
+} from "@/lib/solar/interactiveCalc";
 
 export type BlogCategory = "guia" | "cidade" | "equipamento" | "noticias" | "economia" | "solar";
 
@@ -11,6 +15,12 @@ export interface BlogFaqItem {
   question: string;
   answer: string;
 }
+
+/** Widgets opcionais renderizados após a seção — uso pontual por artigo. */
+export type BlogSectionEmbed =
+  | "placa-550w-geracao"
+  | "placa-550w-kwp"
+  | "placa-550w-cta";
 
 export interface BlogArticle {
   slug: string;
@@ -22,6 +32,8 @@ export interface BlogArticle {
   category: BlogCategory;
   /** ISO 8601 — usado para ordenação na listagem (mais recente primeiro) */
   publishedAt?: string;
+  /** ISO 8601 — atualização editorial (JSON-LD dateModified). */
+  updatedAt?: string;
   /** Bullets exibidos em box de resumo após a introdução */
   summary?: string[];
   /** Perguntas frequentes — renderizadas no artigo e no schema FAQPage */
@@ -38,7 +50,7 @@ export interface BlogArticle {
     | "comparador-modulos"
     | "economia-solar";
   /** Conteúdo em parágrafos; suporta links markdown [texto](/url) */
-  sections: { heading?: string; paragraphs: string[] }[];
+  sections: { heading?: string; paragraphs: string[]; embed?: BlogSectionEmbed }[];
 }
 
 const CATEGORY_LABELS: Record<BlogCategory, string> = {
@@ -82,6 +94,17 @@ function sistema5KwpFor(cidade: string, uf: string) {
 }
 
 const painel550 = painel550Simulation();
+const painel550Curitiba = estimatePanelGeneration({
+  cidade: "Curitiba",
+  uf: "PR",
+  moduloId: DEFAULT_550_MODULE_ID,
+});
+const oitoPlacas550Goiania = estimatePanelGeneration({
+  cidade: "Goiânia",
+  uf: "GO",
+  moduloId: DEFAULT_550_MODULE_ID,
+  quantidade: 8,
+});
 const sistema5 = sistema5KwpFor("Goiânia", "GO");
 const sistema5Campinas = sistema5KwpFor("Campinas", "SP");
 const sistema5Salvador = sistema5KwpFor("Salvador", "BA");
@@ -267,121 +290,172 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   },
   {
     slug: "quantos-kwh-gera-uma-placa-solar-de-550w-por-mes",
-    title:
-      "Quantos kWh Gera uma Placa Solar de 550W por Mês? Veja o Cálculo Completo",
-    seoTitle: "Placa Solar 550W: Quantos kWh Gera por Mês? Calcule",
+    title: "Quantos kWh gera uma placa solar de 550W por mês?",
+    seoTitle: "Quantos kWh Gera uma Placa Solar de 550W por Mês?",
     description:
-      "Descubra quantos kWh uma placa solar de 550W gera por mês, por dia e por ano. Veja o cálculo atualizado e simule grátis a geração na sua cidade.",
+      "Veja quanto uma placa solar de 550W pode gerar por mês, entenda a diferença entre W, kWp e kWh e descubra quantas placas o seu sistema precisa.",
     keywords: [
       "quantos kwh gera uma placa solar de 550w por mês",
       "placa solar 550w",
-      "produção placa solar 550w",
-      "quantos kwh produz uma placa de 550w",
-      "quanto gera um painel solar 550w",
-      "geração painel solar",
-      "energia solar",
+      "painel solar 550w",
+      "placa fotovoltaica 550w",
       "módulo fotovoltaico 550w",
-      "kWh painel solar",
+      "quantos kwh produz um painel solar de 550w",
+      "8 placas de 550w",
+      "quantas placas solares",
+      "geração mensal kwh",
+      "energia solar",
     ],
     category: "solar",
     publishedAt: "2026-06-16",
+    updatedAt: "2026-09-27",
     interactiveSuite: "placa-550w",
+    summary: [
+      `Em Goiânia-GO, com telhado ao Norte, o CalculaSolar estima cerca de ${formatInteger(painel550.geracaoPainel)} kWh/mês por módulo de 550W — não é um valor nacional.`,
+      `Nas cidades de exemplo desta página, a geração mensal de uma placa fica em torno de ${formatInteger(painel550Curitiba.geracaoMensalKwh)} a ${formatInteger(painel550.geracaoPainel)} kWh, conforme a irradiação.`,
+      "550W é potência de pico (W). A energia no mês é kWh. A potência do sistema é kWp.",
+      "8 placas de 550W = 4.400 W = 4,4 kWp de potência instalada — não geração contínua.",
+      "Para saber quantos módulos sua casa precisa, informe o consumo no simulador.",
+    ],
     faq: [
+      {
+        question: "Quantos kWh gera uma placa solar de 550W por mês?",
+        answer: `Não há um único valor para o Brasil. No motor do CalculaSolar, em Goiânia-GO com orientação Norte, a estimativa é cerca de ${formatInteger(painel550.geracaoPainel)} kWh/mês por placa. Em Curitiba-PR, a mesma placa fica em torno de ${formatInteger(painel550Curitiba.geracaoMensalKwh)} kWh/mês. Use a tabela e o simulador desta página para a sua cidade.`,
+      },
+      {
+        question: "Uma placa de 550W gera quanto?",
+        answer: `A potência de pico é 550W, só em condições ideais de teste. Em operação, o CalculaSolar estima a energia em kWh — por exemplo cerca de ${formatInteger(painel550.geracaoPainel)} kWh/mês em Goiânia-GO. Simule sua cidade nos widgets desta página.`,
+      },
       {
         question: "Uma placa de 550W gera 550 watts o tempo todo?",
         answer:
-          "Não. Os 550W representam a potência máxima em condições ideais de teste. A geração varia ao longo do dia conforme a incidência solar.",
+          "Não. Os 550W são a potência de pico em condições de teste (STC). Ao longo do dia a potência instantânea sobe e desce com o sol, nuvens e temperatura. A energia acumulada no mês é expressa em kWh, não em W.",
       },
       {
         question: "Quantos kWh uma placa de 550W gera por dia?",
-        answer: `Em Goiânia-GO, com o motor do CalculaSolar, a média fica em torno de ${(painel550.geracaoPainel / 30).toFixed(1).replace(".", ",")} kWh/dia (cerca de ${formatInteger(painel550.geracaoPainel)} kWh/mês). Em outras cidades o valor muda com o GHI local — use o simulador rápido desta página.`,
+        answer: `Em Goiânia-GO, a média estimada pelo CalculaSolar fica em torno de ${formatDecimal(painel550.geracaoPainel / 30, 1)} kWh/dia (cerca de ${formatInteger(painel550.geracaoPainel)} kWh/mês). Em outras cidades o valor muda com o GHI local.`,
+      },
+      {
+        question: "8 placas de 550W geram quantos watts?",
+        answer: `8 × 550 W = 4.400 W, ou 4,4 kWp de potência instalada. Isso não significa que o sistema entrega 4.400 W o tempo todo. Em Goiânia-GO, oito módulos nessa referência geram cerca de ${formatInteger(oitoPlacas550Goiania.geracaoMensalKwh)} kWh/mês — energia ao longo do tempo, não potência contínua.`,
+      },
+      {
+        question: "Quantas placas de 550W eu preciso para minha casa?",
+        answer:
+          "Depende do consumo mensal em kWh e da irradiação da cidade. Cada módulo de 550W equivale a 0,55 kWp. Informe o consumo no simulador do CalculaSolar para estimar a quantidade — não use só a potência em watts.",
       },
       {
         question: "Quantas placas de 550W são necessárias para gerar 500 kWh por mês?",
         answer:
-          "Depende da cidade. Use o simulador rápido ou a calculadora embutida abaixo informando 500 kWh de consumo para obter a quantidade exata de módulos.",
+          "Depende da cidade. Use o simulador rápido ou a calculadora embutida abaixo informando 500 kWh de consumo para obter a quantidade de módulos na sua localização.",
       },
       {
         question: "Vale a pena comprar placas de 550W?",
         answer:
-          "Sim. São módulos amplamente utilizados. Compare 500W a 700W no comparador desta página para ver quantidade, área e economia no mesmo consumo.",
-      },
-      {
-        question: "Quantos kWh gera uma placa solar de 550W por mês?",
-        answer: `No motor oficial do CalculaSolar, em Goiânia-GO a estimativa é cerca de ${formatInteger(painel550.geracaoPainel)} kWh/mês por placa (orientação Norte). Veja a tabela dinâmica desta página para Salvador, Curitiba, Brasília e outras cidades.`,
-      },
-      {
-        question: "Uma placa de 550W gera quanto?",
-        answer: `Gera a potência de pico de 550W apenas em condições ideais. Em operação real, o CalculaSolar estima a energia em kWh — por exemplo cerca de ${formatInteger(painel550.geracaoPainel)} kWh/mês em Goiânia. Simule sua cidade nos widgets desta página.`,
+          "São módulos amplamente utilizados em projetos residenciais. Compare 500W a 700W no comparador desta página para ver quantidade, área e economia no mesmo consumo.",
       },
     ],
     sections: [
       {
         paragraphs: [
-          "As placas solares de 550W estão entre as mais utilizadas atualmente em projetos residenciais, comerciais e rurais. Mas uma das dúvidas mais pesquisadas por quem está planejando instalar [energia solar](/blog/vale-a-pena-energia-solar-2026) é: afinal, quantos kWh gera uma placa solar de 550W por mês?",
-          "A resposta depende principalmente da quantidade de sol disponível na cidade, conhecida como Irradiação Solar Global Horizontal (GHI), além da inclinação do telhado, orientação dos módulos, temperatura ambiente e perdas naturais do sistema.",
-          "Neste artigo você vai entender como fazer esse cálculo e descobrir qual pode ser a produção média de uma placa solar de 550W em diferentes regiões do Brasil.",
+          `Não existe um único número válido para todo o Brasil. Uma placa solar de 550W — o mesmo que um painel solar ou módulo fotovoltaico de 550W — gera quantidades diferentes de energia conforme a cidade, a orientação, a inclinação, a temperatura, o sombreamento e as perdas do sistema.`,
+          `No motor do CalculaSolar, com telhado voltado ao Norte, um módulo de 550W em Goiânia-GO gera cerca de ${formatInteger(painel550.geracaoPainel)} kWh por mês (cerca de ${formatDecimal(painel550.geracaoPainel / 30, 1)} kWh por dia). Em Curitiba-PR, a mesma placa fica em torno de ${formatInteger(painel550Curitiba.geracaoMensalKwh)} kWh/mês. São estimativas educativas, não garantia de produção no seu telhado.`,
+          "Os 550W são a potência de pico do módulo em condições de teste. A energia gerada ao longo do tempo se mede em kWh. A potência instalada de um sistema solar se mede em kW ou kWp. Confundir essas unidades é o erro mais comum nessa busca.",
+          "Abaixo você vê a geração mensal por cidade, o que significa uma placa de 550W, quantos watts representam 8 placas, e como estimar quantos módulos uma casa precisa — com o mesmo cálculo do [simulador](/simulador).",
         ],
       },
       {
-        heading: "Como calcular quantos kWh gera uma placa solar de 550W por mês",
+        heading: "Quanto uma placa solar de 550W gera por mês?",
+        embed: "placa-550w-geracao",
         paragraphs: [
-          "Uma forma simplificada de calcular a produção é utilizar a seguinte fórmula:",
-          "Energia gerada por dia = Potência do painel × Horas de Sol × Eficiência do sistema",
-          "Considerando uma eficiência média de aproximadamente 80%, uma placa de 550W instalada em uma cidade com 5,5 horas de sol pleno pode produzir cerca de:",
-          "550 W × 5,5 × 0,80 = aproximadamente 2,4 kWh por dia.",
-          "Isso representa aproximadamente:",
-          "• cerca de 72 kWh por mês;",
-          "• aproximadamente 870 kWh por ano.",
-          `Esses valores são estimativas e variam conforme a localização e as características da instalação. Para referência com dados reais, um módulo de 550W em Goiânia-GO pode gerar cerca de ${formatInteger(painel550.geracaoPainel)} kWh por mês com telhado voltado ao Norte. Veja também [a diferença entre kWh e kWp](/blog/diferenca-kwh-kwp) para entender consumo e geração.`,
+          `Resposta objetiva, com as condições à vista: em Goiânia-GO, orientação Norte e Performance Ratio de ${prPercent}%, o CalculaSolar estima cerca de ${formatInteger(painel550.geracaoPainel)} kWh/mês por placa de 550W.`,
+          `Isso equivale a cerca de ${formatDecimal(painel550.geracaoPainel / 30, 1)} kWh por dia e ${formatInteger(painel550.result.geracaoAnualKwh / painel550.result.quantidadeModulos)} kWh por ano nesse cenário. Mude a cidade e o resultado muda, porque a irradiação (GHI) e o HSP efetivo não são os mesmos.`,
+          "A tabela a seguir usa o motor oficial do site — GHI local, telhado ao Norte e as mesmas perdas do simulador. Os valores são estimativas e dependem também da instalação real (inclinação, sombra, sujeira, temperatura).",
         ],
       },
       {
-        heading: "Quanto uma placa de 550W gera em cada região?",
+        heading: "O que significa uma placa solar de 550W?",
         paragraphs: [
-          "As regiões Norte, Nordeste e Centro-Oeste costumam apresentar maior irradiação solar e, consequentemente, maior produção anual.",
-          "Já estados da região Sul tendem a produzir um pouco menos durante o inverno, embora continuem sendo excelentes locais para geração de energia solar.",
-          "Por isso, o mesmo painel pode gerar resultados diferentes dependendo da cidade onde é instalado. A tabela e os exemplos reais mais abaixo nesta página mostram a produção calculada automaticamente para Salvador, Curitiba, Brasília, Porto Alegre e outras cidades — sem números inventados.",
+          "Uma placa fotovoltaica de 550W foi medida em laboratório (condições STC) e alcançou 550 watts de potência máxima. No telhado, ela quase nunca opera nesse ponto o dia inteiro: de manhã e no fim da tarde a potência instantânea é menor; com nuvens, ainda mais.",
+          "Três unidades que não devem ser misturadas:",
+          "• W (watt) — potência instantânea. 550W é o pico do módulo.",
+          "• kW ou kWp — potência instalada do sistema. Um módulo de 550W = 0,55 kWp.",
+          "• kWh (quilowatt-hora) — energia gerada ou consumida em um período. É o que aparece na conta de luz e na geração mensal.",
+          "Por isso a pergunta “quantos kWh gera uma placa de 550W?” não se responde com “550”. 550 é potência; kWh é energia. O detalhe está em [diferença entre kWh e kWp](/blog/diferenca-kwh-kwp).",
+        ],
+      },
+      {
+        heading: "Como o CalculaSolar estima a geração?",
+        paragraphs: [
+          `O simulador não inventa um fator genérico para o Brasil. O fluxo é o mesmo da [metodologia](/metodologia): cidade → GHI → latitude → inclinação e orientação → HSP efetivo → geração com Performance Ratio de ${prPercent}%.`,
+          "Em linguagem simples, a energia mensal de um módulo de 0,55 kWp é:",
+          "kWh/mês ≈ 0,55 × 30 × HSP efetivo × 0,80",
+          "Uma forma didática equivalente, usando a potência em watts, é:",
+          "Energia por dia ≈ (550 W ÷ 1000) × horas de sol pleno × 0,80",
+          "Exemplo só para entender a conta — não use como valor universal: com HSP de 5,5 h/dia, 550 W × 5,5 × 0,80 ≈ 2,4 kWh/dia, cerca de 72 kWh/mês. Esse HSP de 5,5 h é próximo da referência de Goiânia no motor; em Curitiba o HSP efetivo é menor, e a geração cai.",
+          "Inclinação diferente da automática, orientação fora do Norte, sombreamento ou sujeira alteram o resultado. Por isso a tabela por cidade e o simulador valem mais do que qualquer regra única.",
+        ],
+      },
+      {
+        heading: "Quantos watts geram 8 placas de 550W?",
+        paragraphs: [
+          "A conta de potência é direta: 8 × 550 W = 4.400 W. Em quilowatt-pico, 4.400 W ÷ 1000 = 4,4 kWp de potência instalada.",
+          "Isso responde à dúvida “8 placas de 550W geram quantos watts?”: o sistema tem 4.400 W (4,4 kWp) de capacidade. Não significa que ele entregue 4.400 W de forma contínua, o dia todo, todos os dias.",
+          "A potência instantânea no inversor sobe e desce com o sol. A energia que realmente entra na conta ao longo do mês é kWh. São grandezas diferentes.",
+          `Exemplo de energia — ainda como estimativa, em Goiânia-GO, orientação Norte: oito módulos de 550W geram cerca de ${formatInteger(oitoPlacas550Goiania.geracaoMensalKwh)} kWh/mês no motor do CalculaSolar. Em outra cidade, com o mesmo kit, o kWh mensal muda; os 4,4 kWp de potência instalada continuam os mesmos.`,
+        ],
+      },
+      {
+        heading: "Quantas placas solares de 550W eu preciso?",
+        embed: "placa-550w-kwp",
+        paragraphs: [
+          "Quantidade de módulos e geração mensal não são a mesma coisa. Primeiro você define a potência instalada (kWp); depois a cidade e as condições do telhado transformam essa potência em kWh.",
+          "Com módulos de 550W, a potência instalada é simplesmente número de placas × 0,55 kWp:",
+          "• 1 módulo de 550W = 0,55 kWp;",
+          "• 4 módulos = 2,20 kWp;",
+          "• 8 módulos = 4,40 kWp;",
+          "• 10 módulos = 5,50 kWp;",
+          "• 20 módulos = 11,00 kWp.",
+          "Uma casa que consome cerca de 400 kWh/mês frequentemente cai na faixa de 6 a 8 placas de 550W — mas isso muda com a irradiação local, o histórico da fatura e perdas da instalação. Não copie a quantidade do vizinho de outro estado.",
+          "O passo a passo de dimensionamento está em [como calcular quantos painéis solares](/blog/como-calcular-quantos-paineis-solares). O atalho com o seu consumo é o simulador, na seção seguinte.",
+        ],
+      },
+      {
+        heading: "A geração varia de acordo com a cidade?",
+        paragraphs: [
+          "Sim. Norte, Nordeste e Centro-Oeste costumam ter irradiação mais alta e, com isso, mais kWh por kWp ao longo do ano. No Sul, o inverno reduz a produção — o que não impede o sistema de ser viável, só muda o dimensionamento.",
+          `Por isso o mesmo painel de 550W pode gerar cerca de ${formatInteger(painel550.geracaoPainel)} kWh/mês em Goiânia e cerca de ${formatInteger(painel550Curitiba.geracaoMensalKwh)} kWh/mês em Curitiba, na referência do CalculaSolar. A tabela desta página também inclui Salvador, Brasília, Porto Alegre e Vitória da Conquista.`,
+          "Se você já sabe a cidade, vale abrir a página local — por exemplo [energia solar em Salvador](/energia-solar-em/salvador-ba), [energia solar em Brasília](/energia-solar-em/brasilia-df) ou [energia solar em Vitória da Conquista](/energia-solar-em/vitoria-da-conquista-ba) — e em seguida simular o consumo da sua conta.",
         ],
       },
       {
         heading: "O que influencia a geração?",
         paragraphs: [
-          "Diversos fatores afetam a quantidade de energia produzida:",
-          "• irradiação solar;",
+          "Além da cidade, estes fatores pesam na geração de energia de um módulo de 550W:",
+          "• irradiação solar (GHI) e HSP efetivo;",
+          "• orientação das placas (no Brasil, Norte costuma ser a melhor);",
           "• inclinação do telhado;",
-          "• orientação das placas;",
           "• temperatura;",
           "• sombreamento;",
           "• sujeira sobre os módulos;",
-          "• eficiência do inversor.",
-          "Mesmo pequenas sombras podem reduzir significativamente a produção de energia.",
+          "• eficiência do inversor e demais perdas (o CalculaSolar usa PR de 0,80).",
+          "Mesmo uma sombra pequena em parte do arranjo pode reduzir bastante a produção. Visita técnica continua sendo necessária antes de fechar o projeto.",
         ],
       },
       {
-        heading: "Quantas placas são necessárias para uma residência?",
+        heading: "Calcule quantas placas sua casa precisa",
+        embed: "placa-550w-cta",
         paragraphs: [
-          "Uma residência que consome cerca de 400 kWh por mês normalmente precisa de um sistema composto por aproximadamente 6 a 8 placas de 550W, dependendo da cidade e das condições da instalação.",
-          "O dimensionamento ideal deve considerar o histórico de consumo e a irradiação solar local. Aprenda [como calcular quantos painéis solares](/blog/como-calcular-quantos-paineis-solares) você precisa para o seu consumo.",
-        ],
-      },
-      {
-        heading: "Como descobrir exatamente quanto uma placa produzirá na sua cidade?",
-        paragraphs: [
-          "Cada município brasileiro possui um potencial diferente de geração solar.",
-          "Por isso, a forma mais precisa de estimar a produção é utilizar um [simulador](/simulador) que considere:",
-          "• cidade;",
-          "• irradiação solar local;",
-          "• consumo mensal;",
-          "• tarifa da concessionária.",
-          "Assim é possível calcular o tamanho ideal do sistema e a economia estimada. Para entender como as [tarifas de energia](/blog/bandeira-tarifaria-como-funciona-conta-de-luz-2026) impactam o retorno financeiro, confira também [quanto custa instalar energia solar](/blog/quanto-custa-instalar-energia-solar-2026).",
+          "Depois de ver o que uma placa de 550W gera, a pergunta natural é: e a minha casa, quantos módulos precisa?",
+          "A CalculaSolar estima a potência do sistema e a quantidade de módulos a partir do consumo mensal em kWh, da cidade e das características do telhado — o mesmo motor desta página, sem cadastro.",
+          "Se ainda estiver comparando investimento, o guia [quanto custa instalar energia solar em 2026](/blog/quanto-custa-instalar-energia-solar-2026) e o artigo [vale a pena energia solar em 2026](/blog/vale-a-pena-energia-solar-2026) completam o raciocínio depois do dimensionamento.",
         ],
       },
       {
         heading: "Conclusão",
         paragraphs: [
-          `No motor do CalculaSolar, em Goiânia-GO com orientação Norte, uma placa de 550W produz cerca de ${formatInteger(painel550.geracaoPainel)} kWh por mês — o valor muda cidade a cidade conforme o GHI.`,
-          "Antes de investir, faça uma simulação com os dados da sua região: use o [simulador](/simulador) ou veja exemplos como [energia solar em Vitória da Conquista](/energia-solar-em/vitoria-da-conquista-ba) e [energia solar em Salvador](/energia-solar-em/salvador-ba). Detalhes das premissas estão na [metodologia](/metodologia).",
+          `Uma placa solar de 550W não tem um kWh mensal único. Na referência do CalculaSolar, em Goiânia-GO com orientação Norte, a estimativa é cerca de ${formatInteger(painel550.geracaoPainel)} kWh/mês; em Curitiba-PR, cerca de ${formatInteger(painel550Curitiba.geracaoMensalKwh)} kWh/mês. 8 placas somam 4,4 kWp de potência instalada — a energia em kWh continua dependendo da localidade.`,
+          "O próximo passo é personalizar: use o [simulador](/simulador) com o consumo da sua conta ou confira as premissas na [metodologia](/metodologia).",
         ],
       },
     ],

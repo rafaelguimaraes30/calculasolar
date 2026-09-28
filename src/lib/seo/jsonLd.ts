@@ -111,7 +111,8 @@ export function buildArticleJsonLd(article: BlogArticle, pageUrl: string) {
       "@id": pageUrl,
     },
     datePublished: article.publishedAt ?? "2026-01-01",
-    dateModified: article.publishedAt ?? "2026-06-16",
+    dateModified:
+      article.updatedAt ?? article.publishedAt ?? "2026-06-16",
     image: imageUrl,
     author: {
       "@type": "Organization",

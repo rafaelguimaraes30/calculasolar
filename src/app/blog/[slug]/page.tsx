@@ -1,4 +1,8 @@
-import { BlogInteractiveSuite } from "@/components/blog/BlogInteractiveSuite";
+import {
+  BlogInteractiveSuite,
+  MAIN_550_SLUG,
+} from "@/components/blog/BlogInteractiveSuite";
+import { Placa550ArticleEmbed } from "@/components/blog/Placa550ArticleEmbeds";
 import { Footer } from "@/components/home/Footer";
 import { Navbar } from "@/components/home/Navbar";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
@@ -116,6 +120,10 @@ export default async function BlogArticlePage({ params }: PageProps) {
                     ))}
                   </section>
 
+                  <div className="not-prose">
+                    <Placa550ArticleEmbed embed={section.embed} />
+                  </div>
+
                   {i === 0 && article.summary && article.summary.length > 0 && (
                     <aside className="mt-6 rounded-2xl border border-solar-500/25 bg-solar-500/8 p-6">
                       <h2 className="text-sm font-bold uppercase tracking-wider text-navy-900">
@@ -166,16 +174,24 @@ export default async function BlogArticlePage({ params }: PageProps) {
             <RelatedArticles slug={slug} />
 
             <div className="mt-8 rounded-2xl border border-solar-500/20 bg-solar-500/8 p-6 text-center">
-              <p className="font-semibold text-navy-900">Simule para sua cidade</p>
+              <p className="font-semibold text-navy-900">
+                {slug === MAIN_550_SLUG
+                  ? "Quer saber quantas placas solares sua casa precisa?"
+                  : "Simule para sua cidade"}
+              </p>
               <p className="mt-2 text-sm text-navy-700/70">
-                Use o simulador gratuito com dados reais da sua cidade.
+                {slug === MAIN_550_SLUG
+                  ? "Use a CalculaSolar para estimar a potência do sistema e a quantidade de módulos necessária com o consumo da sua conta."
+                  : "Use o simulador gratuito com dados reais da sua cidade."}
               </p>
               <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
                 <Link
                   href="/simulador"
                   className="inline-flex rounded-full bg-gradient-to-r from-solar-500 to-solar-400 px-6 py-2.5 text-sm font-bold text-navy-900 transition-all hover:scale-105"
                 >
-                  Ir para o simulador
+                  {slug === MAIN_550_SLUG
+                    ? "Calcular minhas placas"
+                    : "Ir para o simulador"}
                 </Link>
                 <Link
                   href="/metodologia"
