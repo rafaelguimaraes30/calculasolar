@@ -18,9 +18,21 @@ import { RoofTiltSelector } from "./RoofTiltSelector";
 interface SimulatorProps {
   simulator: UseSolarSimulatorReturn;
   onFormInteract?: () => void;
+  headingAs?: "h1" | "h2";
+  heading?: string;
+  intro?: string;
+  compactTop?: boolean;
 }
 
-export function Simulator({ simulator, onFormInteract }: SimulatorProps) {
+export function Simulator({
+  simulator,
+  onFormInteract,
+  headingAs = "h2",
+  heading = "Calcule placas, geração e economia",
+  intro = "Informe a cidade e o consumo da conta de luz para estimar módulos, geração e payback com dados da sua região.",
+  compactTop = false,
+}: SimulatorProps) {
+  const HeadingTag = headingAs;
   const {
     form,
     errors,
@@ -32,25 +44,27 @@ export function Simulator({ simulator, onFormInteract }: SimulatorProps) {
   } = simulator;
 
   return (
-    <section id="simulador" className="relative bg-background py-24 sm:py-32">
+    <section
+      id="simulador"
+      className={`relative bg-background pb-24 sm:pb-32 ${
+        compactTop ? "pt-10 sm:pt-12" : "pt-24 sm:pt-32"
+      }`}
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-start gap-12 lg:grid-cols-5 lg:gap-16">
           <div className="lg:col-span-2">
             <p className="text-sm font-semibold uppercase tracking-widest text-solar-600">
-              Simulador
+              Calculadora solar
             </p>
-            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">
-              Faça sua simulação agora
-            </h2>
-            <p className="mt-4 text-lg text-navy-700/70">
-              Usamos dados da sua cidade para dimensionar painéis, geração e payback
-              com mais precisão.
-            </p>
+            <HeadingTag className="mt-3 text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">
+              {heading}
+            </HeadingTag>
+            <p className="mt-4 text-lg text-navy-700/70">{intro}</p>
             <ul className="mt-8 space-y-4">
               {[
-                "Localização automática por cidade e estado",
-                "Escolha fabricante e potência do módulo",
-                "Investimento por faixa de kWp do mercado BR",
+                "Quantidade de placas e potência em kWp",
+                "Geração estimada em kWh com a irradiação da cidade",
+                "Economia na conta e payback ilustrativo",
               ].map((text) => (
                 <li key={text} className="flex items-start gap-3 text-sm text-navy-700/80">
                   <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-solar-500/20">
@@ -100,6 +114,7 @@ export function Simulator({ simulator, onFormInteract }: SimulatorProps) {
                       value={form.estado}
                       onChange={(e) => updateField("estado", e.target.value)}
                       aria-invalid={!!errors.estado}
+                      aria-describedby={errors.estado ? "estado-error" : undefined}
                       className={`${fieldClassName(!!errors.estado)} appearance-none`}
                     >
                       {ESTADOS_BR.map((uf) => (
@@ -156,6 +171,7 @@ export function Simulator({ simulator, onFormInteract }: SimulatorProps) {
                       value={form.consumo}
                       onChange={(e) => updateField("consumo", e.target.value)}
                       aria-invalid={!!errors.consumo}
+                      aria-describedby={errors.consumo ? "consumo-error" : undefined}
                       className={fieldClassName(!!errors.consumo)}
                     />
                   </FormField>
@@ -207,10 +223,15 @@ export function Simulator({ simulator, onFormInteract }: SimulatorProps) {
                 />
 
                 <div id="tipo" className="sm:col-span-2">
-                  <span className="mb-3 block text-sm font-semibold text-navy-900">
+                  <span
+                    id="tipo-imovel-label"
+                    className="mb-3 block text-sm font-semibold text-navy-900"
+                  >
                     Tipo de imóvel
                   </span>
                   <div
+                    role="group"
+                    aria-labelledby="tipo-imovel-label"
                     className={`grid grid-cols-2 gap-3 rounded-xl ${
                       errors.tipo ? "ring-2 ring-red-400/50" : ""
                     }`}
@@ -224,6 +245,7 @@ export function Simulator({ simulator, onFormInteract }: SimulatorProps) {
                       <button
                         key={value}
                         type="button"
+                        aria-pressed={form.tipo === value}
                         onClick={() => updateField("tipo", value)}
                         className={`flex items-center justify-center gap-2 rounded-xl border-2 px-4 py-4 text-sm font-semibold transition-all ${
                           form.tipo === value
@@ -260,7 +282,7 @@ export function Simulator({ simulator, onFormInteract }: SimulatorProps) {
                 ) : (
                   <>
                     <Zap className="h-5 w-5 text-solar-400" />
-                    Calcular meu sistema solar
+                    Calcular placas e economia grátis
                   </>
                 )}
               </button>

@@ -50,12 +50,13 @@ interface PageProps {
 }
 
 export const metadata = buildPageMetadata({
-  title: "Simulador Solar Grátis | Calcule sua Economia 2026",
+  title: "Calculadora Solar Grátis | Simule Placas e Economia 2026",
   description:
-    "Simule energia solar grátis: descubra quantas placas precisa, quantos kWh gera e quanto economiza na conta de luz com dados reais da sua cidade em 1 minuto.",
+    "Calculadora solar grátis: veja quantas placas precisa, quantos kWh gera e quanto economiza na conta de luz com irradiação da sua cidade. Sem cadastro.",
   path: "/simulador",
   absoluteTitle: true,
   keywords: [
+    "calculadora solar grátis",
     "calculadora solar",
     "simulador solar",
     "simulador energia solar gratuito",
@@ -113,6 +114,14 @@ export default async function SimuladorPage({ searchParams }: PageProps) {
         <div className="bg-background pt-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Breadcrumbs className="mb-4" items={breadcrumbItems} />
+            <h1 className="text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">
+              Calculadora solar grátis
+            </h1>
+            <p className="mt-3 max-w-3xl text-lg text-navy-700/70">
+              Calcule quantas placas sua casa precisa, quantos kWh o sistema gera
+              e quanto você pode economizar na conta de luz. Informe cidade e
+              consumo — sem cadastro.
+            </p>
           </div>
         </div>
         <SimuladorClient

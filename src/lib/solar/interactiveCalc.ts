@@ -186,6 +186,8 @@ export const FEATURED_EXAMPLE_CITIES: InteractiveLocation[] = [
   { cidade: "Porto Alegre", uf: "RS" },
   { cidade: "Vitória da Conquista", uf: "BA" },
   { cidade: "Goiânia", uf: "GO" },
+  { cidade: "Fortaleza", uf: "CE" },
+  { cidade: "Manaus", uf: "AM" },
 ];
 
 export const DEFAULT_550_MODULE_ID = "jinko-tiger-neo-550";

@@ -1,3 +1,4 @@
+import { TrackedCtaLink } from "@/components/analytics/TrackedCtaLink";
 import { formatCurrency, formatInteger } from "@/lib/solar/format";
 import {
   DEFAULT_550_MODULE_ID,
@@ -6,7 +7,6 @@ import {
 } from "@/lib/solar/interactiveCalc";
 import { getModuleById } from "@/lib/solar/modulesData";
 import { buildSimuladorUrl } from "@/lib/seo/simuladorUrl";
-import Link from "next/link";
 
 export interface SolarProductionTableProps {
   cities: InteractiveLocation[];
@@ -65,17 +65,18 @@ export function SolarProductionTable({
                   {formatCurrency(row.economiaAnualReais)}
                 </td>
                 <td className="px-4 py-3">
-                  <Link
+                  <TrackedCtaLink
                     href={buildSimuladorUrl(row.cidade, row.uf, {
                       consumo: 400,
                       moduloId,
                       orientacao: "norte",
                       inclinacao: "nao_sei",
                     })}
+                    location="blog_550_table"
                     className="text-xs font-semibold text-solar-600 hover:text-solar-600/80"
                   >
                     Simular
-                  </Link>
+                  </TrackedCtaLink>
                 </td>
               </tr>
             ))}

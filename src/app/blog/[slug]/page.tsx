@@ -21,6 +21,7 @@ import {
 } from "@/lib/seo/jsonLd";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { SITE_URL } from "@/lib/seo/site";
+import { TrackedCtaLink } from "@/components/analytics/TrackedCtaLink";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -181,18 +182,20 @@ export default async function BlogArticlePage({ params }: PageProps) {
               </p>
               <p className="mt-2 text-sm text-navy-700/70">
                 {slug === MAIN_550_SLUG
-                  ? "Use a CalculaSolar para estimar a potência do sistema e a quantidade de módulos necessária com o consumo da sua conta."
-                  : "Use o simulador gratuito com dados reais da sua cidade."}
+                  ? "Use a calculadora solar grátis para estimar a potência do sistema e a quantidade de módulos com o consumo da sua conta."
+                  : "Use a calculadora solar grátis com irradiação e tarifa da sua cidade — sem cadastro."}
               </p>
               <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
-                <Link
+                <TrackedCtaLink
                   href="/simulador"
+                  location="blog_article_footer"
+                  params={{ content_slug: slug }}
                   className="inline-flex rounded-full bg-gradient-to-r from-solar-500 to-solar-400 px-6 py-2.5 text-sm font-bold text-navy-900 transition-all hover:scale-105"
                 >
                   {slug === MAIN_550_SLUG
                     ? "Calcular minhas placas"
-                    : "Ir para o simulador"}
-                </Link>
+                    : "Simular grátis agora"}
+                </TrackedCtaLink>
                 <Link
                   href="/metodologia"
                   className="inline-flex rounded-full border border-navy-800/15 px-6 py-2.5 text-sm font-semibold text-navy-800 transition-colors hover:border-solar-500/40"

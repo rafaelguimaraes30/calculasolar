@@ -80,12 +80,13 @@ export function buildPageMetadata(input: PageSeoInput): Metadata {
 
 export function defaultSiteMetadata(): Metadata {
   return buildPageMetadata({
-    title: "CalculaSolar | Simule sua Economia Solar Grátis 2026",
+    title: "CalculaSolar | Calculadora Solar Grátis e Economia 2026",
     description:
-      "Descubra quantas placas solares você precisa, quanto pode economizar e simule gratuitamente seu sistema fotovoltaico com dados reais da sua cidade.",
+      "Calculadora solar grátis: descubra quantas placas precisa, quantos kWh gera e quanto economiza na conta de luz com dados reais da sua cidade.",
     path: "/",
     absoluteTitle: true,
     keywords: [
+      "calculadora solar grátis",
       "calculadora solar",
       "simulador solar",
       "energia solar",

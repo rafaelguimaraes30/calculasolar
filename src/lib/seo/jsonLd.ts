@@ -35,9 +35,10 @@ export function buildSoftwareApplicationJsonLd() {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: "CalculaSolar — Simulador de Energia Solar Gratuito",
-    headline: "Simulador Solar Grátis | Calcule sua Economia 2026",
+    alternateName: "Calculadora solar grátis",
+    headline: "Calculadora Solar Grátis | Simule Placas e Economia 2026",
     description:
-      "Simulador gratuito de energia solar: calcule placas, geração em kWh, economia e payback com tarifa e irradiação da sua cidade.",
+      "Calculadora solar grátis: calcule placas, geração em kWh, economia e payback com tarifa e irradiação da sua cidade.",
     url: `${SITE_URL}/simulador`,
     applicationCategory: "UtilitiesApplication",
     operatingSystem: "Web",
@@ -67,12 +68,17 @@ export function getSimuladorFaqItems(): { question: string; answer: string }[] {
     {
       question: "O simulador do CalculaSolar é gratuito?",
       answer:
-        "Sim. O CalculaSolar é um simulador gratuito de energia solar para residências e comércios no Brasil.",
+        "Sim. A CalculaSolar é uma calculadora solar grátis para residências e comércios no Brasil: não pede cadastro nem telefone para ver o resultado.",
+    },
+    {
+      question: "O que a calculadora solar calcula?",
+      answer:
+        "A ferramenta estima quantas placas você precisa, a geração em kWh, a economia na conta de luz e um payback ilustrativo, usando irradiação e tarifa da sua cidade.",
     },
     {
       question: "Quais dados preciso para simular energia solar?",
       answer:
-        "Informe cidade, consumo mensal em kWh, tipo de imóvel, orientação do telhado e módulo fotovoltaico. O simulador calcula geração, economia e payback.",
+        "Informe cidade, consumo mensal em kWh, tipo de imóvel, orientação do telhado e módulo fotovoltaico. A calculadora estima quantidade de placas, geração, economia e payback.",
     },
     {
       question: "O simulador considera a tarifa da minha região?",

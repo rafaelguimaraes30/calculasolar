@@ -33,8 +33,8 @@ export function Hero() {
             </h1>
 
             <p className="animate-fade-up animation-delay-200 mx-auto mt-6 max-w-xl text-lg leading-relaxed text-white/70 lg:mx-0">
-              Simule gratuitamente a geração de energia solar da sua residência ou
-              comércio usando dados reais da sua cidade no Brasil.
+              Use a calculadora solar grátis para estimar geração, quantidade de
+              placas e economia na conta de luz com dados da sua cidade no Brasil.
             </p>
 
             <div className="animate-fade-up animation-delay-300 mt-10 flex flex-col items-center gap-4 sm:flex-row lg:justify-start">
@@ -45,7 +45,7 @@ export function Hero() {
                 }
                 className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-solar-500 to-solar-400 px-8 py-4 text-base font-bold text-navy-900 shadow-xl shadow-solar-500/30 transition-all hover:scale-105 hover:shadow-solar-500/50 sm:w-auto"
               >
-                Simular Agora
+                Simular grátis
                 <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
               </a>
               <a

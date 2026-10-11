@@ -1,3 +1,4 @@
+import { TrackedCtaLink } from "@/components/analytics/TrackedCtaLink";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { renderBlogParagraph } from "@/lib/blog/format";
 import {
@@ -118,12 +119,13 @@ export function MunicipioSeoContent({
             </h2>
             <ul className="mt-4 flex flex-wrap gap-4 text-sm">
               <li>
-                <Link
+                <TrackedCtaLink
                   href={simuladorUrl}
+                  location="municipio_related"
                   className="font-medium text-solar-600 hover:text-solar-600/80"
                 >
                   Calculadora Solar
-                </Link>
+                </TrackedCtaLink>
               </li>
               <li>
                 <Link href="/blog" className="font-medium text-solar-600 hover:text-solar-600/80">
@@ -152,16 +154,20 @@ export function MunicipioSeoContent({
           </nav>
 
           <div className="mt-8 rounded-2xl border border-solar-500/20 bg-solar-500/8 p-8 text-center">
-            <p className="text-lg font-bold text-navy-900">Simule para {municipio.nome}</p>
-            <p className="mt-2 text-sm text-navy-700/70">
-              Dimensione seu sistema com consumo real, módulos e orientação do telhado.
+            <p className="text-lg font-bold text-navy-900">
+              Simule energia solar em {municipio.nome}
             </p>
-            <Link
+            <p className="mt-2 text-sm text-navy-700/70">
+              Informe o consumo da conta na calculadora solar grátis para estimar
+              placas, geração e economia em {municipio.nome}.
+            </p>
+            <TrackedCtaLink
               href={simuladorUrl}
+              location="municipio_cta"
               className="mt-5 inline-flex rounded-full bg-gradient-to-r from-solar-500 to-solar-400 px-8 py-3 text-sm font-bold text-navy-900 shadow-lg shadow-solar-500/25 transition-all hover:scale-105"
             >
-              Simular Agora
-            </Link>
+              Simular grátis agora
+            </TrackedCtaLink>
           </div>
         </div>
       </div>

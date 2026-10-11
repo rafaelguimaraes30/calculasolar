@@ -292,8 +292,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: "quantos-kwh-gera-uma-placa-solar-de-550w-por-mes",
     title: "Quantos kWh gera uma placa solar de 550W por mês?",
     seoTitle: "Quantos kWh Gera uma Placa Solar de 550W por Mês?",
-    description:
-      "Veja quanto uma placa solar de 550W pode gerar por mês, entenda a diferença entre W, kWp e kWh e descubra quantas placas o seu sistema precisa.",
+    description: `Uma placa solar de 550W gera cerca de ${formatInteger(painel550Curitiba.geracaoMensalKwh)} a ${formatInteger(painel550.geracaoPainel)} kWh/mês conforme a cidade — não é um valor único. 8 placas = 4.400 W (4,4 kWp). Veja a tabela e simule grátis.`,
     keywords: [
       "quantos kwh gera uma placa solar de 550w por mês",
       "placa solar 550w",
@@ -302,13 +301,14 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       "módulo fotovoltaico 550w",
       "quantos kwh produz um painel solar de 550w",
       "8 placas de 550w",
+      "8 placa solar de 550w gera quantos watts",
       "quantas placas solares",
       "geração mensal kwh",
       "energia solar",
     ],
     category: "solar",
     publishedAt: "2026-06-16",
-    updatedAt: "2026-09-27",
+    updatedAt: "2026-10-10",
     interactiveSuite: "placa-550w",
     summary: [
       `Em Goiânia-GO, com telhado ao Norte, o CalculaSolar estima cerca de ${formatInteger(painel550.geracaoPainel)} kWh/mês por módulo de 550W — não é um valor nacional.`,
@@ -361,7 +361,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
           `Não existe um único número válido para todo o Brasil. Uma placa solar de 550W — o mesmo que um painel solar ou módulo fotovoltaico de 550W — gera quantidades diferentes de energia conforme a cidade, a orientação, a inclinação, a temperatura, o sombreamento e as perdas do sistema.`,
           `No motor do CalculaSolar, com telhado voltado ao Norte, um módulo de 550W em Goiânia-GO gera cerca de ${formatInteger(painel550.geracaoPainel)} kWh por mês (cerca de ${formatDecimal(painel550.geracaoPainel / 30, 1)} kWh por dia). Em Curitiba-PR, a mesma placa fica em torno de ${formatInteger(painel550Curitiba.geracaoMensalKwh)} kWh/mês. São estimativas educativas, não garantia de produção no seu telhado.`,
           "Os 550W são a potência de pico do módulo em condições de teste. A energia gerada ao longo do tempo se mede em kWh. A potência instalada de um sistema solar se mede em kW ou kWp. Confundir essas unidades é o erro mais comum nessa busca.",
-          "Abaixo você vê a geração mensal por cidade, o que significa uma placa de 550W, quantos watts representam 8 placas, e como estimar quantos módulos uma casa precisa — com o mesmo cálculo do [simulador](/simulador).",
+          "Abaixo você vê a geração por dia e por mês, o que significa uma placa de 550W, quantos watts representam 8 placas, e como estimar quantos módulos uma casa precisa — com o mesmo cálculo da [calculadora solar](/simulador).",
         ],
       },
       {
@@ -371,6 +371,13 @@ export const BLOG_ARTICLES: BlogArticle[] = [
           `Resposta objetiva, com as condições à vista: em Goiânia-GO, orientação Norte e Performance Ratio de ${prPercent}%, o CalculaSolar estima cerca de ${formatInteger(painel550.geracaoPainel)} kWh/mês por placa de 550W.`,
           `Isso equivale a cerca de ${formatDecimal(painel550.geracaoPainel / 30, 1)} kWh por dia e ${formatInteger(painel550.result.geracaoAnualKwh / painel550.result.quantidadeModulos)} kWh por ano nesse cenário. Mude a cidade e o resultado muda, porque a irradiação (GHI) e o HSP efetivo não são os mesmos.`,
           "A tabela a seguir usa o motor oficial do site — GHI local, telhado ao Norte e as mesmas perdas do simulador. Os valores são estimativas e dependem também da instalação real (inclinação, sombra, sujeira, temperatura).",
+        ],
+      },
+      {
+        heading: "Quantos kWh uma placa de 550W gera por dia?",
+        paragraphs: [
+          `A geração diária também muda com a cidade. Em Goiânia-GO, o CalculaSolar estima cerca de ${formatDecimal(painel550.geracaoPainel / 30, 1)} kWh/dia por módulo de 550W. Em Curitiba-PR, a média mensal de ${formatInteger(painel550Curitiba.geracaoMensalKwh)} kWh equivale a cerca de ${formatDecimal(painel550Curitiba.geracaoMensalKwh / 30, 1)} kWh/dia.`,
+          "Esses números são médias educativas (geração mensal ÷ 30). Dias nublados geram menos; dias de céu limpo, mais. O dimensionamento e a conta de luz usam kWh mensal e anual — não um único dia de sol.",
         ],
       },
       {
@@ -425,7 +432,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         paragraphs: [
           "Sim. Norte, Nordeste e Centro-Oeste costumam ter irradiação mais alta e, com isso, mais kWh por kWp ao longo do ano. No Sul, o inverno reduz a produção — o que não impede o sistema de ser viável, só muda o dimensionamento.",
           `Por isso o mesmo painel de 550W pode gerar cerca de ${formatInteger(painel550.geracaoPainel)} kWh/mês em Goiânia e cerca de ${formatInteger(painel550Curitiba.geracaoMensalKwh)} kWh/mês em Curitiba, na referência do CalculaSolar. A tabela desta página também inclui Salvador, Brasília, Porto Alegre e Vitória da Conquista.`,
-          "Se você já sabe a cidade, vale abrir a página local — por exemplo [energia solar em Salvador](/energia-solar-em/salvador-ba), [energia solar em Brasília](/energia-solar-em/brasilia-df) ou [energia solar em Vitória da Conquista](/energia-solar-em/vitoria-da-conquista-ba) — e em seguida simular o consumo da sua conta.",
+          "Se você já sabe a cidade, vale abrir a página local — por exemplo [energia solar em Fortaleza](/energia-solar-em/fortaleza-ce), [energia solar em Manaus](/energia-solar-em/manaus-am), [energia solar em Salvador](/energia-solar-em/salvador-ba) ou [energia solar em Brasília](/energia-solar-em/brasilia-df) — e em seguida simular o consumo da sua conta.",
         ],
       },
       {
@@ -455,7 +462,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         heading: "Conclusão",
         paragraphs: [
           `Uma placa solar de 550W não tem um kWh mensal único. Na referência do CalculaSolar, em Goiânia-GO com orientação Norte, a estimativa é cerca de ${formatInteger(painel550.geracaoPainel)} kWh/mês; em Curitiba-PR, cerca de ${formatInteger(painel550Curitiba.geracaoMensalKwh)} kWh/mês. 8 placas somam 4,4 kWp de potência instalada — a energia em kWh continua dependendo da localidade.`,
-          "O próximo passo é personalizar: use o [simulador](/simulador) com o consumo da sua conta ou confira as premissas na [metodologia](/metodologia).",
+          "O próximo passo é personalizar: use a [calculadora solar grátis](/simulador) com o consumo da sua conta ou confira as premissas na [metodologia](/metodologia).",
         ],
       },
     ],
@@ -1323,7 +1330,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         paragraphs: [
           "O custo de um sistema de energia solar residencial varia de acordo com o consumo de energia, a região e o tipo de equipamento utilizado. Em média, sistemas residenciais no Brasil podem variar entre R$ 8.000 e R$ 25.000 para residências de pequeno e médio porte.",
-          "Para uma estimativa alinhada ao seu consumo, use o [simulador](/simulador) ou veja o potencial local em páginas como [energia solar em Campinas](/energia-solar-em/campinas-sp) e [energia solar em Fortaleza](/energia-solar-em/fortaleza-ce).",
+          "Para uma estimativa alinhada ao seu consumo, use a [calculadora solar grátis](/simulador) ou veja o potencial local em páginas como [energia solar em Fortaleza](/energia-solar-em/fortaleza-ce), [energia solar em Manaus](/energia-solar-em/manaus-am) e [energia solar em Campinas](/energia-solar-em/campinas-sp).",
         ],
       },
       {
@@ -1359,7 +1366,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         heading: "Próximo passo",
         paragraphs: [
-          "Para sair da faixa genérica e ver potência, geração e economia com a sua cidade, [simule gratuitamente](/simulador). Se ainda está decidindo se faz sentido, leia o hub [energia solar vale a pena em 2026](/blog/vale-a-pena-energia-solar-2026).",
+          "Para sair da faixa genérica e ver potência, geração e economia com a sua cidade, use a [calculadora solar grátis](/simulador). Se ainda está decidindo se faz sentido, leia o hub [energia solar vale a pena em 2026](/blog/vale-a-pena-energia-solar-2026).",
         ],
       },
     ],
@@ -1398,7 +1405,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         paragraphs: [
           "O cálculo da quantidade de painéis solares depende do consumo médio mensal de energia, da potência dos módulos fotovoltaicos e da irradiação solar da região onde o sistema será instalado.",
-          "Comece pelo [simulador gratuito](/simulador) ou veja o potencial da sua cidade, por exemplo em [energia solar em Brasília](/energia-solar-em/brasilia-df) e [energia solar em Recife](/energia-solar-em/recife-pe).",
+          "Comece pela [calculadora solar grátis](/simulador) ou veja o potencial da sua cidade, por exemplo em [energia solar em Fortaleza](/energia-solar-em/fortaleza-ce), [energia solar em Manaus](/energia-solar-em/manaus-am) e [energia solar em Brasília](/energia-solar-em/brasilia-df).",
         ],
       },
       {
@@ -1426,7 +1433,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         heading: "Simulação online",
         paragraphs: [
           "Ferramentas online de simulação tornam esse processo mais preciso ao considerar automaticamente variáveis como localização geográfica, irradiação solar média e perdas do sistema, facilitando o dimensionamento correto do sistema fotovoltaico. Detalhes das premissas estão na página de [metodologia](/metodologia).",
-          "Quando tiver o consumo médio da conta, [abra o simulador](/simulador) e compare o resultado com o guia [quanto custa instalar energia solar em 2026](/blog/quanto-custa-instalar-energia-solar-2026).",
+          "Quando tiver o consumo médio da conta, [abra a calculadora solar](/simulador) para dimensionar o cenário inicial e compare o resultado com o guia [quanto custa instalar energia solar em 2026](/blog/quanto-custa-instalar-energia-solar-2026).",
         ],
       },
     ],
@@ -1716,7 +1723,7 @@ type ExploreLink = { href: string; label: string };
 export function getClusterExploreLinks(slug: string): ExploreLink[] {
   const article = getBlogArticle(slug);
   const links: ExploreLink[] = [
-    { href: "/simulador", label: "Ir para o simulador" },
+    { href: "/simulador", label: "Calculadora solar grátis" },
   ];
 
   if (!article) {
@@ -1799,6 +1806,7 @@ const MUNICIPIO_LINK_POOL: { slug: string; label: string }[] = [
   { slug: "sao-paulo-sp", label: "Energia solar em São Paulo" },
   { slug: "brasilia-df", label: "Energia solar em Brasília" },
   { slug: "fortaleza-ce", label: "Energia solar em Fortaleza" },
+  { slug: "manaus-am", label: "Energia solar em Manaus" },
   { slug: "porto-alegre-rs", label: "Energia solar em Porto Alegre" },
   { slug: "recife-pe", label: "Energia solar em Recife" },
 ];

@@ -73,7 +73,7 @@ export function buildMunicipioSeoSections(
       paragraphs: [
         `O número de painéis depende do seu consumo mensal em kWh e do potencial solar de ${municipio.nome}-${municipio.uf} (GHI ${fmt.ghi}). ` +
           `Residências com consumo médio costumam precisar de sistemas entre 3 kWp e 6 kWp, o que equivale a várias placas de 550W.`,
-        `Veja também [como calcular quantos painéis solares](/blog/como-calcular-quantos-paineis-solares) e use o simulador com o histórico da conta de luz.`,
+        `Veja também [como calcular quantos painéis solares](/blog/como-calcular-quantos-paineis-solares) e use o [simulador](/simulador) com o histórico da conta de luz.`,
       ],
     },
     {
@@ -95,7 +95,7 @@ export function buildMunicipioSeoSections(
             "o que favorece o retorno do investimento em painéis fotovoltaicos."
           : `${municipio.nome}-${municipio.uf} conta com potencial suficiente (GHI ${ghiValue} kWh/m²/dia) para atender residências e pequenos comércios ` +
             "com sistemas bem dimensionados.",
-        `Use o simulador CalculaSolar para informar seu consumo mensal em kWh e obter o dimensionamento personalizado ` +
+        `Use o [simulador CalculaSolar](/simulador) para informar seu consumo mensal em kWh e obter o dimensionamento personalizado ` +
           `para ${municipio.nome}-${municipio.uf}, com tarifa e módulos atualizados.`,
       ],
     },

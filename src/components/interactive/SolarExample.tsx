@@ -1,3 +1,4 @@
+import { TrackedCtaLink } from "@/components/analytics/TrackedCtaLink";
 import { formatCurrency, formatInteger } from "@/lib/solar/format";
 import {
   DEFAULT_550_MODULE_ID,
@@ -5,7 +6,6 @@ import {
 } from "@/lib/solar/interactiveCalc";
 import { getModuleById } from "@/lib/solar/modulesData";
 import { buildSimuladorUrl } from "@/lib/seo/simuladorUrl";
-import Link from "next/link";
 
 export interface SolarExampleProps {
   cidade: string;
@@ -75,12 +75,13 @@ export function SolarExample({
           </dd>
         </div>
       </dl>
-      <Link
+      <TrackedCtaLink
         href={href}
+        location="blog_550_example"
         className="mt-5 inline-flex rounded-full bg-gradient-to-r from-solar-500 to-solar-400 px-6 py-2.5 text-sm font-bold text-navy-900 transition-all hover:scale-105"
       >
         Simular este exemplo
-      </Link>
+      </TrackedCtaLink>
     </aside>
   );
 }

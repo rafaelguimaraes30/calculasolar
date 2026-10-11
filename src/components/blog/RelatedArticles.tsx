@@ -1,3 +1,4 @@
+import { TrackedCtaLink } from "@/components/analytics/TrackedCtaLink";
 import {
   getClusterExploreLinks,
   getRelatedArticles,
@@ -59,15 +60,26 @@ export function RelatedArticles({ slug }: RelatedArticlesProps) {
       )}
 
       <div className="mt-5 flex flex-wrap gap-4 text-sm">
-        {explore.map((link) => (
-          <Link
-            key={link.href}
-            href={link.href}
-            className="font-medium text-solar-600 hover:text-solar-600/80"
-          >
-            {link.label}
-          </Link>
-        ))}
+        {explore.map((link) =>
+          link.href === "/simulador" ? (
+            <TrackedCtaLink
+              key={link.href}
+              href={link.href}
+              location="blog_related"
+              className="font-medium text-solar-600 hover:text-solar-600/80"
+            >
+              {link.label}
+            </TrackedCtaLink>
+          ) : (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="font-medium text-solar-600 hover:text-solar-600/80"
+            >
+              {link.label}
+            </Link>
+          ),
+        )}
       </div>
     </section>
   );

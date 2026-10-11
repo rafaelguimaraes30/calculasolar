@@ -1,3 +1,4 @@
+import { TrackedCtaLink } from "@/components/analytics/TrackedCtaLink";
 import { SolarProductionTable } from "@/components/interactive/SolarProductionTable";
 import type { BlogSectionEmbed } from "@/lib/blog/articles";
 import {
@@ -62,16 +63,17 @@ function Placa550ContextualCta() {
         Quer saber quantas placas solares sua casa precisa?
       </p>
       <p className="mt-2 text-sm text-navy-700/70">
-        Use a CalculaSolar para estimar a potência do sistema e a quantidade de
-        módulos de 550W com o consumo da sua conta e a irradiação da sua cidade.
+        Informe o consumo da conta na calculadora solar grátis para estimar a
+        potência do sistema e a quantidade de módulos de 550W na sua cidade.
       </p>
       <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
-        <Link
+        <TrackedCtaLink
           href="/simulador"
+          location="blog_550_embed"
           className="inline-flex rounded-full bg-gradient-to-r from-solar-500 to-solar-400 px-6 py-2.5 text-sm font-bold text-navy-900 transition-all hover:scale-105"
         >
           Calcular minhas placas
-        </Link>
+        </TrackedCtaLink>
         <Link
           href="/metodologia"
           className="inline-flex rounded-full border border-navy-800/15 px-6 py-2.5 text-sm font-semibold text-navy-800 transition-colors hover:border-solar-500/40"
