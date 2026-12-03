@@ -112,6 +112,191 @@ const prPercent = Math.round(PERFORMANCE_RATIO * 100);
 
 export const BLOG_ARTICLES: BlogArticle[] = [
   {
+    slug: "leilao-de-baterias-no-brasil-2026",
+    title:
+      "Leilão de baterias no Brasil contrata 2,17 GW e estreia o armazenamento em grande escala",
+    seoTitle: "Leilão de Baterias no Brasil Contrata 2,17 GW em 2026",
+    description:
+      "O primeiro leilão de baterias no Brasil contratou 2.172,6 MW em 69 projetos, com investimento de R$ 14,9 bilhões. Veja preços, estados e o efeito na energia solar.",
+    keywords: [
+      "leilão de baterias no Brasil",
+      "leilão de armazenamento de energia",
+      "armazenamento de energia solar",
+      "baterias para energia solar",
+      "sistemas BESS",
+      "armazenamento de energia por baterias",
+      "mercado de energia solar no Brasil",
+      "primeiro leilão de baterias",
+      "investimento em armazenamento de energia",
+      "armazenamento de energia",
+      "energia solar",
+    ],
+    category: "noticias",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
+    summary: [
+      "O leilão de 2 de dezembro contratou 2.172,6 MW de disponibilidade de potência, em 69 projetos.",
+      "O deságio médio foi de 53,58% sobre o teto de R$ 1,76 milhão por MW ao ano. O investimento estimado é de R$ 14,9 bilhões.",
+      "Os contratos duram 15 anos, com início de suprimento em 1º de agosto de 2028. O resultado ainda passa pela habilitação da ANEEL.",
+      "O Nordeste ficou com 1.353,5 MW, 62,3% do total. Um segundo leilão, sem exigência de conteúdo nacional, ocorre em 4 de dezembro.",
+    ],
+    faq: [
+      {
+        question: "Qual foi o resultado do leilão de baterias?",
+        answer:
+          "Em 2 de dezembro de 2026, o primeiro leilão de baterias do Brasil contratou 2.172,6 MW de disponibilidade de potência, em 69 projetos, com deságio médio de 53,58% e investimento estimado de R$ 14,9 bilhões. O resultado divulgado na noite do certame é provisório e ainda depende da habilitação da ANEEL.",
+      },
+      {
+        question: "Quanto foi contratado no leilão de armazenamento?",
+        answer:
+          "Foram contratados 2.172,6 MW de disponibilidade de potência, o equivalente a 2,17 GW. A potência instalada dos mesmos projetos, informada no resultado da CCEE, soma 2.629,1 MW. A receita fixa é de cerca de R$ 1,94 bilhão por ano, durante 15 anos, reajustada pelo IPCA.",
+      },
+      {
+        question: "Quais empresas ganharam o leilão de baterias?",
+        answer:
+          "A nota do Ministério de Minas e Energia cita 17 empresas vencedoras. O detalhamento associado ao resultado da CCEE lista 24 proponentes para 69 projetos. Entre os grupos citados na cobertura do resultado estão CPFL Energia, Delta Energia, EDF, Neoenergia, Cobra e Bessin. A lista completa ainda pode ser ajustada na habilitação da ANEEL.",
+      },
+      {
+        question: "Como funciona o armazenamento de energia solar?",
+        answer:
+          "Um sistema BESS carrega as baterias quando há energia disponível, em geral nos horários de maior geração solar e eólica, e devolve eletricidade à rede quando o Operador Nacional do Sistema Elétrico determina. No leilão, cada projeto precisa sustentar a potência contratada por pelo menos quatro horas por ciclo.",
+      },
+      {
+        question: "Quando as baterias do leilão começam a operar?",
+        answer:
+          "O início do suprimento está marcado para 1º de agosto de 2028. Os contratos de reserva de capacidade na forma de potência vão até 31 de julho de 2043.",
+      },
+      {
+        question: "O que muda no leilão de baterias de 4 de dezembro?",
+        answer:
+          "O certame de 4 de dezembro negocia o produto Potência Armazenamento 2028 B, sem exigência de conteúdo nacional. Os projetos vencedores de 2 de dezembro não concorrem de novo. Ainda não há resultado desse segundo leilão: a disputa começa às 10h.",
+      },
+    ],
+    sections: [
+      {
+        paragraphs: [
+          "O Brasil contratou, em 2 de dezembro de 2026, a primeira leva de baterias de grande porte para o Sistema Interligado Nacional. O leilão de reserva de capacidade realizado na Câmara de Comercialização de Energia Elétrica (CCEE), em São Paulo, fechou 2.172,6 MW de disponibilidade de potência — 2,17 GW — em 69 projetos, com investimento estimado em R$ 14,9 bilhões.",
+          "O deságio médio ficou em 53,58% sobre o preço-teto de R$ 1,76 milhão por megawatt ao ano. A receita fixa dos vencedores soma cerca de R$ 1,94 bilhão por ano. O suprimento começa em 1º de agosto de 2028, em contratos de 15 anos. Os números da noite do certame ainda são provisórios e podem mudar na habilitação da Agência Nacional de Energia Elétrica (ANEEL).",
+          "O certame não instala bateria em telhado residencial. Ele compra, de usinas novas, a disponibilidade de potência para o operador do sistema guardar energia renovável e devolvê-la quando a rede precisa.",
+        ],
+      },
+      {
+        heading: "O que aconteceu no primeiro leilão de baterias do Brasil?",
+        paragraphs: [
+          "O leilão de baterias no Brasil desta quarta-feira foi o Leilão de Reserva de Capacidade na forma de Potência dedicado a sistemas novos de armazenamento. Na agenda da CCEE, é o 6º leilão dessa modalidade. No edital da ANEEL, é o Leilão nº 05/2026. O produto negociado se chama Potência Armazenamento 2028 A.",
+          "A reserva de capacidade, prevista no Decreto nº 10.707/2021, serve para o sistema ter potência disponível quando a demanda sobe ou quando a geração variável cai. Neste certame, essa potência vem só de sistemas de armazenamento de energia em baterias, os chamados BESS ou SAEs. O vencedor não vende uma quantidade fechada de energia em megawatt-hora. Recebe uma receita fixa para manter a potência à disposição do Operador Nacional do Sistema Elétrico (ONS).",
+          "Esta etapa exigia conteúdo nacional, comprovado pelo Banco Nacional de Desenvolvimento Econômico e Social (BNDES) no credenciamento Finame. O [Ministério de Minas e Energia](https://www.gov.br/mme/pt-br/assuntos/noticias/dezembro-26/leilao-inedito-de-baterias-contrata-para-modernizar-o-setor-eletrico) definiu, entre as condições, montagem eletromecânica e testes no Brasil, com equipe técnica local. Para pacotes de baterias fabricados no país, a taxa do Fundo Clima foi reduzida de 6,5% para 3% ao ano. O leilão integra o Novo PAC.",
+          "As regras técnicas, publicadas pelo ministério, valem para cada empreendimento contratado:",
+          "• disponibilidade mínima de 30 MW;",
+          "• pelo menos 4 horas de operação contínua por ciclo;",
+          "• no máximo 2 ciclos completos por dia e 366 ciclos por ano;",
+          "• recarga completa em até 6 horas;",
+          "• eficiência mínima de 85% no ciclo de carga e descarga;",
+          "• função grid-forming, para ajudar a sustentar o comportamento elétrico da rede;",
+          "• carga e descarga somente sob comando do ONS, na programação do dia e em tempo real.",
+          "A sessão abriu às 10h e foi interrompida minutos depois. Participantes relataram dificuldade de acesso à plataforma. A [CCEE confirmou a retomada às 12h15](https://www.ccee.org.br/pt/web/guest/-/co-leilao-de-armazenamento-suspenso-temporariamente), com os lances já feitos preservados e a etapa inicial recomeçada por 30 minutos. A disputa seguiu até 19h52.",
+          "Antes do pregão, o interesse era muito maior do que a contratação. O ministério informou 6.091 projetos cadastrados nas duas modalidades — a de conteúdo nacional e a geral —, somando 296.807 MW. Esse cadastro é anterior à habilitação técnica e reúne os dois leilões. Não é o volume que foi a lance nem o que foi contratado. Na abertura, o ministro Alexandre Silveira disse que os projetos com garantia depositada passavam de 25 GW. A quantidade que o governo pretendia comprar ficou sigilosa, para preservar a disputa.",
+          "Houve também quem ficasse de fora antes do início. A cobertura do certame registrou que a EDP não participaria, por falta de clareza sobre o pagamento do encargo, e que a Taesa não entrou por incerteza quanto ao tratamento da receita no caso de transmissoras.",
+        ],
+      },
+      {
+        heading: "Quais foram os resultados do leilão de armazenamento?",
+        paragraphs: [
+          "O resultado lido na plataforma ao fim da sessão, e reprisado de forma convergente pela imprensa setorial com base na CCEE, é o seguinte:",
+          "• disponibilidade de potência contratada: 2.172,6 MW (2,17 GW);",
+          "• potência instalada dos projetos: 2.629,1 MW;",
+          "• potência de injeção na rede: 2.508,3 MW;",
+          "• projetos: 69, com contratos entre 30 MW e 60,06 MW;",
+          "• preço-teto: R$ 1,76 milhão por MW ao ano;",
+          "• preço médio dos lances: R$ 817.035,79 por MW ao ano;",
+          "• deságio médio: 53,58%;",
+          "• maior preço atendido: R$ 826.363,68 por MW ao ano;",
+          "• receita fixa: cerca de R$ 1,94 bilhão por ano e R$ 29,08 bilhões em 15 anos, em valores do certame;",
+          "• diferença calculada pela CCEE em relação ao preço-teto: R$ 33,57 bilhões ao longo do contrato;",
+          "• investimento estimado: R$ 14,92 bilhões, arredondados para R$ 14,9 bilhões na nota do ministério;",
+          "• tecnologia: baterias de lítio-ferro-fosfato (LFP) em todos os projetos.",
+          "A potência contratada, a instalada e a de injeção não são o mesmo número. O contrato paga a disponibilidade de potência. A potência instalada é o tamanho do equipamento. A de injeção é o que o projeto pode entregar à rede. A nota do ministério escreveu “2.172 gigawatts”; o valor compatível com o resultado da CCEE é 2.172,6 MW, ou 2,17 GW.",
+          "Os R$ 33,57 bilhões são a distância entre o teto do edital e o preço saído da disputa, na conta divulgada pela CCEE. Não são um desconto já aplicado na conta de luz. A receita que de fato remunera os projetos é a contratada — cerca de R$ 1,94 bilhão ao ano —, reajustada pelo IPCA e sujeita a redução se o desempenho operativo ficar abaixo do compromisso.",
+          "Parte dessa diferença entre lance e receita vem do bônus de localização. Projetos ligados a barramentos prioritários concorreram com o lance multiplicado por 0,9, um desconto de 10% usado só para ordenar as ofertas. O contrato paga a receita ofertada, sem esse desconto. No resultado, 57 dos 69 projetos usaram o bônus e responderam por 1.807,9 MW, cerca de 83% da potência. Por isso a receita média por megawatt fica acima da média dos lances.",
+          "A geografia segue essa lógica. Dos 129 barramentos com bônus, definidos com metodologia da Empresa de Pesquisa Energética (EPE), 111 ficam no Nordeste. O resultado provisório distribui os 69 projetos assim:",
+          "• Bahia: 600 MW, 18 projetos;",
+          "• Minas Gerais: 544,4 MW, 18 projetos;",
+          "• Piauí: 270 MW, 9 projetos;",
+          "• Ceará: 212 MW, 7 projetos;",
+          "• Pernambuco: 180,1 MW, 5 projetos;",
+          "• Mato Grosso do Sul: 154,3 MW, 5 projetos;",
+          "• Paraíba: 91,4 MW, 3 projetos;",
+          "• Santa Catarina: 90 MW, 3 projetos;",
+          "• São Paulo: 30,4 MW, 1 projeto.",
+          "O Nordeste ficou com 1.353,5 MW em 42 projetos, 62,3% do total. O Sudeste, somando Minas Gerais e São Paulo, ficou com 574,8 MW em 19 projetos. O Centro-Oeste, com Mato Grosso do Sul, levou 154,3 MW em cinco projetos. O Sul, restrito a Santa Catarina, levou 90 MW em três. Alagoas e Rio Grande do Norte tinham pontos com bônus e não aparecem entre os vencedores.",
+          "O número de vencedores ainda não está conciliado nos comunicados. A [nota do MME](https://www.gov.br/mme/pt-br/assuntos/noticias/dezembro-26/leilao-inedito-de-baterias-contrata-para-modernizar-o-setor-eletrico) fala em 17 empresas. O detalhamento do resultado da CCEE lista 24 proponentes para os mesmos 69 projetos. Entre os grupos citados na apuração estão CPFL Energia, Delta Energia, EDF, Neoenergia, Cobra e Bessin. Não há, nesta noite, um ranking oficial público com a potência de cada um. A habilitação da ANEEL pode alterar o resultado provisório.",
+        ],
+      },
+      {
+        heading: "Como funcionam os sistemas de armazenamento de energia por baterias (BESS)?",
+        paragraphs: [
+          "Um sistema de armazenamento de energia por baterias recebe eletricidade, guarda essa energia em forma química e a devolve à rede como eletricidade outra vez. No jargão do setor, o conjunto — baterias, inversores, controle e conexão — é um BESS, de Battery Energy Storage System.",
+          "O ciclo tem duas etapas. Na carga, o sistema absorve energia da rede, em geral quando há sobra de geração. Na descarga, os inversores convertem a energia das baterias e entregam potência ao sistema. A regra deste leilão exige eficiência mínima de 85%: de cada 100 unidades carregadas, pelo menos 85 precisam voltar à rede.",
+          "Quatro horas é a autonomia mínima de cada ciclo. Se os 2.172,6 MW contratados fossem despachados juntos por essas quatro horas, o volume de um ciclo completo seria de cerca de 8,7 GWh. Esse número é uma conta do CalculaSolar sobre a potência contratada. Não é uma cota de energia que o governo tenha comprado, nem uma obrigação de usar os dois ciclos todos os dias.",
+          "Quem decide o momento é o ONS. As empresas não escolhem a hora de carregar ou descarregar para arbitrar preço no mercado. Elas ficam disponíveis, dentro do limite de ciclos, e recebem a receita fixa em 12 parcelas mensais. Se a entrega ficar aquém do contratado, a parcela pode ser reduzida.",
+          "A função grid-forming diferencia esses equipamentos de um inversor que apenas acompanha a rede. O sistema precisa contribuir para o desempenho dinâmico da rede, algo relevante num país em que boa parte da geração nova entra por inversores solares e eólicos, e não por máquinas girantes de hidrelétricas e térmicas.",
+          "Isso é outra escala em relação à bateria residencial. O menor projeto do leilão tem 30 MW. Uma casa com energia solar trabalha, em geral, com alguns quilowatts. O produto contratado aqui é infraestrutura do sistema elétrico, operada de forma centralizada.",
+        ],
+      },
+      {
+        heading: "Por que o armazenamento de energia é importante para a energia solar?",
+        paragraphs: [
+          "A geração fotovoltaica entrega a maior parte da energia no meio do dia. O consumo residencial e parte do comercial sobem no fim da tarde e à noite, quando o sol já caiu. Eólica e solar também variam com o tempo. Sem flexibilidade, o operador precisa cortar geração, acionar outras usinas ou reforçar a transmissão para não perder o equilíbrio da rede.",
+          "Esse descompasso já apareceu na operação brasileira. Em junho de 2026, o ONS acionou um [plano emergencial para excedente de energia](/blog/ons-plano-emergencial-excedente-energia). A ABSOLAR tratou o episódio como sinal de [gargalo de infraestrutura](/blog/absolar-alerta-gargalos-sistema-eletrico-excesso-energia-solar), não como defeito da fonte solar. O [armazenamento em baterias](/blog/armazenamento-de-energia-baterias-solar-brasil-2026) é uma das respostas: guarda o excedente do meio do dia e devolve potência no horário em que a curva de carga sobe.",
+          "O desenho do leilão aponta para onde esse serviço faz mais falta agora. O bônus de localização concentrou a disputa em subestações indicadas pela EPE e pelo ONS, a maior parte no Nordeste e no norte de Minas Gerais — regiões de muita geração solar e eólica e de restrição para escoar ou absorver essa energia em certos horários. Uma nota técnica do ONS, da ANEEL e da EPE, de 30 de setembro de 2026, já havia apontado limites de conexão em subestações de cinco estados, entre eles Bahia, Ceará e Pernambuco.",
+          "Quatro horas de descarga não transformam a solar em fonte 24 horas. Cobrem uma janela do dia, típica da rampa do fim da tarde, e podem ser chamadas duas vezes. Também não eliminam, sozinhas, o curtailment — o corte de geração renovável quando a rede não consegue aproveitar tudo o que está sendo produzido. Reduzem a pressão sobre esse corte à medida que entram em operação, a partir de 2028, e na medida em que o ONS de fato as despachar.",
+          "Para a usina solar ou eólica, o efeito é indireto e operativo. A bateria contratada neste leilão é um empreendimento próprio, com medição e contrato separados, mesmo quando divide o terreno ou a subestação com uma geradora. Ela não é um acessório automático de cada parque fotovoltaico.",
+        ],
+      },
+      {
+        heading: "O que muda para o mercado de energia solar no Brasil?",
+        paragraphs: [
+          "Para investidores e empresas de energia, o leilão de armazenamento de energia cria um produto que o Brasil ainda não tinha em escala: receita fixa de longo prazo, corrigida pelo IPCA, em troca de potência disponível. O risco principal deixa de ser o preço de curto prazo da energia e passa a ser construir no prazo, manter a disponibilidade e obedecer ao despacho. O investimento associado aos 69 projetos é da ordem de R$ 14,9 bilhões.",
+          "Para fabricantes e integradores de baterias, a etapa de conteúdo nacional é uma encomenda com regra industrial explícita. Montagem, testes e engenharia precisam ocorrer no Brasil, com certificação do BNDES. O financiamento mais barato do Fundo Clima vale para quem usar pacotes produzidos no país. O leilão de sexta-feira, sem essa trava, mede o preço da rota com equipamento importado. Os dois resultados, lado a lado, vão mostrar quanto a cadeia local precisa aproximar do custo internacional para continuar competitiva.",
+          "Para usinas solares e eólicas, a contratação não garante fim de corte nem nova margem de escoamento em 2026. O que ela faz é colocar, no planejamento da operação, 2,17 GW capazes de absorver energia em um horário e entregá-la em outro, com prioridade geográfica onde a rede já está mais apertada. É um passo de flexibilidade. Transmissão, gerenciamento da demanda e a própria expansão dos parques continuam sendo outras peças.",
+          "O custo desta contratação, pelas regras do edital aprovado pela ANEEL, é rateado entre os geradores, não lançado diretamente na tarifa do consumidor cativo. A forma exata de dividir esse encargo ainda não estava fechada às vésperas do leilão. A CNN relatou que o diretor da ANEEL Gentil Nogueira indicou a deliberação do rateio para 2027. Até lá, o efeito sobre cada gerador — inclusive quem não vendeu bateria e quem nem participou — permanece em aberto.",
+          "Para quem tem ou planeja energia solar no telhado, a conta de luz não muda por causa deste resultado. A compensação da geração distribuída, o dimensionamento do sistema e o retorno do investimento seguem as regras e as tarifas de sempre. Bateria residencial continua sendo outra decisão, hoje bem mais cara do que o módulo fotovoltaico. O contexto de médio prazo é outro: um sistema que consegue guardar energia renovável tem mais espaço para continuar recebendo solar, inclusive a distribuída. Para estimar geração e economia da sua casa, o caminho segue sendo a [simulação com a tarifa da sua cidade](/simulador) e a leitura de [se a energia solar vale a pena em 2026](/blog/vale-a-pena-energia-solar-2026).",
+        ],
+      },
+      {
+        heading: "O que esperar do próximo leilão de baterias em 4 de dezembro?",
+        paragraphs: [
+          "A ANEEL marcou para sexta-feira, 4 de dezembro de 2026, às 10h, o segundo certame, também na sede da CCEE, na Avenida Paulista. Na agenda da câmara, é o 7º Leilão de Reserva de Capacidade. No edital, é o Leilão nº 06/2026. O produto é o Potência Armazenamento 2028 B.",
+          "A diferença relevante em relação a esta quarta é a origem do equipamento. O produto de 2 de dezembro exigia conteúdo nacional. O de 4 de dezembro não restringe a nacionalidade das baterias. Contrato, prazo e início de suprimento seguem o mesmo desenho: 15 anos, de 1º de agosto de 2028 a 31 de julho de 2043, com receita fixa mensal.",
+          "Os projetos que venderam na quarta-feira não voltam a competir na sexta. A regra separa os empreendimentos, não necessariamente os grupos econômicos: a apuração do primeiro dia registrou que as empresas podem entrar com outros projetos. Quem já tem um contrato não empilha o mesmo ativo nos dois produtos.",
+          "Ainda não existe volume contratado nem deságio do segundo leilão, porque a disputa não ocorreu. O desconto de 53,58% e os 2,17 GW valem só para o produto com conteúdo nacional. Usar esses números como previsão de sexta seria antecipar o certame. O que já se sabe é que o cadastro conjunto das duas modalidades foi amplo e que mais de 25 GW chegaram a depositar garantia, segundo o ministro na abertura.",
+          "Os dois editais foram aprovados pela ANEEL em 27 de outubro de 2026. Naquela decisão, a agência atualizou o investimento de referência com base no PDE 2035, de R$ 9,8 milhões para R$ 6 milhões por MW, e reduziu a garantia de proposta para R$ 60 mil por MW e a de fiel cumprimento para R$ 600 mil por MW. Foi um ajuste de barreira de entrada, feito antes do leilão — não um preço de venda.",
+        ],
+      },
+      {
+        heading: "Conclusão",
+        paragraphs: [
+          "O primeiro leilão de baterias tira o armazenamento de energia do campo da experiência isolada e o coloca dentro da contratação regular do sistema elétrico. São 2,17 GW de disponibilidade, R$ 14,9 bilhões em investimento associado e uma receita previsível por 15 anos, com as baterias entrando em operação em agosto de 2028 — se a habilitação confirmar o resultado provisório desta noite.",
+          "Para a energia solar, o significado é direto: a matriz ganha um instrumento para usar, em outro horário, parte da eletricidade que hoje sobra ao meio-dia. Não substitui transmissão, não zera cortes e não altera a conta de quem gera no telhado. Muda a infraestrutura em volta dessa geração.",
+          "Sexta-feira mostra o preço da mesma função sem a exigência de conteúdo nacional. A comparação entre os dois leilões de armazenamento de energia vai dizer, com número, quanto custa começar uma cadeia de baterias no Brasil e quanto o sistema paga para ter flexibilidade. Quem quer estimar o próprio sistema fotovoltaico, com a irradiação e a tarifa da sua cidade, pode [simular gratuitamente no CalculaSolar](/simulador).",
+        ],
+      },
+      {
+        heading: "Fontes",
+        paragraphs: [
+          "Os números de contratação, preço, receita e investimento foram confrontados com a nota do Ministério de Minas e Energia publicada em 2 de dezembro de 2026 e com o resultado provisório da CCEE divulgado ao fim da sessão. Onde a nota ministerial e o detalhamento da CCEE divergem — a unidade de 2.172 GW no texto do ministério e a contagem de 17 empresas contra 24 proponentes — o artigo registra as duas informações. A distribuição por estado e o bônus de localização saem do detalhamento desse resultado provisório e podem ser ajustados na habilitação.",
+          "[Ministério de Minas e Energia — resultado do leilão de 2 de dezembro de 2026](https://www.gov.br/mme/pt-br/assuntos/noticias/dezembro-26/leilao-inedito-de-baterias-contrata-para-modernizar-o-setor-eletrico)",
+          "[ANEEL — leilões de reserva de capacidade de 2 e 4 de dezembro de 2026](https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/aneel-realiza-leiloes-de-reserva-de-capacidade-para-armazenamento-de-energia-nos-dias-2-e-4-de-dezembro)",
+          "[ANEEL — aprovação dos editais nº 05/2026 e nº 06/2026](https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/editais-no-05-2026-e-no-06-2026-dos-leiloes-de-armazenamento-de-energia-sao-aprovados-pela-aneel)",
+          "[CCEE — retomada do leilão às 12h15 de 2 de dezembro de 2026](https://www.ccee.org.br/pt/web/guest/-/co-leilao-de-armazenamento-suspenso-temporariamente)",
+          "[CCEE — agenda do 6º e do 7º leilões de reserva de capacidade](https://www.ccee.org.br/pt/web/guest/mercado/leilao-mercado)",
+          "[ONS](https://www.ons.org.br/)",
+          "[EPE](https://www.epe.gov.br/)",
+        ],
+      },
+    ],
+  },
+  {
     slug: "vale-a-pena-energia-solar-2026",
     title: "Vale a pena instalar energia solar em 2026?",
     seoTitle: "Vale a Pena Energia Solar em 2026? Custos e Payback",
@@ -913,6 +1098,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
           "O Brasil possui uma das maiores disponibilidades de irradiação solar do mundo e continua ampliando sua capacidade instalada ano após ano.",
           "O avanço do armazenamento de energia deverá ser um dos pilares para sustentar esse crescimento, permitindo que a transição energética ocorra com mais segurança e eficiência operacional.",
           "Mais do que uma solução tecnológica, as baterias tendem a se tornar um componente estratégico para a expansão sustentável das energias renováveis no país.",
+          "Em 2 de dezembro de 2026, essa contratação saiu do papel: o primeiro [leilão de baterias no Brasil](/blog/leilao-de-baterias-no-brasil-2026) fechou 2,17 GW de disponibilidade de potência para entrar em operação em 2028.",
         ],
       },
       {
